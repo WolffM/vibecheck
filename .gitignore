@@ -58,3 +58,11 @@ __pycache__/
 # 50 repos here already ignore it; the handful that tracked it reported
 # "uncommitted changes" on every nightly repo sync, forever.
 .claude/settings.local.json
+
+# Clippy and cargo-audit build the Rust fixture in place during analysis and
+# local-preview. The compiled Java classes under target/classes stay tracked:
+# SpotBugs reads them.
+test-fixtures/Cargo.lock
+test-fixtures/target/debug/
+test-fixtures/target/.rustc_info.json
+test-fixtures/target/CACHEDIR.TAG

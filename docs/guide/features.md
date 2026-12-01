@@ -33,7 +33,13 @@ yamllint, PMD, Clippy, `tsc`) never become issues: in early 2026 they filed
 hundreds that nobody acted on, and a repo's own CI is where they belong.
 `issues.categories` in the config narrows the list. An open issue whose
 finding is still detected but now falls outside the categories is closed
-with a comment saying so, not as "resolved". Issues are deduplicated by a fingerprint of the tool, rule, file, a
+with a comment saying so, not as "resolved".
+
+vibeCheck never decides whether an issue gets fixed. The operator does,
+and the decision is a label on the issue that vibeCheck's own updates never
+strip. `vibecheck:approved` means fix it and `vibecheck:deferred` means not
+now. `vibecheck:declined` closes the issue, and that finding is never filed
+again. The operator's own tooling asks the question and sets the label. Issues are deduplicated by a fingerprint of the tool, rule, file, a
 line bucketed to ±20 lines, and the normalized message, so a finding
 survives minor code movement without being re-filed.
 

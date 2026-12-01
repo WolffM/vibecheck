@@ -28,6 +28,7 @@ import {
 } from "../output/issue-formatter.js";
 import { compareFindingsForSort } from "../scoring/index.js";
 import { selectIssueFindings } from "./issue-categories.js";
+import { DECISION_LABELS, DECLINED_LABEL, declinedFingerprints, withDecisionLabels } from "./issue-decisions.js";
 import { DEFAULT_CONFIG, type ExistingIssue, type Finding, type RunContext } from "../core/types.js";
 
 // ============================================================================
@@ -39,6 +40,7 @@ export interface IssueStats {
   updated: number;
   closed: number;
   skippedCategory: number;
+  skippedDeclined: number;
   skippedBelowThreshold: number;
   skippedDuplicate: number;
   skippedMaxReached: number;
@@ -56,6 +58,7 @@ export async function processFindings(
     updated: 0,
     closed: 0,
     skippedCategory: 0,
+    skippedDeclined: 0,
     skippedBelowThreshold: 0,
     skippedDuplicate: 0,
     skippedMaxReached: 0,
@@ -94,7 +97,7 @@ export async function processFindings(
 
   // Ensure labels exist
   console.log("Ensuring labels exist...");
-  await ensureLabels(owner, repo, DEFAULT_LABELS);
+  await ensureLabels(owner, repo, [...DEFAULT_LABELS, ...DECISION_LABELS]);
 
   // Fetch existing issues (include legacy vibeCop label for backwards compatibility)
   console.log("Fetching existing vibeCheck issues...");
@@ -123,6 +126,13 @@ export async function processFindings(
   const fingerprintMap = buildFingerprintMap(existingIssues);
   console.log(`Found ${existingIssues.length} existing issues`);
 
+  // A finding the operator declined is never filed again. listForRepo ANDs
+  // its labels, so this reads only the declined vibeCheck issues.
+  const declined = declinedFingerprints(
+    await searchIssuesByLabel(owner, repo, [issuesConfig.label, DECLINED_LABEL], "closed"),
+  );
+  console.log(`Found ${declined.size} declined findings`);
+
   // Deduplicate findings
   const uniqueFindings = deduplicateFindings(findings);
   console.log(`Processing ${uniqueFindings.length} unique findings`);
@@ -130,13 +140,14 @@ export async function processFindings(
   // Only issue-worthy categories at or above the thresholds become issues. A
   // finding filtered out here is still detected, so an open issue for it is
   // closed as out of scope, not as resolved.
-  const selection = selectIssueFindings(uniqueFindings, issuesConfig);
+  const selection = selectIssueFindings(uniqueFindings, issuesConfig, declined);
   const filteredFindings = selection.selected;
   const outOfScope = selection.outOfScope;
   stats.skippedCategory = selection.skippedCategory;
   stats.skippedBelowThreshold = selection.skippedBelowThreshold;
+  stats.skippedDeclined = selection.skippedDeclined;
   console.log(
-    `${filteredFindings.length} findings to file (${stats.skippedCategory} outside every issue category, ${stats.skippedBelowThreshold} below threshold)`,
+    `${filteredFindings.length} findings to file (${stats.skippedCategory} outside every issue category, ${stats.skippedBelowThreshold} below threshold, ${stats.skippedDeclined} declined)`,
   );
 
   // Sort findings by severity (descending) then confidence (descending)
@@ -287,7 +298,10 @@ export async function processFindings(
 
       const title = generateIssueTitle(finding);
       const body = generateIssueBody(finding, context);
-      const labels = getLabelsForFinding(finding, issuesConfig.label, languagesInRun);
+      const labels = withDecisionLabels(
+        getLabelsForFinding(finding, issuesConfig.label, languagesInRun),
+        existingIssue.labels || [],
+      );
 
       // Skip update if content hasn't changed (avoid unnecessary API calls)
       const labelsMatch = arraysEqual(
@@ -637,6 +651,7 @@ async function main() {
   console.log(`Closed: ${stats.closed}`);
   console.log(`Skipped (outside issue categories): ${stats.skippedCategory}`);
   console.log(`Skipped (below threshold): ${stats.skippedBelowThreshold}`);
+  console.log(`Skipped (declined by the operator): ${stats.skippedDeclined}`);
   console.log(`Skipped (max reached): ${stats.skippedMaxReached}`);
   console.log(`Skipped (duplicate): ${stats.skippedDuplicate}`);
 

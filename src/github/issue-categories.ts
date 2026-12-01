@@ -78,11 +78,13 @@ export interface IssueSelection {
   outOfScope: Set<string>;
   skippedCategory: number;
   skippedBelowThreshold: number;
+  /** Findings the operator declined (see issue-decisions.ts). */
+  skippedDeclined: number;
 }
 
 /**
- * Pick the findings that become issues: in an enabled category first, then at
- * or above the severity and confidence thresholds.
+ * Pick the findings that become issues: not declined by the operator, in an
+ * enabled category, then at or above the severity and confidence thresholds.
  */
 export function selectIssueFindings(
   findings: Finding[],
@@ -91,13 +93,19 @@ export function selectIssueFindings(
     severity_threshold: Severity | "info";
     confidence_threshold: Confidence;
   },
+  declined: ReadonlySet<string> = new Set(),
 ): IssueSelection {
   const enabled = new Set(filter.categories ?? ISSUE_CATEGORIES);
   const outOfScope = new Set<string>();
   let skippedCategory = 0;
   let skippedBelowThreshold = 0;
+  let skippedDeclined = 0;
 
   const selected = findings.filter((finding) => {
+    if (declined.has(finding.fingerprint)) {
+      skippedDeclined++;
+      return false;
+    }
     const category = issueCategory(finding);
     if (!category || !enabled.has(category)) {
       skippedCategory++;
@@ -119,5 +127,5 @@ export function selectIssueFindings(
     return true;
   });
 
-  return { selected, outOfScope, skippedCategory, skippedBelowThreshold };
+  return { selected, outOfScope, skippedCategory, skippedBelowThreshold, skippedDeclined };
 }
