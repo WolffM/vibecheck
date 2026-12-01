@@ -153,6 +153,15 @@
           "default": false,
           "description": "Auto-close issues when finding disappears"
         },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["security", "secrets", "vulnerable-deps", "dead-code", "duplicate-code", "circular-imports", "workflow-config"]
+          },
+          "uniqueItems": true,
+          "description": "Finding categories that get an issue. Defaults to all of them; findings outside every category (style lint, type errors) never become issues."
+        },
         "assignees": {
           "type": "array",
           "items": { "type": "string" },

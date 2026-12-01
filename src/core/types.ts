@@ -9,6 +9,8 @@
 // Configuration Types (vibecheck.yml schema)
 // ============================================================================
 
+import type { IssueCategory } from "../github/issue-categories.js";
+
 export type Cadence = "daily" | "weekly" | "monthly";
 type ToolEnablement = "auto" | boolean | Cadence;
 export type Severity = "info" | "low" | "medium" | "high" | "critical";
@@ -153,6 +155,8 @@ export interface IssuesConfig {
   severity_threshold: Severity | "info";
   confidence_threshold: Confidence;
   close_resolved: boolean;
+  /** Finding categories that get an issue; defaults to every IssueCategory. */
+  categories?: IssueCategory[];
   assignees?: string[];
   project?: string | null;
 }

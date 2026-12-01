@@ -1,10 +1,13 @@
 # vibeCheck
 
 vibeCheck is a GitHub Action: point it at a repository and it detects which
-languages are in use, then runs the matching static-analysis tools. Each
-finding becomes a GitHub issue written for an AI coding agent to pick up and
-fix — a suggested approach, acceptance criteria, and a stable fingerprint so
-the same finding is not re-filed on the next run.
+languages are in use, then runs the matching static-analysis tools. A
+finding that matters (a security hole, a leaked secret, a vulnerable
+dependency, dead or duplicated code, an import cycle, a workflow
+misconfiguration) becomes a GitHub issue. Each one is written for an AI
+coding agent to pick up and fix — a suggested approach, acceptance
+criteria, and a stable fingerprint so the same finding is not re-filed on
+the next run.
 
 A second mode, **vibeCompact**, is a slower, six-lane code-quality audit
 rather than a per-finding scanner. It looks for files that several

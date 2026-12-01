@@ -342,6 +342,13 @@ export const DEFAULT_LABELS = [
     description: "Low confidence finding",
   },
   { name: "autofix:safe", color: "0e8a16", description: "Safe to auto-fix" },
+  { name: "kind:security", color: "b60205", description: "vibeCheck: security vulnerability in code" },
+  { name: "kind:secrets", color: "b60205", description: "vibeCheck: committed secret" },
+  { name: "kind:vulnerable-deps", color: "d93f0b", description: "vibeCheck: dependency with a known vulnerability" },
+  { name: "kind:dead-code", color: "c2e0c6", description: "vibeCheck: unused code or dependency" },
+  { name: "kind:duplicate-code", color: "c2e0c6", description: "vibeCheck: duplicated code" },
+  { name: "kind:circular-imports", color: "fef2c0", description: "vibeCheck: import cycle" },
+  { name: "kind:workflow-config", color: "fef2c0", description: "vibeCheck: GitHub Actions or IaC misconfiguration" },
   { name: "layer:code", color: "bfdadc", description: "Code-level finding" },
   {
     name: "layer:architecture",

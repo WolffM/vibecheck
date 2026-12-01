@@ -7,7 +7,7 @@ summary: >-
   a ledger so the same finding is never re-litigated.
 features:
   - name: Static analysis and issues
-    summary: "Detects a repo's languages, runs the matching tools, files one GitHub issue per finding."
+    summary: "Detects a repo's languages, runs the matching tools, files a GitHub issue per security, dead-code, duplicate or workflow finding."
     anchor: static-analysis-and-issues
   - name: One-click install
     summary: "A hosted page writes the workflow file for you; no YAML by hand."

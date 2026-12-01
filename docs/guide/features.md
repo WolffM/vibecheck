@@ -15,8 +15,25 @@ matching tools:
 | Rust                  | Clippy, `cargo-audit`, `cargo-deny`                                                              |
 
 Findings are normalized, scored by severity and confidence, and written out
-two ways: a SARIF file for GitHub Code Scanning, and one GitHub issue per
-finding. Issues are deduplicated by a fingerprint of the tool, rule, file, a
+two ways: a SARIF file for GitHub Code Scanning with every finding, and a
+GitHub issue for each finding in an issue category:
+
+| Category (`kind:` label) | From                                                |
+| ------------------------ | --------------------------------------------------- |
+| `security`               | Opengrep, Bandit                                    |
+| `secrets`                | gitleaks, trufflehog                                |
+| `vulnerable-deps`        | osv-scanner, `cargo-audit`, `cargo-deny` advisories |
+| `dead-code`              | `knip` (unused files, exports, types, deps), vulture |
+| `duplicate-code`         | `jscpd`                                             |
+| `circular-imports`       | dependency-cruiser `no-circular`                    |
+| `workflow-config`        | checkov, actionlint                                 |
+
+Style lint, type errors and the rest (ESLint, Ruff, Mypy, markdownlint,
+yamllint, PMD, Clippy, `tsc`) never become issues: in early 2026 they filed
+hundreds that nobody acted on, and a repo's own CI is where they belong.
+`issues.categories` in the config narrows the list. An open issue whose
+finding is still detected but now falls outside the categories is closed
+with a comment saying so, not as "resolved". Issues are deduplicated by a fingerprint of the tool, rule, file, a
 line bucketed to ±20 lines, and the normalized message, so a finding
 survives minor code movement without being re-filed.
 

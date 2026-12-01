@@ -16,6 +16,8 @@ import {
   getLabelsForFinding,
   detectLanguagesInFindings,
 } from "../src/output/issue-formatter.js";
+import { selectIssueFindings } from "../src/github/issue-categories.js";
+import { DEFAULT_CONFIG } from "../src/core/types.js";
 
 interface IssuePreview {
   number: number;
@@ -62,13 +64,22 @@ async function main() {
     outputDir,
   });
 
-  console.log(`\nGenerating issue previews for ${result.findings.length} merged findings...\n`);
+  // The same selection processFindings applies: issue categories, then thresholds.
+  const selection = selectIssueFindings(result.findings, {
+    ...DEFAULT_CONFIG.issues!,
+    ...result.context.config.issues,
+  });
+  const issueFindings = selection.selected;
+  console.log(
+    `\nGenerating issue previews for ${issueFindings.length} of ${result.findings.length} merged findings ` +
+      `(${selection.skippedCategory} outside every issue category, ${selection.skippedBelowThreshold} below threshold)...\n`,
+  );
 
   // Detect languages for conditional labeling
-  const languagesInRun = detectLanguagesInFindings(result.findings);
+  const languagesInRun = detectLanguagesInFindings(issueFindings);
 
   // Generate issue previews
-  const previews: IssuePreview[] = result.findings.map((finding, index) => {
+  const previews: IssuePreview[] = issueFindings.map((finding, index) => {
     const title = generateIssueTitle(finding);
     const body = generateIssueBody(finding, result.context);
     const labels = getLabelsForFinding(finding, "vibeCheck", languagesInRun);
@@ -130,7 +141,10 @@ Generated: ${new Date().toISOString()}
 
 - Total findings (raw): ${result.stats.totalFindings}
 - Unique findings: ${result.stats.uniqueFindings}  
-- Merged findings (issues): ${result.stats.mergedFindings}
+- Merged findings: ${result.stats.mergedFindings}
+- Outside every issue category: ${selection.skippedCategory}
+- Below threshold: ${selection.skippedBelowThreshold}
+- Issues: ${issueFindings.length}
 
 ## By Tool
 

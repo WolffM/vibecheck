@@ -10,6 +10,7 @@ import {
   shortFingerprint,
   isTestFixtureFinding,
 } from "../utils/fingerprints.js";
+import { issueCategory } from "../github/issue-categories.js";
 import { getSuggestedFix } from "../utils/fix-templates.js";
 import { getRuleDocUrl } from "../utils/rule-docs.js";
 import {
@@ -211,6 +212,11 @@ export function getLabelsForFinding(
     `layer:${finding.layer}`,
     `tool:${finding.tool}`,
   ];
+
+  const category = issueCategory(finding);
+  if (category) {
+    labels.push(`kind:${category}`);
+  }
 
   if (finding.autofix === "safe") {
     labels.push("autofix:safe");

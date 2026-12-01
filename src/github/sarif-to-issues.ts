@@ -26,7 +26,8 @@ import {
   generateIssueTitle,
   getLabelsForFinding,
 } from "../output/issue-formatter.js";
-import { compareFindingsForSort, meetsThresholds } from "../scoring/index.js";
+import { compareFindingsForSort } from "../scoring/index.js";
+import { selectIssueFindings } from "./issue-categories.js";
 import { DEFAULT_CONFIG, type ExistingIssue, type Finding, type RunContext } from "../core/types.js";
 
 // ============================================================================
@@ -37,6 +38,7 @@ export interface IssueStats {
   created: number;
   updated: number;
   closed: number;
+  skippedCategory: number;
   skippedBelowThreshold: number;
   skippedDuplicate: number;
   skippedMaxReached: number;
@@ -53,6 +55,7 @@ export async function processFindings(
     created: 0,
     updated: 0,
     closed: 0,
+    skippedCategory: 0,
     skippedBelowThreshold: 0,
     skippedDuplicate: 0,
     skippedMaxReached: 0,
@@ -75,12 +78,14 @@ export async function processFindings(
     severity_threshold: context.config.issues?.severity_threshold ?? defaultIssues.severity_threshold,
     confidence_threshold: context.config.issues?.confidence_threshold ?? defaultIssues.confidence_threshold,
     close_resolved: context.config.issues?.close_resolved ?? defaultIssues.close_resolved,
+    categories: context.config.issues?.categories,
     assignees: context.config.issues?.assignees ?? defaultIssues.assignees,
   };
 
   console.log(
     `Issue thresholds: severity>=${issuesConfig.severity_threshold}, confidence>=${issuesConfig.confidence_threshold}`,
   );
+  console.log(`Issue categories: ${issuesConfig.categories?.join(", ") ?? "all"}`);
 
   if (!issuesConfig.enabled) {
     console.log("Issue creation is disabled");
@@ -122,19 +127,17 @@ export async function processFindings(
   const uniqueFindings = deduplicateFindings(findings);
   console.log(`Processing ${uniqueFindings.length} unique findings`);
 
-  // Filter findings by threshold
-  const filteredFindings = uniqueFindings.filter((finding) =>
-    meetsThresholds(
-      finding.severity,
-      finding.confidence,
-      issuesConfig.severity_threshold,
-      issuesConfig.confidence_threshold,
-    ),
+  // Only issue-worthy categories at or above the thresholds become issues. A
+  // finding filtered out here is still detected, so an open issue for it is
+  // closed as out of scope, not as resolved.
+  const selection = selectIssueFindings(uniqueFindings, issuesConfig);
+  const filteredFindings = selection.selected;
+  const outOfScope = selection.outOfScope;
+  stats.skippedCategory = selection.skippedCategory;
+  stats.skippedBelowThreshold = selection.skippedBelowThreshold;
+  console.log(
+    `${filteredFindings.length} findings to file (${stats.skippedCategory} outside every issue category, ${stats.skippedBelowThreshold} below threshold)`,
   );
-
-  stats.skippedBelowThreshold =
-    uniqueFindings.length - filteredFindings.length;
-  console.log(`${filteredFindings.length} findings meet thresholds`);
 
   // Sort findings by severity (descending) then confidence (descending)
   // This ensures high severity/confidence issues are created first when hitting max_new_per_run
@@ -354,7 +357,7 @@ export async function processFindings(
       repo,
       existingIssues,
       seenFingerprints,
-      context.runNumber,
+      outOfScope,
       stats,
     );
 
@@ -582,7 +585,7 @@ async function closeResolvedIssues(
   repo: string,
   existingIssues: ExistingIssue[],
   seenFingerprints: Set<string>,
-  _currentRun: number,
+  outOfScope: Set<string>,
   stats: IssueStats,
 ): Promise<void> {
   for (const issue of existingIssues) {
@@ -594,17 +597,17 @@ async function closeResolvedIssues(
       continue;
     }
 
-    // Finding not detected - close immediately
-    console.log(`Closing issue #${issue.number} (finding no longer detected)`);
-
-    await withRateLimit(() =>
-      closeIssue(
-        owner,
-        repo,
-        issue.number,
-        `This issue appears to be resolved. The finding was not detected in the latest analysis.\n\nClosed automatically by vibeCheck.`,
-      ),
+    // Still detected but no longer issue-worthy (category or threshold), or
+    // not detected at all - close immediately, saying which.
+    const stillDetected = outOfScope.has(issue.metadata.fingerprint);
+    console.log(
+      `Closing issue #${issue.number} (${stillDetected ? "outside vibeCheck's issue categories or thresholds" : "finding no longer detected"})`,
     );
+    const comment = stillDetected
+      ? `vibeCheck still detects this finding, but it is outside the categories and thresholds that vibeCheck files issues for, so it is no longer tracked here. It remains in the run's SARIF output.\n\nClosed automatically by vibeCheck.`
+      : `This issue appears to be resolved. The finding was not detected in the latest analysis.\n\nClosed automatically by vibeCheck.`;
+
+    await withRateLimit(() => closeIssue(owner, repo, issue.number, comment));
 
     stats.closed++;
   }
@@ -632,6 +635,7 @@ async function main() {
   console.log(`Created: ${stats.created}`);
   console.log(`Updated: ${stats.updated}`);
   console.log(`Closed: ${stats.closed}`);
+  console.log(`Skipped (outside issue categories): ${stats.skippedCategory}`);
   console.log(`Skipped (below threshold): ${stats.skippedBelowThreshold}`);
   console.log(`Skipped (max reached): ${stats.skippedMaxReached}`);
   console.log(`Skipped (duplicate): ${stats.skippedDuplicate}`);
