@@ -7,20 +7,14 @@
  * still reach SARIF and the LLM JSON, but never the issue tracker.
  */
 
-import type { Confidence, Finding, Severity } from "../core/types.js";
+import {
+  ISSUE_CATEGORIES,
+  type Confidence,
+  type Finding,
+  type IssueCategory,
+  type Severity,
+} from "../core/types.js";
 import { meetsThresholds } from "../scoring/index.js";
-
-const ISSUE_CATEGORIES = [
-  "security",
-  "secrets",
-  "vulnerable-deps",
-  "dead-code",
-  "duplicate-code",
-  "circular-imports",
-  "workflow-config",
-] as const;
-
-export type IssueCategory = (typeof ISSUE_CATEGORIES)[number];
 
 /** knip issue types that mean unused code or unused dependencies. */
 const KNIP_DEAD_CODE_TYPES = new Set([
@@ -65,7 +59,9 @@ export function issueCategory(finding: Finding): IssueCategory | null {
       // and sources are policy.
       return finding.layer === "security" ? "vulnerable-deps" : null;
     case "trivy":
-      return /^(CVE|GHSA)-/i.test(finding.ruleId) ? "vulnerable-deps" : "workflow-config";
+      return /^(CVE|GHSA)-/i.test(finding.ruleId)
+        ? "vulnerable-deps"
+        : "workflow-config";
     default:
       return null;
   }
@@ -127,5 +123,11 @@ export function selectIssueFindings(
     return true;
   });
 
-  return { selected, outOfScope, skippedCategory, skippedBelowThreshold, skippedDeclined };
+  return {
+    selected,
+    outOfScope,
+    skippedCategory,
+    skippedBelowThreshold,
+    skippedDeclined,
+  };
 }

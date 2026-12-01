@@ -9,8 +9,6 @@
 // Configuration Types (vibecheck.yml schema)
 // ============================================================================
 
-import type { IssueCategory } from "../github/issue-categories.js";
-
 export type Cadence = "daily" | "weekly" | "monthly";
 type ToolEnablement = "auto" | boolean | Cadence;
 export type Severity = "info" | "low" | "medium" | "high" | "critical";
@@ -147,6 +145,23 @@ export interface ScheduleConfig {
   cadence: Cadence;
   deep_scan?: boolean;
 }
+
+/**
+ * The finding categories that get a GitHub issue (src/github/issue-categories.ts
+ * maps each tool's findings onto them). Defined here, in the leaf module, so the
+ * config type can name them without importing the issue layer.
+ */
+export const ISSUE_CATEGORIES = [
+  "security",
+  "secrets",
+  "vulnerable-deps",
+  "dead-code",
+  "duplicate-code",
+  "circular-imports",
+  "workflow-config",
+] as const;
+
+export type IssueCategory = (typeof ISSUE_CATEGORIES)[number];
 
 export interface IssuesConfig {
   enabled: boolean;
