@@ -106,6 +106,14 @@ than the self-hosted one. A fork's `package.json` scripts run as part of
 `pnpm install`/`pnpm run`, and a self-hosted runner is a persistent
 machine, not a disposable one.
 
+`.github/workflows/workload-proof.yml` is dispatch-only: a real scan of this
+repo, with no issues filed, on one runner the dispatcher names. It is the
+job a self-hosted runner must finish to earn the `avx2` label that scans
+route on, because knip's native parser (knip 6.50.0, pinned in
+`action.yml` with dependency-cruiser) dies with "Illegal instruction" on a
+CPU without AVX2. Its evidence line is `=== Analysis Complete ===`, which
+the CLI prints only after every tool ran without crashing.
+
 ## How it deploys
 
 There is no server to deploy: vibeCheck ships as a GitHub Action that a

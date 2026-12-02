@@ -1,0 +1,42 @@
+# A real vibeCheck scan of this repo, run on ONE runner chosen by the
+# dispatcher, as the job proof for a runner capability: a node earns the
+# `avx2` label only by finishing this scan.
+#
+# Why a scan and not a CPU-flag check: on 2026-12-02 knip 6.50.0's native
+# parser (oxc-parser 0.160.0) died with "Illegal instruction" on the two
+# runners without AVX2, and vibeCheck reported "0 findings". The proof is the
+# work the label routes.
+#
+# "=== Analysis Complete ===" is the evidence line: analyze prints it only
+# after every tool ran without crashing (src/core/analyze.ts).
+#
+# No side effects: skip_issues files nothing, autofix_prs stays off, and the
+# token is read-only. Dispatch only; nothing triggers it on a push.
+name: Workload proof
+on:
+  workflow_dispatch:
+    inputs:
+      runs_on:
+        description: JSON label array for the scan job
+        required: false
+        default: '["self-hosted","hadoku-builder","avx2"]'
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    name: vibeCheck scan (proof)
+    runs-on: ${{ fromJSON(inputs.runs_on) }}
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Run vibeCheck
+        uses: ./
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          skip_issues: "true"
+          severity_threshold: info
+          confidence_threshold: medium

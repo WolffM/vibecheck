@@ -376,7 +376,10 @@ runs:
       run: |
         # Install dependency-cruiser and knip globally for cross-repo analysis
         # These tools work without config files (depcruise uses --no-config, knip auto-detects)
-        npm install -g dependency-cruiser knip
+        # Pinned: an unpinned install took knip 6.50.0 the day it shipped, and
+        # its native parser needs AVX2, which two runners lack. A bump is a
+        # commit, proved on a runner by .github/workflows/workload-proof.yml.
+        npm install -g dependency-cruiser@18.9.0 knip@6.50.0
 
     - name: Configure NPM Authentication
       if: inputs.mode != 'audit' && inputs.vibecheck_github_package_token != ''
