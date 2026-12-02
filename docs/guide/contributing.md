@@ -111,8 +111,11 @@ repo, with no issues filed, on one runner the dispatcher names. It is the
 job a self-hosted runner must finish to earn the `avx2` label that scans
 route on, because knip's native parser (knip 6.50.0, pinned in
 `action.yml` with dependency-cruiser) dies with "Illegal instruction" on a
-CPU without AVX2. Its evidence line is `=== Analysis Complete ===`, which
-the CLI prints only after every tool ran without crashing.
+CPU without AVX2. It first drops this repo's own knip devDependency, which
+runs anywhere, so the scan uses the pinned global knip like every other
+repo's. Its evidence line, `avx2 proof: knip reported N findings` with N
+above zero, prints only after the scan finished (a crashed tool fails it
+first) and knip's report reached the results.
 
 ## How it deploys
 

@@ -7,8 +7,14 @@
 # runners without AVX2, and vibeCheck reported "0 findings". The proof is the
 # work the label routes.
 #
-# "=== Analysis Complete ===" is the evidence line: analyze prints it only
-# after every tool ran without crashing (src/core/analyze.ts).
+# The evidence is a line the last step prints only when the scan finished
+# (a crashed tool fails the action first) AND knip's report reached the
+# results: "avx2 proof: knip reported N findings", N > 0.
+#
+# The repo's own knip (a devDependency, 5.80.2, which runs without AVX2) is
+# removed before the scan, so the action runs the pinned global knip the
+# fleet's scans run. On 2026-12-02 the first version of this proof passed on
+# claw-5 by running the local one.
 #
 # No side effects: skip_issues files nothing, autofix_prs stays off, and the
 # token is read-only. Dispatch only; nothing triggers it on a push.
@@ -33,6 +39,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
+      - name: Drop the repo's own knip, so the scan runs the pinned global one
+        run: |
+          jq 'del(.devDependencies.knip)' package.json > package.json.next
+          mv package.json.next package.json
+
       - name: Run vibeCheck
         uses: ./
         with:
@@ -40,3 +51,9 @@ jobs:
           skip_issues: "true"
           severity_threshold: info
           confidence_threshold: medium
+
+      - name: Evidence - knip's report reached the results
+        run: |
+          n=$(jq '[.findings[] | select(.tool == "knip")] | length' .vibecheck-output/results.llm.json)
+          echo "avx2 proof: knip reported $n findings"
+          test "$n" -gt 0
