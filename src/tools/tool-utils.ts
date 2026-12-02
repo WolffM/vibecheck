@@ -68,9 +68,6 @@ export function isToolAvailable(
 // ============================================================================
 
 /**
- * Run a tool command with automatic npx fallback.
- */
-/**
  * Tools whose process crashed this run, by name, with why. Every runner turns
  * its own errors into "0 findings", which reads exactly like a clean result:
  * on 2026-12-02 knip died with "Illegal instruction" on claw-5 and claw-10 and
@@ -100,6 +97,41 @@ export function crashedToolsThisRun(): ReadonlyMap<string, string> {
   return crashedTools;
 }
 
+/**
+ * Tools that ran but gave nothing to read: output that is not the report they
+ * print. On 2026-12-02 hadoku-cardtable's knip ran on an AVX2 runner and
+ * vibeCheck logged "Found 0 findings" with no other line, while the same knip
+ * on a fresh checkout printed a JSON report with findings. Like a crash, that
+ * proves nothing resolved. Unlike a crash it does not fail the scan yet: it
+ * warns until we know how often it happens.
+ */
+const unreadableTools = new Map<string, string>();
+
+/** Record that `tool` produced no report this run, and print what it did produce. */
+export function noteToolUnreadable(
+  tool: string,
+  result: SpawnSyncReturns<string> | undefined,
+  why: string,
+): void {
+  if (crashedTools.has(tool.toLowerCase())) return;
+  unreadableTools.set(tool.toLowerCase(), why);
+  const head = (s: string | undefined) => JSON.stringify((s ?? "").trim().slice(0, 300));
+  console.warn(
+    `::warning::${tool} gave no readable report (${why}) on ${process.env.RUNNER_NAME ?? "this machine"}; its findings are missing from this run and its open issues stay open.` +
+      (result
+        ? ` status=${result.status} signal=${result.signal} error=${result.error?.message ?? "none"} stderr=${head(result.stderr)} stdout=${head(result.stdout)}`
+        : ""),
+  );
+}
+
+/** Every tool whose findings are missing this run (crashed or unreadable), with why. */
+export function toolsWithoutResultsThisRun(): ReadonlyMap<string, string> {
+  return new Map([...unreadableTools, ...crashedTools]);
+}
+
+/**
+ * Run a tool command with automatic npx fallback.
+ */
 export function runTool(
   command: string,
   args: string[],
@@ -129,8 +161,11 @@ export function runTool(
   // Try direct command first
   const result = spawnSync(command, args, spawnOptions);
 
-  // If direct command failed, try npx
-  if (result.error || (result.status !== 0 && !result.stdout)) {
+  // If the direct command is missing or failed silently, try npx. A command
+  // that CRASHED is not missing: retrying it through npx loses the crash and
+  // can fetch something else entirely.
+  const crashed = Boolean(result.signal) || (result.status ?? 0) >= 128;
+  if (!crashed && (result.error || (result.status !== 0 && !result.stdout))) {
     const viaNpx = spawnSync("npx", [command, ...args], spawnOptions);
     noteToolCrash(command, viaNpx);
     return viaNpx;

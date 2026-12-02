@@ -7,6 +7,15 @@
  * The crash is real (a shell that sends itself SIGILL through runTool); only
  * GitHub's I/O is replaced.
  */
+import {
+  chmodSync,
+  existsSync,
+  mkdtempSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import type { ExistingIssue } from "../src/core/types.js";
 import { DEFAULT_CONFIG, type RunContext } from "../src/core/types.js";
@@ -62,9 +71,30 @@ describe("a crashed tool", () => {
     runTool("sh", ["-c", "'echo ran; exit 1'"], { cwd: process.cwd() });
     expect(crashedToolsThisRun().has("sh")).toBe(false);
 
-    const r = runTool("sh", ["-c", "'echo ran; kill -ILL $$'"], { cwd: process.cwd() });
+    const r = runTool("sh", ["-c", "'echo ran; kill -ILL $$'"], {
+      cwd: process.cwd(),
+    });
     expect(r.status === 132 || r.signal === "SIGILL").toBe(true);
     expect(crashedToolsThisRun().get("sh")).toMatch(/132|SIGILL/);
+  });
+
+  it("is recorded on the command that crashed, never retried through npx", () => {
+    // An npx on PATH that leaves a mark, so a retry is seen rather than inferred.
+    const bin = mkdtempSync(join(tmpdir(), "vibecheck-npx-"));
+    const mark = join(bin, "npx-ran");
+    writeFileSync(join(bin, "npx"), `#!/bin/sh\ntouch ${mark}\n`);
+    chmodSync(join(bin, "npx"), 0o755);
+    const path = process.env.PATH;
+    process.env.PATH = `${bin}:${path}`;
+    try {
+      const r = runTool("sh", ["-c", "'kill -ILL $$'"], { cwd: process.cwd() });
+      expect(r.status === 132 || r.signal === "SIGILL").toBe(true);
+      expect(existsSync(mark)).toBe(false);
+      expect(crashedToolsThisRun().get("sh")).toMatch(/132|SIGILL/);
+    } finally {
+      process.env.PATH = path;
+      rmSync(bin, { recursive: true, force: true });
+    }
   });
 
   it("keeps its open issues open, while another tool's missing finding still closes", async () => {

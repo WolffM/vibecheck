@@ -30,7 +30,7 @@ import { compareFindingsForSort } from "../scoring/index.js";
 import { selectIssueFindings } from "./issue-categories.js";
 import { DECISION_LABELS, DECLINED_LABEL, declinedFingerprints, withDecisionLabels } from "./issue-decisions.js";
 import { DEFAULT_CONFIG, type ExistingIssue, type Finding, type RunContext } from "../core/types.js";
-import { crashedToolsThisRun } from "../tools/tool-utils.js";
+import { toolsWithoutResultsThisRun } from "../tools/tool-utils.js";
 
 // ============================================================================
 // Issue Orchestration
@@ -649,7 +649,7 @@ async function closeResolvedIssues(
   outOfScope: Set<string>,
   stats: IssueStats,
 ): Promise<void> {
-  const crashed = crashedToolsThisRun();
+  const missing = toolsWithoutResultsThisRun();
   for (const issue of existingIssues) {
     if (issue.state !== "open") continue;
     if (!issue.metadata?.fingerprint) continue;
@@ -659,13 +659,13 @@ async function closeResolvedIssues(
       continue;
     }
 
-    // A tool that crashed reported nothing, which proves nothing resolved.
+    // A tool that crashed or gave no readable report proves nothing resolved.
     const tool = issue.labels
       .map((l) => l.toLowerCase())
       .find((l) => l.startsWith("tool:"))
       ?.slice("tool:".length);
-    if (tool && crashed.has(tool)) {
-      console.log(`Keeping issue #${issue.number} open: ${tool} crashed this run (${crashed.get(tool)})`);
+    if (tool && missing.has(tool)) {
+      console.log(`Keeping issue #${issue.number} open: ${tool} has no results this run (${missing.get(tool)})`);
       continue;
     }
 

@@ -51,7 +51,10 @@ fingerprint, and one issue GitHub refuses no longer stops the rest being
 filed: the run still fails, naming it. A tool that crashes (a process killed
 by a signal, such as a native binary the runner's CPU cannot run) is not
 read as "no findings": its open issues stay open, and the run fails naming
-the tool and the machine.
+the tool and the machine. A crashed command is never retried through
+`npx`. knip that runs but prints no JSON report is treated the same way,
+except that it warns rather than fails: the warning carries its exit status
+and the start of what it printed.
 
 Use it by adding `.github/workflows/vibecheck.yml` (see
 [one-click install](#one-click-install)) and running it from the repo's

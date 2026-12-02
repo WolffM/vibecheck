@@ -18,6 +18,7 @@ import {
   findSourceDirs,
   isToolAvailable,
   noteToolCrash,
+  noteToolUnreadable,
   runTool,
   safeParseJson,
 } from "../tool-utils.js";
@@ -313,26 +314,18 @@ export function runKnip(rootPath: string, configPath?: string): Finding[] {
 
     // knip outputs JSON to stdout, exits with code 1 if issues found
     const output = result.stdout || "";
-    const stderr = result.stderr || "";
-
-    // Log error if knip crashed (exit code 2)
-    if (result.status === 2) {
-      console.log(`  knip error: ${stderr.substring(0, 200)}`);
-    }
 
     const parsed = safeParseJson<KnipOutput>(output);
     if (parsed) {
       const findings = parseKnipOutput(parsed);
       console.log(`  Found ${findings.length} findings`);
       return findings;
-    } else if (stderr && !stderr.includes("Error loading")) {
-      // Only log stderr if it's not the known ESLint loading issue
-      console.log(`  stderr: ${stderr.substring(0, 200)}`);
-    } else if (!output.trim()) {
-      console.log("  Warning: knip returned empty output");
     }
+    // knip prints a JSON report even when it finds nothing, so anything else
+    // is a run that did not happen.
+    noteToolUnreadable("knip", result, output.trim() ? "output is not JSON" : "no output");
   } catch (error) {
-    console.warn("knip failed:", error);
+    noteToolUnreadable("knip", undefined, `threw: ${error instanceof Error ? error.message : String(error)}`);
   }
 
   return [];
