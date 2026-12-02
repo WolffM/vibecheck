@@ -9,7 +9,14 @@
  */
 
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Finding } from "../../core/types.js";
@@ -172,6 +179,29 @@ export function runJscpd(rootPath: string, minTokens: number = 70): Finding[] {
 }
 
 /**
+ * The rule set used when a repo has no dependency-cruiser config of its own.
+ *
+ * `--no-config --validate true`, used until 2026-12-02, validates against an
+ * EMPTY rule set: it never reported a cycle in any repo. It also followed
+ * imports into node_modules, which ran Node out of heap on hadoku-cardtable
+ * (5,540 modules, none of them the repo's own .ts). This is the one rule the
+ * check exists for, named as issue-categories maps it, and the repo's own
+ * code only.
+ */
+export const DEFAULT_DEPCRUISE_CONFIG = {
+  forbidden: [
+    {
+      name: "no-circular",
+      severity: "warn",
+      comment: "An import cycle in the repo's own code.",
+      from: {},
+      to: { circular: true },
+    },
+  ],
+  options: { doNotFollow: { path: "node_modules" } },
+};
+
+/**
  * Run dependency-cruiser for circular dependencies and architecture violations.
  */
 export function runDependencyCruiser(
@@ -212,16 +242,30 @@ export function runDependencyCruiser(
       ]);
     const args = [...srcDirs, "--output-type", "json"];
 
+    let generated: string | undefined;
     if (config) {
       args.push("--config", config);
       console.log(`  Using config: ${config}`);
     } else {
-      // Run with built-in cycle detection (no custom config needed)
-      args.push("--no-config", "--validate", "true");
-      console.log("  Running with built-in cycle detection (no config file)");
+      generated = mkdtempSync(join(tmpdir(), "vibecheck-depcruise-"));
+      const file = join(generated, "no-circular.json");
+      writeFileSync(file, JSON.stringify(DEFAULT_DEPCRUISE_CONFIG));
+      args.push("--config", file);
+      console.log(
+        "  Running with vibeCheck's no-circular rule (no config file)",
+      );
     }
 
-    const result = runTool("depcruise", args, { cwd: rootPath, useNpx });
+    let result;
+    try {
+      result = runTool("depcruise", args, {
+        cwd: rootPath,
+        useNpx,
+        tool: "dependency-cruiser",
+      });
+    } finally {
+      if (generated) rmSync(generated, { recursive: true, force: true });
+    }
 
     // dependency-cruiser outputs JSON to stdout even with violations
     const output = result.stdout || "";
@@ -230,11 +274,18 @@ export function runDependencyCruiser(
       const findings = parseDepcruiseOutput(parsed);
       console.log(`  Found ${findings.length} findings`);
       return findings;
-    } else if (result.stderr) {
-      console.log(`  stderr: ${result.stderr.substring(0, 200)}`);
     }
+    noteToolUnreadable(
+      "dependency-cruiser",
+      result,
+      output.trim() ? "output is not JSON" : "no output",
+    );
   } catch (error) {
-    console.warn("dependency-cruiser failed:", error);
+    noteToolUnreadable(
+      "dependency-cruiser",
+      undefined,
+      `threw: ${error instanceof Error ? error.message : String(error)}`,
+    );
   }
 
   return [];
@@ -263,7 +314,6 @@ export function runKnip(rootPath: string, configPath?: string): Finding[] {
         // Ignore parse errors
       }
     }
-
 
     const args = ["--reporter", "json"];
 
@@ -323,9 +373,17 @@ export function runKnip(rootPath: string, configPath?: string): Finding[] {
     }
     // knip prints a JSON report even when it finds nothing, so anything else
     // is a run that did not happen.
-    noteToolUnreadable("knip", result, output.trim() ? "output is not JSON" : "no output");
+    noteToolUnreadable(
+      "knip",
+      result,
+      output.trim() ? "output is not JSON" : "no output",
+    );
   } catch (error) {
-    noteToolUnreadable("knip", undefined, `threw: ${error instanceof Error ? error.message : String(error)}`);
+    noteToolUnreadable(
+      "knip",
+      undefined,
+      `threw: ${error instanceof Error ? error.message : String(error)}`,
+    );
   }
 
   return [];
@@ -376,7 +434,8 @@ export function runEslint(rootPath: string): Finding[] {
     // Run ESLint with JSON output
     const args = [
       ...srcDirs,
-      "--format", "json",
+      "--format",
+      "json",
       "--no-error-on-unmatched-pattern",
     ];
 
@@ -402,7 +461,8 @@ export function runEslint(rootPath: string): Finding[] {
 
     // Modern ESLint configs (eslint.config.mjs) require local dependencies to be installed
     // because they import packages like @eslint/js and typescript-eslint
-    const isModernConfig = configFile.endsWith(".mjs") || configFile.endsWith("eslint.config.js");
+    const isModernConfig =
+      configFile.endsWith(".mjs") || configFile.endsWith("eslint.config.js");
 
     if (hasLocalEslint && hasNodeModules) {
       // Use pnpm exec for pnpm projects to properly resolve local dependencies
@@ -420,7 +480,9 @@ export function runEslint(rootPath: string): Finding[] {
       }
     } else if (isModernConfig && !hasNodeModules) {
       // Modern configs require imports - skip if dependencies not installed
-      console.log("  Skipping: modern ESLint config requires installed dependencies");
+      console.log(
+        "  Skipping: modern ESLint config requires installed dependencies",
+      );
       console.log("  Install node_modules to enable ESLint analysis");
       return [];
     } else {
@@ -443,7 +505,11 @@ export function runEslint(rootPath: string): Finding[] {
       if (result.stderr) {
         console.log(`  stderr: ${result.stderr.substring(0, 500)}`);
       }
-      if (result.status !== null && result.status !== 0 && result.status !== 1) {
+      if (
+        result.status !== null &&
+        result.status !== 0 &&
+        result.status !== 1
+      ) {
         console.log(`  Exit code: ${result.status}`);
       }
       return [];

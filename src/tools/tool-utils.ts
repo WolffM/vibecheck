@@ -18,6 +18,12 @@ export interface ToolRunOptions {
   shell?: boolean;
   maxBuffer?: number;
   encoding?: BufferEncoding;
+  /**
+   * The tool's name on its findings and issue labels, when it differs from
+   * the command (`depcruise` files as `dependency-cruiser`). A crash is
+   * recorded under it, or that tool's open issues would close as resolved.
+   */
+  tool?: string;
 }
 
 export interface ToolAvailability {
@@ -151,6 +157,7 @@ export function runTool(
     maxBuffer = 50 * 1024 * 1024,
     encoding = "utf-8",
     useNpx = false,
+    tool,
   } = options;
 
   const spawnOptions = {
@@ -162,7 +169,7 @@ export function runTool(
 
   if (useNpx) {
     const viaNpx = spawnSync("npx", [command, ...args], spawnOptions);
-    noteToolCrash(command, viaNpx);
+    noteToolCrash(tool ?? command, viaNpx);
     return viaNpx;
   }
 
@@ -175,11 +182,11 @@ export function runTool(
   const crashed = Boolean(result.signal) || (result.status ?? 0) >= 128;
   if (!crashed && (result.error || (result.status !== 0 && !result.stdout))) {
     const viaNpx = spawnSync("npx", [command, ...args], spawnOptions);
-    noteToolCrash(command, viaNpx);
+    noteToolCrash(tool ?? command, viaNpx);
     return viaNpx;
   }
 
-  noteToolCrash(command, result);
+  noteToolCrash(tool ?? command, result);
   return result;
 }
 

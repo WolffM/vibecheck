@@ -379,7 +379,9 @@ runs:
         # Pinned: an unpinned install took knip 6.50.0 the day it shipped, and
         # its native parser needs AVX2, which two runners lack. A bump is a
         # commit, proved on a runner by .github/workflows/workload-proof.yml.
-        npm install -g dependency-cruiser@18.9.0 knip@6.50.0
+        # typescript sits beside dependency-cruiser so it can read .ts/.tsx:
+        # without it the cruiser saw only .js, and no repo's own TypeScript.
+        npm install -g dependency-cruiser@18.9.0 typescript@5.9.3 knip@6.50.0
 
     - name: Configure NPM Authentication
       if: inputs.mode != 'audit' && inputs.vibecheck_github_package_token != ''
