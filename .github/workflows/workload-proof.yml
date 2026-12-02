@@ -44,8 +44,10 @@ jobs:
           jq 'del(.devDependencies.knip)' package.json > package.json.next
           mv package.json.next package.json
 
+      # The action as every scan uses it, from its own checkout: `./` would
+      # be this workspace, whose package.json the step above just changed.
       - name: Run vibeCheck
-        uses: ./
+        uses: WolffM/vibecheck@main
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           skip_issues: "true"
