@@ -122,6 +122,14 @@ export function runJscpd(rootPath: string, minTokens: number = 70): Finding[] {
       // Generated/minified files
       "**/*.min.js",
       "**/*.min.css",
+      "**/*.generated.*",
+      // Data, not code: repeated keys and records are its shape. Generated deck
+      // pools in hadoku-cardtable merged into 1,000+-occurrence findings, and
+      // vibecheck's own trends.json filed #366.
+      "**/*.json",
+      // Prose and logs, not code (planning evidence logs in hadoku-cardtable).
+      "**/*.md",
+      "**/*.txt",
       "**/vendor/**",
       // Test snapshots
       "**/__snapshots__/**",

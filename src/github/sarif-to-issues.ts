@@ -44,6 +44,8 @@ export interface IssueStats {
   skippedBelowThreshold: number;
   skippedDuplicate: number;
   skippedMaxReached: number;
+  /** Creates and updates GitHub refused; processFindings throws after the rest are filed. */
+  failed: { ruleId: string; tool: string; issue?: number; error: string }[];
 }
 
 /**
@@ -62,6 +64,7 @@ export async function processFindings(
     skippedBelowThreshold: 0,
     skippedDuplicate: 0,
     skippedMaxReached: 0,
+    failed: [],
   };
 
   const repoInfo = parseGitHubRepository();
@@ -313,16 +316,19 @@ export async function processFindings(
       } else {
         console.log(`Updating issue #${existingIssue.number} for ${finding.ruleId}`);
 
-        await withRateLimit(() =>
-          updateIssue(owner, repo, {
-            number: existingIssue.number,
-            title,
-            body,
-            labels,
-          }),
-        );
-
-        stats.updated++;
+        try {
+          await withRateLimit(() =>
+            updateIssue(owner, repo, {
+              number: existingIssue.number,
+              title,
+              body,
+              labels,
+            }),
+          );
+          stats.updated++;
+        } catch (err) {
+          recordFailure(stats, finding, err, existingIssue.number);
+        }
       }
     } else {
       // No existing issue found - create new one (respect max cap)
@@ -335,14 +341,20 @@ export async function processFindings(
       const body = generateIssueBody(finding, context);
       const labels = getLabelsForFinding(finding, issuesConfig.label, languagesInRun);
 
-      const issueNumber = await withRateLimit(() =>
-        createIssue(owner, repo, {
-          title,
-          body,
-          labels,
-          assignees: issuesConfig.assignees,
-        }),
-      );
+      let issueNumber: number;
+      try {
+        issueNumber = await withRateLimit(() =>
+          createIssue(owner, repo, {
+            title,
+            body,
+            labels,
+            assignees: issuesConfig.assignees,
+          }),
+        );
+      } catch (err) {
+        recordFailure(stats, finding, err);
+        continue;
+      }
 
       console.log(`Created issue #${issueNumber}`);
       stats.created++;
@@ -396,7 +408,27 @@ export async function processFindings(
     stats,
   );
 
+  if (stats.failed.length > 0) {
+    throw new Error(
+      `GitHub refused ${stats.failed.length} issue write(s); the other findings were filed:\n` +
+        stats.failed
+          .map((f) => `  ${f.tool} ${f.ruleId}${f.issue ? ` (#${f.issue})` : ""}: ${f.error}`)
+          .join("\n"),
+    );
+  }
   return stats;
+}
+
+/**
+ * One refused write must not stop the rest of the run's issues from being
+ * filed (2026-12-02: one oversized body stopped hadoku-cardtable's first scan
+ * after 1 of 153). It is still a failure: processFindings throws once the rest
+ * are done, so the run goes red with every refusal named.
+ */
+function recordFailure(stats: IssueStats, finding: Finding, err: unknown, issue?: number): void {
+  const error = err instanceof Error ? err.message : String(err);
+  console.error(`::error::issue write for ${finding.tool} ${finding.ruleId}${issue ? ` (#${issue})` : ""} failed: ${error}`);
+  stats.failed.push({ ruleId: finding.ruleId, tool: finding.tool, issue, error });
 }
 
 /**

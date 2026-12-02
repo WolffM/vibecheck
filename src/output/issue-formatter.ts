@@ -443,6 +443,46 @@ ${steps}
 `;
 }
 
+/** Paths listed in the ai:files marker before the rest are counted instead. */
+const MAX_MARKER_FILES = 100;
+
+function filesMarker(finding: Finding): string {
+  const paths = [...new Set(finding.locations.map((l) => l.path))];
+  const shown = paths.slice(0, MAX_MARKER_FILES).join(",");
+  return paths.length > MAX_MARKER_FILES
+    ? `${shown},+${paths.length - MAX_MARKER_FILES} more`
+    : shown;
+}
+
+/**
+ * GitHub refuses an issue body over 65,536 characters (422 "body is too
+ * long"). A duplicate-code finding merged across a few hundred files passes
+ * that, and on 2026-12-02 one did in hadoku-cardtable, aborting its first
+ * scan after 1 of 153 issues. The margin leaves room for the truncation note.
+ */
+const MAX_ISSUE_BODY = 60_000;
+
+/**
+ * The body, bounded. The metadata and the fingerprint markers (`tail`) always
+ * survive whole: they are how the next run finds this issue again. Only the
+ * description (`head`) is cut, at a line break, with any code fence or
+ * <details> block the cut leaves open closed again.
+ */
+function fitIssueBody(head: string, tail: string): string {
+  if (head.length + tail.length <= MAX_ISSUE_BODY) return head + tail;
+  const note = (omitted: number) =>
+    `\n\n> **Truncated:** ${omitted.toLocaleString("en-US")} more characters of this finding exceed GitHub's issue size limit. The full list is in this run's \`vibecheck-results\` artifact.\n`;
+  const room = MAX_ISSUE_BODY - tail.length - note(head.length).length - 32;
+  let cut = head.slice(0, Math.max(0, room));
+  const lastBreak = cut.lastIndexOf("\n");
+  if (lastBreak > 0) cut = cut.slice(0, lastBreak);
+  if ((cut.match(/^```/gm)?.length ?? 0) % 2 === 1) cut += "\n```";
+  const open = cut.match(/<details>/g)?.length ?? 0;
+  const closed = cut.match(/<\/details>/g)?.length ?? 0;
+  cut += "\n</details>".repeat(Math.max(0, open - closed));
+  return cut + note(head.length - cut.length) + tail;
+}
+
 /**
  * Build machine-readable metadata markers for AI agents.
  */
@@ -452,7 +492,7 @@ function buildAIMetadataMarkers(finding: Finding): string {
     `<!-- vibecheck:ai:rule=${finding.ruleId} -->`,
     `<!-- vibecheck:ai:severity=${finding.severity} -->`,
     `<!-- vibecheck:ai:layer=${finding.layer} -->`,
-    `<!-- vibecheck:ai:files=${finding.locations.map((l) => l.path).join(",")} -->`,
+    `<!-- vibecheck:ai:files=${filesMarker(finding)} -->`,
   ];
 
   // Add CWE for security findings
@@ -513,7 +553,7 @@ export function generateIssueBody(
     locationSection = `\n## Location\n\n${mainLocation}${additionalLocations}`;
   }
 
-  const body = `## Details
+  const head = `## Details
 
 | Property | Value |
 |----------|-------|
@@ -529,7 +569,9 @@ ${locationSection}
 ${evidenceSection}
 ${suggestedFixSection}
 ${referencesSection}
+`;
 
+  const tail = `
 ---
 
 <details>
@@ -549,5 +591,5 @@ ${generateRunMetadataMarker(runNumber, timestamp)}
 ${aiMarkers}
 `;
 
-  return body;
+  return fitIssueBody(head, tail);
 }
