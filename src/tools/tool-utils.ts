@@ -70,6 +70,36 @@ export function isToolAvailable(
 /**
  * Run a tool command with automatic npx fallback.
  */
+/**
+ * Tools whose process crashed this run, by name, with why. Every runner turns
+ * its own errors into "0 findings", which reads exactly like a clean result:
+ * on 2026-12-02 knip died with "Illegal instruction" on claw-5 and claw-10 and
+ * vibeCheck logged "Found 0 findings", and a scan like that would have closed
+ * every open dead-code issue as resolved.
+ */
+const crashedTools = new Map<string, string>();
+
+const CRASH_TEXT = /Illegal instruction|Segmentation fault|Bus error|core dumped/;
+
+/** Record `tool` as crashed when its process died on a signal. */
+export function noteToolCrash(tool: string, result: SpawnSyncReturns<string>): void {
+  const status = result.status ?? 0;
+  const stderr = result.stderr ?? "";
+  const text = CRASH_TEXT.exec(stderr)?.[0];
+  if (!result.signal && status < 128 && !text) return;
+  const why = [result.signal ? `killed by ${result.signal}` : `exited ${status}`, text]
+    .filter(Boolean)
+    .join(": ");
+  crashedTools.set(tool.toLowerCase(), why);
+  console.error(
+    `::error::${tool} crashed (${why}) on ${process.env.RUNNER_NAME ?? "this machine"}; its findings are missing from this run and its open issues stay open.`,
+  );
+}
+
+export function crashedToolsThisRun(): ReadonlyMap<string, string> {
+  return crashedTools;
+}
+
 export function runTool(
   command: string,
   args: string[],
@@ -91,7 +121,9 @@ export function runTool(
   };
 
   if (useNpx) {
-    return spawnSync("npx", [command, ...args], spawnOptions);
+    const viaNpx = spawnSync("npx", [command, ...args], spawnOptions);
+    noteToolCrash(command, viaNpx);
+    return viaNpx;
   }
 
   // Try direct command first
@@ -99,9 +131,12 @@ export function runTool(
 
   // If direct command failed, try npx
   if (result.error || (result.status !== 0 && !result.stdout)) {
-    return spawnSync("npx", [command, ...args], spawnOptions);
+    const viaNpx = spawnSync("npx", [command, ...args], spawnOptions);
+    noteToolCrash(command, viaNpx);
+    return viaNpx;
   }
 
+  noteToolCrash(command, result);
   return result;
 }
 

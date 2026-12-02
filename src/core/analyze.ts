@@ -31,6 +31,7 @@ import {
   parseConfidenceThreshold,
 } from "./config-loader.js";
 import { getToolsToRun, executeTools } from "../tools/tool-registry.js";
+import { crashedToolsThisRun } from "../tools/tool-utils.js";
 import type {
   Cadence,
   Confidence,
@@ -258,6 +259,15 @@ export async function analyze(
 
   console.log("");
   console.log("=== Analysis Complete ===");
+
+  // Everything else is filed and written; a crashed tool still fails the run.
+  const crashed = crashedToolsThisRun();
+  if (crashed.size > 0) {
+    throw new Error(
+      `${crashed.size} tool(s) crashed, so this scan is incomplete: ` +
+        [...crashed].map(([tool, why]) => `${tool} (${why})`).join(", "),
+    );
+  }
 
   // Calculate stats
   const byTool: Record<string, number> = {};

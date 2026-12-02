@@ -17,6 +17,7 @@ import {
   findConfigFile,
   findSourceDirs,
   isToolAvailable,
+  noteToolCrash,
   runTool,
   safeParseJson,
 } from "../tool-utils.js";
@@ -136,8 +137,8 @@ export function runJscpd(rootPath: string, minTokens: number = 70): Finding[] {
       "**/*.snap",
     ];
 
-    // Run jscpd - we don't need the result, just the output file
-    spawnSync(
+    // jscpd writes its report to a file; its result only says whether it crashed.
+    const result = spawnSync(
       "npx",
       [
         "jscpd",
@@ -154,6 +155,7 @@ export function runJscpd(rootPath: string, minTokens: number = 70): Finding[] {
         shell: true,
       },
     );
+    noteToolCrash("jscpd", result);
 
     if (existsSync(outputPath)) {
       const output = JSON.parse(readFileSync(outputPath, "utf-8"));
@@ -301,6 +303,7 @@ export function runKnip(rootPath: string, configPath?: string): Finding[] {
           shell: true,
           env,
         });
+        noteToolCrash("knip", result);
       } else {
         result = runTool("knip", args, { cwd: rootPath, useNpx: true });
       }

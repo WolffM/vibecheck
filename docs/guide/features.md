@@ -48,7 +48,10 @@ An issue matches only the finding its fingerprint names; looser matching by
 tool, rule or title only adopts issues filed before fingerprints existed. A
 body over GitHub's 65,536-character limit is cut down, keeping its
 fingerprint, and one issue GitHub refuses no longer stops the rest being
-filed: the run still fails, naming it.
+filed: the run still fails, naming it. A tool that crashes (a process killed
+by a signal, such as a native binary the runner's CPU cannot run) is not
+read as "no findings": its open issues stay open, and the run fails naming
+the tool and the machine.
 
 Use it by adding `.github/workflows/vibecheck.yml` (see
 [one-click install](#one-click-install)) and running it from the repo's
