@@ -19,6 +19,19 @@ import type { Finding } from "../core/types.js";
  * - python.lang.security.audit.exec-detected.exec-detected -> exec-detected
  * - javascript.lang.security.detect-child-process.detect-child-process -> detect-child-process
  */
+/**
+ * opengrep names a rule after the path of the config it came from, so a rule
+ * loaded from the runner's temp clone of opengrep-rules arrives as
+ * `home.hadoku-ci..hadoku.jit.slot0._work._temp.opengrep-rules.yaml.github-actions...`.
+ * The fingerprint includes the rule ID, so the same finding scanned on slot1
+ * would look new: closed as resolved and filed again. Keep only the part of
+ * the ID that names the rule.
+ */
+function stableOpengrepRuleId(checkId: string): string {
+  const at = checkId.indexOf("opengrep-rules.");
+  return at === -1 ? checkId : checkId.slice(at + "opengrep-rules.".length);
+}
+
 function shortenOpengrepRuleId(ruleId: string): string {
   const parts = ruleId.split(".");
 
@@ -66,7 +79,8 @@ export interface OpengrepOutput {
 export function parseOpengrepOutput(output: OpengrepOutput): Finding[] {
   return parseResults(output.results, (result) => {
     const hasAutofix = !!result.extra.fix;
-    const shortRuleId = shortenOpengrepRuleId(result.check_id);
+    const ruleId = stableOpengrepRuleId(result.check_id);
+    const shortRuleId = shortenOpengrepRuleId(ruleId);
     const metadata = result.extra.metadata || {};
 
     // Extract CWE labels from metadata
@@ -111,7 +125,7 @@ export function parseOpengrepOutput(output: OpengrepOutput): Finding[] {
     return createFinding({
       result,
       tool: "opengrep",
-      ruleId: result.check_id,
+      ruleId,
       title: `Opengrep: ${shortRuleId}`,
       message: result.extra.message,
       severity: mapOpengrepSeverity(result.extra.severity),
