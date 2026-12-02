@@ -54,7 +54,8 @@ read as "no findings": its open issues stay open, and the run fails naming
 the tool and the machine. A crashed command is never retried through
 `npx`. knip that runs but prints no JSON report is treated the same way,
 except that it warns rather than fails: the warning carries its exit status
-and the start of what it printed.
+and the start of what it printed. A report with text printed ahead of it
+(the target's own config logging while the tool loads it) is still read.
 
 Use it by adding `.github/workflows/vibecheck.yml` (see
 [one-click install](#one-click-install)) and running it from the repo's

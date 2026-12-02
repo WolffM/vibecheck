@@ -76,15 +76,22 @@ export function isToolAvailable(
  */
 const crashedTools = new Map<string, string>();
 
-const CRASH_TEXT = /Illegal instruction|Segmentation fault|Bus error|core dumped/;
+const CRASH_TEXT =
+  /Illegal instruction|Segmentation fault|Bus error|core dumped/;
 
 /** Record `tool` as crashed when its process died on a signal. */
-export function noteToolCrash(tool: string, result: SpawnSyncReturns<string>): void {
+export function noteToolCrash(
+  tool: string,
+  result: SpawnSyncReturns<string>,
+): void {
   const status = result.status ?? 0;
   const stderr = result.stderr ?? "";
   const text = CRASH_TEXT.exec(stderr)?.[0];
   if (!result.signal && status < 128 && !text) return;
-  const why = [result.signal ? `killed by ${result.signal}` : `exited ${status}`, text]
+  const why = [
+    result.signal ? `killed by ${result.signal}` : `exited ${status}`,
+    text,
+  ]
     .filter(Boolean)
     .join(": ");
   crashedTools.set(tool.toLowerCase(), why);
@@ -115,7 +122,8 @@ export function noteToolUnreadable(
 ): void {
   if (crashedTools.has(tool.toLowerCase())) return;
   unreadableTools.set(tool.toLowerCase(), why);
-  const head = (s: string | undefined) => JSON.stringify((s ?? "").trim().slice(0, 300));
+  const head = (s: string | undefined) =>
+    JSON.stringify((s ?? "").trim().slice(0, 300));
   console.warn(
     `::warning::${tool} gave no readable report (${why}) on ${process.env.RUNNER_NAME ?? "this machine"}; its findings are missing from this run and its open issues stay open.` +
       (result
@@ -199,22 +207,46 @@ export function findConfigFile(
 // Output Parsing
 // ============================================================================
 
+/** Line starts tried after the whole output fails, so a huge output stays cheap. */
+const MAX_JSON_STARTS = 20;
+
 /**
- * Safely parse JSON output, returning null on failure.
+ * Parse a tool's JSON report, or return null.
+ *
+ * A tool that loads the target's own config files can have that config print
+ * to stdout ahead of the report: on 2026-12-02 hadoku-cardtable's vitest
+ * config printed "vitest: 4 workers (31.3 GB, 12 cores)" before knip's JSON,
+ * and the whole report was read as "0 findings". So when the whole output is
+ * not JSON, the report is taken from the first line that starts one and
+ * parses to the end, and the skipped text is printed.
  */
 export function safeParseJson<T>(output: string): T | null {
-  try {
-    const trimmed = output.trim();
-    if (!trimmed) return null;
+  const trimmed = output.trim();
+  if (!trimmed) return null;
+  const whole = tryParse<T>(trimmed);
+  if (whole !== undefined) return whole;
 
-    // Check if it looks like JSON
-    if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) {
-      return null;
+  let tries = 0;
+  for (const m of trimmed.matchAll(/\n(?=[[{])/g)) {
+    if (++tries > MAX_JSON_STARTS) break;
+    const at = m.index + 1;
+    const parsed = tryParse<T>(trimmed.slice(at));
+    if (parsed !== undefined) {
+      console.log(
+        `  (skipped non-JSON output before the report: ${JSON.stringify(trimmed.slice(0, Math.min(at, 200)).trim())})`,
+      );
+      return parsed;
     }
+  }
+  return null;
+}
 
-    return JSON.parse(trimmed) as T;
+function tryParse<T>(text: string): T | undefined {
+  if (!text.startsWith("{") && !text.startsWith("[")) return undefined;
+  try {
+    return JSON.parse(text) as T;
   } catch {
-    return null;
+    return undefined;
   }
 }
 
@@ -254,7 +286,7 @@ export const EXCLUDE_DIRS_RUST = ["target", ".cargo"].join(",");
  */
 export function shouldExcludePath(filePath: string): boolean {
   const normalizedPath = filePath.replace(/\\/g, "/");
-  
+
   for (const excludeDir of COMMON_EXCLUDE_DIRS) {
     // Match paths that start with the exclude dir or contain it as a segment
     if (
@@ -265,7 +297,7 @@ export function shouldExcludePath(filePath: string): boolean {
       return true;
     }
   }
-  
+
   return false;
 }
 

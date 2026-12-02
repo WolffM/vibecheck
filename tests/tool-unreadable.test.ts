@@ -22,6 +22,7 @@ import { detectRepo } from "../src/core/repo-detect.js";
 import { runKnip } from "../src/tools/runners/typescript.js";
 import {
   crashedToolsThisRun,
+  safeParseJson,
   toolsWithoutResultsThisRun,
 } from "../src/tools/tool-utils.js";
 
@@ -92,6 +93,28 @@ describe("a tool with no readable report", () => {
     expect(toolsWithoutResultsThisRun().has("knip")).toBe(false);
   });
 
+  it("a line printed before the report (cardtable's vitest config) does not hide it", () => {
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    const report = JSON.stringify({
+      files: [],
+      issues: [
+        {
+          file: "src/a.ts",
+          exports: [{ name: "unused", line: 1, col: 1, pos: 0 }],
+        },
+      ],
+    });
+    const root = fakeKnip(
+      `echo 'vitest: 4 workers (31.3 GB, 12 cores)'; echo '${report}'; exit 1`,
+    );
+    expect(runKnip(root).length).toBeGreaterThan(0);
+    expect(toolsWithoutResultsThisRun().has("knip")).toBe(false);
+    expect(log.mock.calls.map((c) => String(c[0])).join("\n")).toContain(
+      "vitest: 4 workers",
+    );
+    log.mockRestore();
+  });
+
   it("output that is not JSON is recorded with what knip printed, and is not a crash", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const root = fakeKnip(
@@ -126,5 +149,15 @@ describe("a tool with no readable report", () => {
     };
     await processFindings([], ctx);
     expect(gh.closed).toEqual([22]);
+  });
+});
+
+describe("safeParseJson", () => {
+  it("parses a whole report, a report after a banner, and refuses text with no report", () => {
+    expect(safeParseJson('{"a":1}')).toEqual({ a: 1 });
+    expect(safeParseJson("banner\nmore banner\n[1,2]")).toEqual([1, 2]);
+    expect(safeParseJson("banner\n{not json")).toBeNull();
+    expect(safeParseJson("no report at all")).toBeNull();
+    expect(safeParseJson("")).toBeNull();
   });
 });
