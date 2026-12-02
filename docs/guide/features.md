@@ -24,7 +24,7 @@ GitHub issue for each finding in an issue category:
 | `secrets`                | gitleaks, trufflehog                                |
 | `vulnerable-deps`        | osv-scanner, `cargo-audit`, `cargo-deny` advisories |
 | `dead-code`              | `knip` (unused files, exports, types, deps), vulture |
-| `duplicate-code`         | `jscpd`                                             |
+| `duplicate-code`         | `jscpd`, in code only (not JSON, markdown, text or generated files) |
 | `circular-imports`       | dependency-cruiser `no-circular`                    |
 | `workflow-config`        | checkov, actionlint                                 |
 
@@ -39,9 +39,16 @@ vibeCheck never decides whether an issue gets fixed. The operator does,
 and the decision is a label on the issue that vibeCheck's own updates never
 strip. `vibecheck:approved` means fix it and `vibecheck:deferred` means not
 now. `vibecheck:declined` closes the issue, and that finding is never filed
-again. The operator's own tooling asks the question and sets the label. Issues are deduplicated by a fingerprint of the tool, rule, file, a
-line bucketed to ±20 lines, and the normalized message, so a finding
-survives minor code movement without being re-filed.
+again. The operator's own tooling asks the question and sets the label.
+
+Each finding is its own issue. Issues are deduplicated by a fingerprint of
+the tool, rule, file, a line bucketed to ±20 lines, and the normalized
+message, so a finding survives minor code movement without being re-filed.
+An issue matches only the finding its fingerprint names; looser matching by
+tool, rule or title only adopts issues filed before fingerprints existed. A
+body over GitHub's 65,536-character limit is cut down, keeping its
+fingerprint, and one issue GitHub refuses no longer stops the rest being
+filed: the run still fails, naming it.
 
 Use it by adding `.github/workflows/vibecheck.yml` (see
 [one-click install](#one-click-install)) and running it from the repo's

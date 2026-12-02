@@ -173,9 +173,21 @@ export async function processFindings(
   const ruleOnlyMap = new Map<string, ExistingIssue[]>(); // ruleId only -> issues (for cross-tool matching)
   const normalizedTitleMap = new Map<string, ExistingIssue[]>(); // normalized title -> issues
 
-  // Helper to get best issue from map (prefers open, then highest number)
+  // Issues a finding has already been matched to or filed as in this run. One
+  // issue holds one finding: before this, every jscpd finding in a repo
+  // "matched" the first jscpd issue by tool+rule and each overwrote the last
+  // (2026-12-02, hadoku-cardtable: 45 findings collapsed onto ~10 issues).
+  const claimed = new Set<number>();
+
+  /**
+   * The loose strategies below (tool+rule, rule-only, title, sublinter) exist
+   * to adopt issues filed before fingerprints existed. An issue that carries a
+   * fingerprint belongs to that finding alone and is matched only by it.
+   */
   function getBestIssue(map: Map<string, ExistingIssue[]>, key: string): ExistingIssue | undefined {
-    const issues = map.get(key);
+    const issues = map
+      .get(key)
+      ?.filter((i) => !i.metadata?.fingerprint && !claimed.has(i.number));
     if (!issues || issues.length === 0) return undefined;
 
     // Sort: open issues first, then by number descending (newest first)
@@ -214,7 +226,7 @@ export async function processFindings(
   function findMatchingIssue(finding: Finding): { issue: ExistingIssue | undefined; matchedBy: string } {
     // Strategy 1: Fingerprint (most reliable)
     const fpMatch = fingerprintMap.get(finding.fingerprint);
-    if (fpMatch) return { issue: fpMatch, matchedBy: "fingerprint" };
+    if (fpMatch && !claimed.has(fpMatch.number)) return { issue: fpMatch, matchedBy: "fingerprint" };
 
     // Strategy 2: Tool + Rule (exact match)
     const toolRuleKey = `${finding.tool.toLowerCase()}|${finding.ruleId.toLowerCase()}`;
@@ -294,6 +306,7 @@ export async function processFindings(
     console.log(`  Finding: ${finding.ruleId} (${finding.tool}) - matched by: ${matchedBy}${existingIssue ? ` -> #${existingIssue.number}` : ""}`);
 
     if (existingIssue) {
+      claimed.add(existingIssue.number);
       // Mark the issue's fingerprint as seen
       if (existingIssue.metadata?.fingerprint) {
         seenFingerprints.add(existingIssue.metadata.fingerprint);
@@ -358,6 +371,7 @@ export async function processFindings(
 
       console.log(`Created issue #${issueNumber}`);
       stats.created++;
+      claimed.add(issueNumber);
 
       // Register new issue in all lookup maps so subsequent findings won't create duplicates
       const newIssue: ExistingIssue = {
