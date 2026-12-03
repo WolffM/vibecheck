@@ -33,7 +33,9 @@ permissions:
 jobs:
   scan:
     name: vibeCheck scan (proof)
-    runs-on: ${{ fromJSON(inputs.runs_on) }}
+    # The fallback literal is the same set as the input's default: fleet-manager's
+    # label floor reads JSON array literals in `runs-on`, never input defaults.
+    runs-on: ${{ inputs.runs_on != '' && fromJSON(inputs.runs_on) || fromJSON('["self-hosted","hadoku-builder","avx2"]') }}
     timeout-minutes: 30
     steps:
       - name: Checkout repository
