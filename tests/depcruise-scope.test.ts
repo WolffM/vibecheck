@@ -49,7 +49,10 @@ file(
 file("node_modules/dep/index.js", 'require("./x.js");\nmodule.exports = 1;\n');
 file("node_modules/dep/x.js", 'require("./index.js");\n');
 
-describe("dependency-cruiser with no config of the repo's own", () => {
+// Two real depcruise processes (the version probe, then the cruise), each
+// loading typescript. 0.5-1.7 s on most hosts; 8.1 s on claw-1 on 2026-12-03,
+// past vitest's 5 s unit-test default (CI run 47167492247).
+describe("dependency-cruiser with no config of the repo's own", { timeout: 60_000 }, () => {
   it("finds the cycle in the repo's TypeScript and none inside node_modules", () => {
     process.env.PATH = `${resolve("node_modules/.bin")}:${PATH}`;
     const findings = runDependencyCruiser(root);
