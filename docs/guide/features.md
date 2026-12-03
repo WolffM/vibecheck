@@ -44,8 +44,16 @@ again. The operator's own tooling asks the question and sets the label.
 Each finding is its own issue. Issues are deduplicated by a fingerprint of
 the tool, rule, file, a line bucketed to ±20 lines, and the normalized
 message, so a finding survives minor code movement without being re-filed.
+One tool's findings in one file are then filed as one issue, which carries
+the fingerprint of that tool and file.
 An issue matches only the finding its fingerprint names; looser matching by
-tool, rule or title only adopts issues filed before fingerprints existed. A
+tool, rule or title only adopts issues filed before fingerprints existed.
+Two open issues are duplicates only when they carry the same fingerprint:
+the one the run matched is kept and the other is closed, naming it. A
+title is never evidence. Two findings of one rule in different files have
+titles that differ only by the file, and matching on the title with the file
+removed once closed live findings as each other's duplicates (#623). ADO
+work items follow the same rule. A
 body over GitHub's 65,536-character limit is cut down, keeping its
 fingerprint, and one issue GitHub refuses no longer stops the rest being
 filed: the run still fails, naming it. A tool that crashes (a process killed

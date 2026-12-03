@@ -112,29 +112,36 @@ export async function processFindings(
   // Track seen fingerprints
   const seenFingerprints = new Set<string>();
 
-  // Build title lookup for existing work items
-  const titleMap = new Map<string, AdoWorkItem>();
+  // A work item holds one finding. The title (file stripped) only adopts one
+  // filed before fingerprints: matched by title, a work item that carries a
+  // fingerprint would be overwritten by another file's finding of the same
+  // rule (vibecheck#623, the same mistake on the GitHub side).
+  const claimed = new Set<number>();
+  const titleMap = new Map<string, AdoWorkItem[]>();
   for (const wi of existingWorkItems) {
-    titleMap.set(normalizeTitle(wi.title), wi);
+    if (wi.metadata?.fingerprint) continue;
+    const key = normalizeTitle(wi.title);
+    titleMap.set(key, [...(titleMap.get(key) ?? []), wi]);
   }
 
   // Process each finding
   for (const finding of actionableFindings) {
     seenFingerprints.add(finding.fingerprint);
 
-    // Match by fingerprint first, then by title
-    let existingWI = fingerprintMap.get(finding.fingerprint);
+    // Match by fingerprint first, then a pre-fingerprint work item by title
+    const fpMatch = fingerprintMap.get(finding.fingerprint);
+    let existingWI = fpMatch && !claimed.has(fpMatch.id) ? fpMatch : undefined;
     let matchedBy = existingWI ? "fingerprint" : "none";
 
     if (!existingWI) {
-      const newTitle = generateWorkItemTitle(finding);
-      const normalized = normalizeTitle(newTitle);
-      const titleMatch = titleMap.get(normalized);
+      const normalized = normalizeTitle(generateWorkItemTitle(finding));
+      const titleMatch = titleMap.get(normalized)?.find((wi) => !claimed.has(wi.id));
       if (titleMatch) {
         existingWI = titleMatch;
         matchedBy = "title";
       }
     }
+    if (existingWI) claimed.add(existingWI.id);
 
     console.log(
       `  Finding: ${finding.ruleId} (${finding.tool}) - matched by: ${matchedBy}${existingWI ? ` -> #${existingWI.id}` : ""}`,
@@ -200,7 +207,7 @@ export async function processFindings(
         metadata: { fingerprint: finding.fingerprint, lastSeenRun: context.runNumber },
       };
       fingerprintMap.set(finding.fingerprint, newWI);
-      titleMap.set(normalizeTitle(title), newWI);
+      claimed.add(workItemId);
     }
   }
 
