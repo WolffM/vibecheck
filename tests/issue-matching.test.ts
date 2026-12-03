@@ -13,7 +13,7 @@ import { detectRepo } from "../src/core/repo-detect.js";
 import { generateIssueTitle } from "../src/output/issue-formatter.js";
 import { parseBanditOutput } from "../src/parsers/python.js";
 import { parseJscpdOutput } from "../src/parsers/typescript.js";
-import { extractFingerprintFromBody } from "../src/utils/fingerprints.js";
+import { extractFingerprintFromBody, mergeIssues } from "../src/utils/fingerprints.js";
 import { cardtableCycles } from "./helpers/cardtable-cycles.js";
 
 type Input<F extends (...args: never[]) => unknown> = Parameters<F>[0];
@@ -283,5 +283,45 @@ describe("duplicate issues", () => {
     });
     await processFindings([flip], await context());
     expect(gh.closed).toEqual([]);
+  });
+
+  it("an issue whose finding is gone is closed once, not again as 'superseded' by another file (hadoku-cardtable#141)", async () => {
+    // Bandit's findings in one file merged across rules, as analyze files them.
+    const banditIn = (filename: string) =>
+      mergeIssues(
+        parseBanditOutput({
+          errors: [],
+          generated_at: "2026-12-02T00:00:00Z",
+          metrics: {},
+          results: [
+            ["B404", "blacklist", 1],
+            ["B603", "subprocess_without_shell_equals_true", 5],
+          ].map(([test_id, test_name, line_number]) => ({
+            code: "import subprocess",
+            col_offset: 0,
+            end_col_offset: 17,
+            filename,
+            issue_confidence: "HIGH",
+            issue_severity: "LOW",
+            issue_cwe: { id: 78, link: "https://cwe.mitre.org/data/definitions/78.html" },
+            issue_text: "subprocess use",
+            line_number: line_number as number,
+            line_range: [line_number as number],
+            more_info: "https://bandit.readthedocs.io/",
+            test_id: test_id as string,
+            test_name: test_name as string,
+          })),
+        } satisfies Input<typeof parseBanditOutput>),
+        "same-file-tool",
+      );
+    const [cards] = banditIn("scripts/cards.py");
+    const [soundscape] = banditIn("scripts/music-soundscape.py");
+    expect(generateIssueTitle(cards)).toMatch(/issues across/);
+    gh.open = filedAs([cards], 141);
+
+    // cards.py's finding is gone this run; music-soundscape.py's is new.
+    await processFindings([soundscape], await context());
+    expect(gh.closed.map((c) => c.number)).toEqual([141]);
+    expect(gh.closed[0].comment).not.toMatch(/superseded/);
   });
 });
