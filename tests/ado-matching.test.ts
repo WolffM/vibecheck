@@ -7,15 +7,12 @@
  * ADO's I/O is replaced; selection, titles and fingerprints are real.
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { Finding, RunContext } from "../src/core/types.js";
+import type { RunContext } from "../src/core/types.js";
 import { DEFAULT_CONFIG } from "../src/core/types.js";
 import { detectRepo } from "../src/core/repo-detect.js";
 import type { AdoWorkItem } from "../src/ado/ado-api.js";
 import { generateWorkItemTitle } from "../src/output/workitem-formatter.js";
-import { parseDepcruiseOutput } from "../src/parsers/typescript.js";
-import { mergeIssues } from "../src/utils/fingerprints.js";
-
-type Input<F extends (...args: never[]) => unknown> = Parameters<F>[0];
+import { cardtableCycles } from "./helpers/cardtable-cycles.js";
 
 const ado = vi.hoisted(() => ({
   existing: [] as AdoWorkItem[],
@@ -58,28 +55,6 @@ async function context(): Promise<RunContext> {
     workspacePath: process.cwd(),
     outputDir: ".vibecheck-output",
   };
-}
-
-function cardtableCycles(): Finding[] {
-  const cycle = (from: string, to: string) => ({
-    type: "cycle",
-    from,
-    to,
-    rule: { severity: "warn", name: "no-circular" },
-    cycle: [
-      { name: to, dependencyTypes: ["local", "import"] },
-      { name: from, dependencyTypes: ["local", "import"] },
-    ],
-  });
-  return mergeIssues(
-    parseDepcruiseOutput({
-      violations: [
-        cycle("packages/shared/src/draft.ts", "packages/shared/src/semantics.ts"),
-        cycle("packages/ui-shell/src/motion/flip.ts", "packages/ui-shell/src/motion/index.ts"),
-      ],
-    } satisfies Input<typeof parseDepcruiseOutput>),
-    "same-file-tool",
-  );
 }
 
 beforeEach(() => {

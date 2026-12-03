@@ -12,8 +12,9 @@ import { DEFAULT_CONFIG } from "../src/core/types.js";
 import { detectRepo } from "../src/core/repo-detect.js";
 import { generateIssueTitle } from "../src/output/issue-formatter.js";
 import { parseBanditOutput } from "../src/parsers/python.js";
-import { parseDepcruiseOutput, parseJscpdOutput } from "../src/parsers/typescript.js";
-import { extractFingerprintFromBody, mergeIssues } from "../src/utils/fingerprints.js";
+import { parseJscpdOutput } from "../src/parsers/typescript.js";
+import { extractFingerprintFromBody } from "../src/utils/fingerprints.js";
+import { cardtableCycles } from "./helpers/cardtable-cycles.js";
 
 type Input<F extends (...args: never[]) => unknown> = Parameters<F>[0];
 
@@ -119,31 +120,6 @@ function clones(): Finding[] {
       },
     },
   } as Input<typeof parseJscpdOutput>);
-}
-
-/**
- * hadoku-cardtable's two import cycles, as its 2026-12-03 scan (run
- * 47183661595) reported them, merged as analyze merges them before filing.
- * Same tool, same rule, different files.
- */
-function cardtableCycles(): Finding[] {
-  const cycle = (from: string, to: string) => ({
-    type: "cycle",
-    from,
-    to,
-    rule: { severity: "warn", name: "no-circular" },
-    cycle: [
-      { name: to, dependencyTypes: ["local", "import"] },
-      { name: from, dependencyTypes: ["local", "import"] },
-    ],
-  });
-  const parsed = parseDepcruiseOutput({
-    violations: [
-      cycle("packages/shared/src/draft.ts", "packages/shared/src/semantics.ts"),
-      cycle("packages/ui-shell/src/motion/flip.ts", "packages/ui-shell/src/motion/index.ts"),
-    ],
-  } satisfies Input<typeof parseDepcruiseOutput>);
-  return mergeIssues(parsed, "same-file-tool");
 }
 
 /** The open issues a finding was filed as, carrying its fingerprint. */
