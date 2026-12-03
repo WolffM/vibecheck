@@ -35,10 +35,16 @@ export interface ToolAvailability {
 // Tool Availability
 // ============================================================================
 
-/** What `--version` printed, on one line. */
+/**
+ * The line of `--version` output that carries the version. Not simply the
+ * first: pmd opens with an ASCII-art banner.
+ */
 function versionLine(result: SpawnSyncReturns<string>): string {
-  const text = `${result.stdout ?? ""}\n${result.stderr ?? ""}`.trim();
-  return text.split(/\r?\n/)[0]?.trim() || "(no version)";
+  const lines = `${result.stdout ?? ""}\n${result.stderr ?? ""}`
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+  return lines.find((l) => /\d+\.\d+/.test(l)) ?? lines[0] ?? "(no version)";
 }
 
 const namedTools = new Set<string>();

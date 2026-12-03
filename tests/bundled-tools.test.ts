@@ -138,10 +138,10 @@ describe("the bundled tools", { timeout: 60_000 }, () => {
 });
 
 describe("a tool found on PATH", () => {
-  it("is named in the log with its version and where it resolved, once", () => {
+  it("is named in the log with its version (past a banner, as pmd prints) and where it resolved, once", () => {
     const bin = join(root, ".path-tool");
     mkdirSync(bin);
-    writeFileSync(join(bin, "vc-demo-tool"), "#!/bin/sh\necho 'vc-demo-tool 1.2.3'\n");
+    writeFileSync(join(bin, "vc-demo-tool"), "#!/bin/sh\necho '████  ████'\necho 'vc-demo-tool 1.2.3'\n");
     chmodSync(join(bin, "vc-demo-tool"), 0o755);
     process.env.PATH = `${bin}:${PATH}`;
     const log = vi.spyOn(console, "log").mockImplementation(() => {});
