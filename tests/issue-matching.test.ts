@@ -12,8 +12,8 @@ import { DEFAULT_CONFIG } from "../src/core/types.js";
 import { detectRepo } from "../src/core/repo-detect.js";
 import { generateIssueTitle } from "../src/output/issue-formatter.js";
 import { parseBanditOutput } from "../src/parsers/python.js";
-import { parseJscpdOutput } from "../src/parsers/typescript.js";
-import { extractFingerprintFromBody } from "../src/utils/fingerprints.js";
+import { parseDepcruiseOutput, parseJscpdOutput } from "../src/parsers/typescript.js";
+import { extractFingerprintFromBody, mergeIssues } from "../src/utils/fingerprints.js";
 
 type Input<F extends (...args: never[]) => unknown> = Parameters<F>[0];
 
@@ -21,6 +21,7 @@ const gh = vi.hoisted(() => ({
   open: [] as ExistingIssue[],
   created: [] as { number: number; title: string; body: string }[],
   updated: [] as { number: number; body: string }[],
+  closed: [] as { number: number; comment: string }[],
   next: 100,
 }));
 
@@ -51,7 +52,14 @@ vi.mock("../src/github/github.js", async (importOriginal) => {
     ) => {
       gh.updated.push({ number: p.number, body: p.body });
     },
-    closeIssue: async () => {},
+    closeIssue: async (
+      _o: string,
+      _r: string,
+      number: number,
+      comment: string,
+    ) => {
+      gh.closed.push({ number, comment });
+    },
     withRateLimit: <T>(fn: () => Promise<T>) => fn(),
   };
 });
@@ -113,6 +121,43 @@ function clones(): Finding[] {
   } as Input<typeof parseJscpdOutput>);
 }
 
+/**
+ * hadoku-cardtable's two import cycles, as its 2026-12-03 scan (run
+ * 47183661595) reported them, merged as analyze merges them before filing.
+ * Same tool, same rule, different files.
+ */
+function cardtableCycles(): Finding[] {
+  const cycle = (from: string, to: string) => ({
+    type: "cycle",
+    from,
+    to,
+    rule: { severity: "warn", name: "no-circular" },
+    cycle: [
+      { name: to, dependencyTypes: ["local", "import"] },
+      { name: from, dependencyTypes: ["local", "import"] },
+    ],
+  });
+  const parsed = parseDepcruiseOutput({
+    violations: [
+      cycle("packages/shared/src/draft.ts", "packages/shared/src/semantics.ts"),
+      cycle("packages/ui-shell/src/motion/flip.ts", "packages/ui-shell/src/motion/index.ts"),
+    ],
+  } satisfies Input<typeof parseDepcruiseOutput>);
+  return mergeIssues(parsed, "same-file-tool");
+}
+
+/** The open issues a finding was filed as, carrying its fingerprint. */
+function filedAs(findings: Finding[], firstNumber: number): ExistingIssue[] {
+  return findings.map((f, i) => ({
+    number: firstNumber + i,
+    title: generateIssueTitle(f),
+    body: `<!-- vibecheck:fingerprint=${f.fingerprint} -->`,
+    state: "open",
+    labels: [],
+    metadata: { fingerprint: f.fingerprint, lastSeenRun: 6, consecutiveMisses: 0 },
+  }));
+}
+
 function asserts(): Finding[] {
   return parseBanditOutput({
     errors: [],
@@ -145,6 +190,7 @@ beforeEach(() => {
   gh.open = [];
   gh.created = [];
   gh.updated = [];
+  gh.closed = [];
   gh.next = 100;
 });
 
@@ -206,5 +252,60 @@ describe("issue matching", () => {
     const stats = await processFindings(asserts(), await context());
     expect(gh.updated.map((u) => u.number)).toEqual([7]);
     expect(stats.created).toBe(1);
+  });
+});
+
+describe("duplicate issues", () => {
+  it("two live findings of one rule in different files are not duplicates (hadoku-cardtable#223, #224)", async () => {
+    const cycles = cardtableCycles();
+    // The fixture is the real pair: these are the fingerprints #223 and #224 carry.
+    expect(cycles.map((f) => f.fingerprint)).toEqual([
+      "sha256:a8c7e03a7ef05ead31f8e95fd274c79d229ea197144ca659ee49313d18477021",
+      "sha256:a597932bfbeaeb529e9e368897b2f905d0215bc7c6a9bcbed8433a9da2fb813a",
+    ]);
+    gh.open = filedAs(cycles, 223);
+
+    const stats = await processFindings(cycles, await context());
+    expect(gh.closed).toEqual([]);
+    expect(stats.closed).toBe(0);
+    expect(stats.created).toBe(0);
+    expect(gh.updated.map((u) => u.number).sort()).toEqual([223, 224]);
+  });
+
+  it("findings of one rule across files survive run after run, with no refile and no close", async () => {
+    const ctx = await context();
+    gh.open = filedAs([...cardtableCycles(), ...asserts()], 223);
+    for (const runNumber of [8, 9, 10]) {
+      gh.updated = [];
+      const stats = await processFindings([...cardtableCycles(), ...asserts()], { ...ctx, runNumber });
+      expect(gh.closed).toEqual([]);
+      expect(stats.created).toBe(0);
+    }
+  });
+
+  it("two open issues that carry one finding's fingerprint: the one the run matched is kept", async () => {
+    const [draft] = cardtableCycles();
+    const [older] = filedAs([draft], 223);
+    const [newer] = filedAs([draft], 250);
+    gh.open = [older, newer];
+
+    const stats = await processFindings([draft], await context());
+    expect(gh.updated.map((u) => u.number)).toEqual([250]);
+    expect(gh.closed.map((c) => c.number)).toEqual([223]);
+    expect(gh.closed[0].comment).toContain("#250");
+    expect(stats.closed).toBe(1);
+  });
+
+  it("an issue without a fingerprint is never closed as a duplicate", async () => {
+    const [draft, flip] = cardtableCycles();
+    gh.open = [...filedAs([flip], 224)].concat({
+      number: 7,
+      title: generateIssueTitle(draft),
+      body: "filed before fingerprints existed",
+      state: "open",
+      labels: [],
+    });
+    await processFindings([flip], await context());
+    expect(gh.closed).toEqual([]);
   });
 });

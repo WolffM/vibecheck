@@ -7,7 +7,7 @@
  * Reference: vibeCheck_spec.md section 8
  */
 
-import { deduplicateFindings, extractSublinter } from "../utils/fingerprints.js";
+import { deduplicateFindings, extractSublinter, shortFingerprint } from "../utils/fingerprints.js";
 import { addToMapArray, arraysEqual } from "../utils/shared.js";
 import {
   buildFingerprintMap,
@@ -413,15 +413,9 @@ export async function processFindings(
     );
   }
 
-  // Always close pre-existing duplicate issues (from before the dedup fix)
-  // This runs regardless of close_resolved setting to clean up legacy duplicates
-  await closePreExistingDuplicates(
-    owner,
-    repo,
-    existingIssues,
-    normalizedTitleMap,
-    stats,
-  );
+  // Two open issues that hold the same finding: keep the one this run matched.
+  // Runs regardless of close_resolved.
+  await closeDuplicateIssues(owner, repo, existingIssues, fingerprintMap, stats);
 
   if (stats.failed.length > 0) {
     throw new Error(
@@ -558,15 +552,16 @@ async function closeSupersededIssues(
           `🔄 This issue has been superseded by a consolidated issue that groups all related findings together.\n\nThe individual findings are now tracked in a single merged issue for better organization.\n\nClosed automatically by vibeCheck.`,
         ),
       );
-
+      issue.state = "closed";
       stats.closed++;
     }
   }
 }
 
 /**
- * Normalize an issue title for duplicate detection.
- * Removes occurrence counts and normalizes whitespace.
+ * Normalize an issue title, to adopt an issue filed before fingerprints.
+ * Removes occurrence counts and the file, so it says nothing about which
+ * finding an issue holds: never use it to decide two issues are the same.
  * e.g., "[vibeCheck] Duplicate Code: 22 lines (126 occurrences)" -> "duplicate code: 22 lines"
  */
 function normalizeIssueTitle(title: string): string {
@@ -580,58 +575,46 @@ function normalizeIssueTitle(title: string): string {
 }
 
 /**
- * Close pre-existing duplicate issues.
+ * Close the extra open issues that hold the same finding.
  *
- * When multiple open issues exist with the same normalized title, keep only
- * the newest one (highest issue number) and close the others as duplicates.
+ * An issue's identity is the fingerprint it was filed under (analyze's merge
+ * key: the tool and the file the findings are in). Two issues are duplicates
+ * only when they carry the same one. This
+ * used to group issues by title with the " in <file>" suffix stripped, so every
+ * pair of live findings of one rule in different files was "duplicate", and the
+ * older was closed though its fingerprint had matched in the same run
+ * (2026-12-03, hadoku-cardtable#223: the draft.ts import cycle closed as a
+ * duplicate of the flip.ts one). The finding was refiled next run, and that
+ * issue's number made the other one the "older": 406 closes fleet-wide.
  *
- * This handles legacy duplicates that were created before the dedup fix was
- * implemented. New duplicates are prevented by findMatchingIssue().
+ * The issue this run matched is kept. An issue without a fingerprint has no
+ * identity to compare, so it is never closed here.
  */
-async function closePreExistingDuplicates(
+async function closeDuplicateIssues(
   owner: string,
   repo: string,
   existingIssues: ExistingIssue[],
-  normalizedTitleMap: Map<string, ExistingIssue[]>,
+  fingerprintMap: Map<string, ExistingIssue>,
   stats: IssueStats,
 ): Promise<void> {
-  // Track which issues we've already decided to close
-  const issuesToClose = new Set<number>();
-
-  // For each normalized title, find duplicates (all issues are open since we only fetch open)
-  for (const [normalizedTitle, issues] of normalizedTitleMap.entries()) {
-    if (issues.length <= 1) continue; // No duplicates
-
-    // Sort by issue number descending (newest first)
-    const sorted = [...issues].sort((a, b) => b.number - a.number);
-
-    // Keep the newest, mark the rest for closing
-    const [keeper, ...duplicates] = sorted;
+  for (const issue of existingIssues) {
+    if (issue.state !== "open") continue;
+    const fingerprint = issue.metadata?.fingerprint;
+    if (!fingerprint) continue;
+    const keeper = fingerprintMap.get(fingerprint);
+    if (!keeper || keeper.number === issue.number) continue;
 
     console.log(
-      `Found ${duplicates.length} duplicate(s) for "${normalizedTitle}" - keeping #${keeper.number}`,
+      `Closing duplicate issue #${issue.number} ("${issue.title}"): #${keeper.number} holds the same finding`,
     );
-
-    for (const dup of duplicates) {
-      issuesToClose.add(dup.number);
-    }
-  }
-
-  // Close the duplicates
-  for (const issue of existingIssues) {
-    if (!issuesToClose.has(issue.number)) continue;
-
-    console.log(`Closing duplicate issue #${issue.number} ("${issue.title}")`);
-
     await withRateLimit(() =>
       closeIssue(
         owner,
         repo,
         issue.number,
-        `🔄 This is a duplicate issue. The findings are now tracked in a newer issue.\n\nClosed automatically by vibeCheck.`,
+        `🔄 This is a duplicate of #${keeper.number}, which tracks the same finding (fingerprint \`${shortFingerprint(fingerprint)}\`).\n\nClosed automatically by vibeCheck.`,
       ),
     );
-
     issue.state = "closed";
     stats.closed++;
   }
@@ -680,7 +663,7 @@ async function closeResolvedIssues(
       : `This issue appears to be resolved. The finding was not detected in the latest analysis.\n\nClosed automatically by vibeCheck.`;
 
     await withRateLimit(() => closeIssue(owner, repo, issue.number, comment));
-
+    issue.state = "closed";
     stats.closed++;
   }
 }
