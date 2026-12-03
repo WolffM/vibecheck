@@ -35,8 +35,25 @@ export interface ToolAvailability {
 // Tool Availability
 // ============================================================================
 
+/** What `--version` printed, on one line. */
+function versionLine(result: SpawnSyncReturns<string>): string {
+  const text = `${result.stdout ?? ""}\n${result.stderr ?? ""}`.trim();
+  return text.split(/\r?\n/)[0]?.trim() || "(no version)";
+}
+
+const namedTools = new Set<string>();
+
+/** Log a tool's version and where it came from, once per scan (#592). */
+function nameTool(command: string, version: string, where: string): void {
+  if (namedTools.has(command)) return;
+  namedTools.add(command);
+  console.log(`  ${command}: ${version} (${where})`);
+}
+
 /**
- * Check if a tool is available (try direct command, then npx fallback).
+ * Check if a tool is available (try direct command, then npx fallback), and
+ * log the version that will run and where it came from. Before #592 no scan
+ * log named any tool's version or path.
  */
 export function isToolAvailable(
   command: string,
@@ -50,6 +67,12 @@ export function isToolAvailable(
   });
 
   if (!directCheck.error && directCheck.status === 0) {
+    const path = spawnSync(
+      process.platform === "win32" ? "where" : "command",
+      process.platform === "win32" ? [command] : ["-v", command],
+      { encoding: "utf-8", shell: true, stdio: "pipe" },
+    ).stdout?.split(/\r?\n/)[0]?.trim();
+    nameTool(command, versionLine(directCheck), `at ${path || "PATH"}`);
     return { available: true, useNpx: false };
   }
 
@@ -62,6 +85,7 @@ export function isToolAvailable(
     });
 
     if (!npxCheck.error && npxCheck.status === 0) {
+      nameTool(command, versionLine(npxCheck), "via npx");
       return { available: true, useNpx: true };
     }
   }

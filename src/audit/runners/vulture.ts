@@ -115,6 +115,13 @@ export function runVulture(rootPath: string): VultureResult {
     }
     command = ["python3", "-m", "vulture"];
   }
+  const version = spawnSync(command[0], [...command.slice(1), "--version"], {
+    encoding: "utf-8",
+    stdio: "pipe",
+  });
+  console.log(
+    `  vulture: ${(version.stdout ?? "").trim() || "(no version)"} (${command.join(" ")})`,
+  );
 
   const run = spawnSync(
     command[0],

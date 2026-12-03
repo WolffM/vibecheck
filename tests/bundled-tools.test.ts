@@ -32,6 +32,7 @@ import {
   runDependencyCruiser,
   runJscpd,
 } from "../src/tools/runners/typescript.js";
+import { isToolAvailable } from "../src/tools/tool-utils.js";
 
 const pins = (
   JSON.parse(readFileSync("package.json", "utf-8")) as {
@@ -132,6 +133,28 @@ describe("the bundled tools", { timeout: 60_000 }, () => {
       delete process.env.VIBECHECK_TOOL_BIN_DIR;
       log.mockRestore();
       warn.mockRestore();
+    }
+  });
+});
+
+describe("a tool found on PATH", () => {
+  it("is named in the log with its version and where it resolved, once", () => {
+    const bin = join(root, ".path-tool");
+    mkdirSync(bin);
+    writeFileSync(join(bin, "vc-demo-tool"), "#!/bin/sh\necho 'vc-demo-tool 1.2.3'\n");
+    chmodSync(join(bin, "vc-demo-tool"), 0o755);
+    process.env.PATH = `${bin}:${PATH}`;
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    try {
+      expect(isToolAvailable("vc-demo-tool", false).available).toBe(true);
+      expect(isToolAvailable("vc-demo-tool", false).available).toBe(true);
+      const lines = log.mock.calls.map((c) => String(c[0]));
+      expect(lines).toEqual([
+        `  vc-demo-tool: vc-demo-tool 1.2.3 (at ${join(bin, "vc-demo-tool")})`,
+      ]);
+    } finally {
+      process.env.PATH = PATH;
+      log.mockRestore();
     }
   });
 });

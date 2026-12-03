@@ -159,8 +159,11 @@ runs:
           # already available → pipx → python3 -m pip (user, then PEP
           # 668) → ensurepip bootstrap. Each warning names the actual
           # gap so the lane's disclosure is diagnosable from the log.
-          if python3 -m vulture --version >/dev/null 2>&1 || command -v vulture >/dev/null 2>&1; then
-            echo "vulture already available"
+          # Already available counts only at the pin: any other vulture
+          # would run in its place (#592). The audit logs the version it runs.
+          VULTURE_HAS=$(vulture --version 2>/dev/null || python3 -m vulture --version 2>/dev/null || true)
+          if [ "$VULTURE_HAS" = "vulture 2.16" ]; then
+            echo "vulture 2.16 already available"
           elif command -v pipx >/dev/null 2>&1 && pipx install --force vulture==2.16 >/dev/null 2>&1; then
             echo "vulture installed via pipx"
           elif python3 -m pip --version >/dev/null 2>&1; then
@@ -175,7 +178,7 @@ runs:
           fi
           # Verify with what the audit will actually use (PATH or -m).
           { command -v vulture >/dev/null 2>&1 || python3 -m vulture --version >/dev/null 2>&1; } \
-            && echo "vulture OK" \
+            && echo "vulture OK: $(vulture --version 2>/dev/null || python3 -m vulture --version 2>/dev/null)" \
             || echo "::warning::vulture still unavailable to $(command -v python3) after install attempts"
         fi
 
