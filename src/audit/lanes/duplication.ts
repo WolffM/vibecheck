@@ -189,7 +189,7 @@ export function buildDuplicationLane(
       lane: "duplication",
       available: false,
       disclosure:
-        "jscpd not available — duplication lane skipped (bundled with vibecheck; npx could not resolve it)",
+        "jscpd not available — duplication lane skipped (vibeCheck's bundled jscpd produced no report)",
       entries: [],
       dirPairs: [],
     };

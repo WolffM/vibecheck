@@ -12,7 +12,10 @@ permissions:
 
 jobs:
   audit:
-    runs-on: ${{ fromJSON(vars.CI_RUNNER) }}
+    # `avx2` is earned (fleet-manager's capability registry): the dead-code
+    # lane runs the action's pinned knip, whose native parser dies with
+    # "Illegal instruction" on a runner without it.
+    runs-on: ${{ fromJSON(format('["{0}","avx2"]', join(fromJSON(vars.CI_RUNNER), '","'))) }}
     steps:
       - name: Checkout (full history — the audit reads git forensics)
         uses: actions/checkout@v6

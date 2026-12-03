@@ -3,8 +3,9 @@
  * 2026-12-02 hadoku-cardtable's knip logged "Found 0 findings" and nothing
  * else, while knip on a fresh checkout printed a JSON report with findings.
  *
- * knip here is a real executable on PATH (a shell script standing in for the
- * npx that runKnip spawns); only GitHub's I/O is replaced.
+ * knip here is a real executable (a shell script standing in for the bundled
+ * knip, through bundled-tools' VIBECHECK_TOOL_BIN_DIR); only GitHub's I/O is
+ * replaced.
  */
 import {
   chmodSync,
@@ -53,23 +54,25 @@ vi.mock("../src/github/github.js", async (importOriginal) => {
 
 const { processFindings } = await import("../src/github/sarif-to-issues.js");
 
-const PATH = process.env.PATH;
 const dirs: string[] = [];
 afterEach(() => {
-  process.env.PATH = PATH;
+  delete process.env.VIBECHECK_TOOL_BIN_DIR;
   for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true });
 });
 
-/** A project dir and an `npx` on PATH that answers `npx knip ...` with `body`. */
+/** A project dir, and a knip standing in for the bundled one that answers a scan with `body`. */
 function fakeKnip(body: string): string {
   const root = mkdtempSync(join(tmpdir(), "vibecheck-knip-"));
   dirs.push(root);
   const bin = join(root, "bin");
   writeFileSync(join(root, "package.json"), '{"name":"demo"}\n');
   mkdirSync(bin);
-  writeFileSync(join(bin, "npx"), `#!/bin/sh\n${body}\n`);
-  chmodSync(join(bin, "npx"), 0o755);
-  process.env.PATH = `${bin}:${PATH}`;
+  writeFileSync(
+    join(bin, "knip"),
+    `#!/bin/sh\n[ "$1" = --version ] && { echo 6.50.0; exit 0; }\n${body}\n`,
+  );
+  chmodSync(join(bin, "knip"), 0o755);
+  process.env.VIBECHECK_TOOL_BIN_DIR = bin;
   return root;
 }
 

@@ -16,3 +16,10 @@ allowBuilds:
 minimumReleaseAge: 10080
 minimumReleaseAgeExclude:
   - '@wolffm/*'
+  # The exact knip every scan has run since 2026-12-02 (a global npm install
+  # then, which no release-age gate covered), and the one workload-proof.yml
+  # proved on an avx2 runner, with the dependency it brought that same day.
+  # These versions only: both are 7 days old on 2026-12-08, and any other
+  # version waits the full 7 days.
+  - 'knip@6.50.0'
+  - 'globster@1.0.0'

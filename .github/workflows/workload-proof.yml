@@ -11,10 +11,10 @@
 # (a crashed tool fails the action first) AND knip's report reached the
 # results: "avx2 proof: knip reported N findings", N > 0.
 #
-# The repo's own knip (a devDependency, 5.80.2, which runs without AVX2) is
-# removed before the scan, so the action runs the pinned global knip the
-# fleet's scans run. On 2026-12-02 the first version of this proof passed on
-# claw-5 by running the local one.
+# The knip that runs is the action's own pin (package.json), the one every
+# fleet scan runs, whatever the scanned repo declares. On 2026-12-02 the
+# first version of this proof passed on claw-5 by running this repo's own
+# knip, which was then a different version (#592).
 #
 # No side effects: skip_issues files nothing, autofix_prs stays off, and the
 # token is read-only. Dispatch only; nothing triggers it on a push.
@@ -41,13 +41,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      - name: Drop the repo's own knip, so the scan runs the pinned global one
-        run: |
-          jq 'del(.devDependencies.knip)' package.json > package.json.next
-          mv package.json.next package.json
-
-      # The action as every scan uses it, from its own checkout: `./` would
-      # be this workspace, whose package.json the step above just changed.
+      # The action as every scan uses it, from its own checkout.
       - name: Run vibeCheck
         uses: WolffM/vibecheck@main
         with:

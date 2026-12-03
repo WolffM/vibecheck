@@ -58,8 +58,8 @@ function untestedFixture() {
     // arrival abstains repo-wide; this test never reaches naked.ts.
     "tests/other.test.ts": "export const t = 1;\n",
     // The suppression loop only needs the arrival lane; the tool-backed
-    // lanes would have npx fetching knip/jscpd inside a bare temp repo
-    // on CI (slow, networked, and irrelevant here).
+    // lanes would run knip/jscpd over a bare temp repo (slow, and
+    // irrelevant here).
     "vibecheck.json": JSON.stringify({
       version: 1,
       audit: {

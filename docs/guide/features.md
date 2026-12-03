@@ -57,6 +57,14 @@ except that it warns rather than fails: the warning carries its exit status
 and the start of what it printed. A report with text printed ahead of it
 (the target's own config logging while the tool loads it) is still read.
 
+The JS/TS tools vibeCheck brings with it (dependency-cruiser, jscpd, knip,
+and typescript) are exact pins in its own `package.json`, installed from its
+frozen lockfile. Every scan runs those copies by absolute path, never a PATH
+or `npx` lookup, and logs each one's version and path the first time it
+runs. A copy that reports a version other than its pin is a warning. `tsc`
+is the one exception: it runs the repo's own compiler when the repo has one,
+and the log says so.
+
 Use it by adding `.github/workflows/vibecheck.yml` (see
 [one-click install](#one-click-install)) and running it from the repo's
 Actions tab, or on a schedule. `severity_threshold` and

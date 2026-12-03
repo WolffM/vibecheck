@@ -93,6 +93,13 @@ runs:
       shell: bash
       run: |
         cd ${{ github.action_path }}
+        # This install is also the scan's JS/TS tools: dependency-cruiser,
+        # jscpd, knip and typescript are exact pins in package.json, and the
+        # runners spawn these copies by absolute path (src/tools/bundled-tools.ts)
+        # and log each one's version. No global install: a second copy is
+        # what shadowed the pin (#592). A knip bump is a commit, proved on a
+        # runner by .github/workflows/workload-proof.yml (its native parser
+        # needs AVX2).
         pnpm install --frozen-lockfile
         # Put OUR bin dir on PATH. Every later step runs with cwd set to the
         # caller's workspace, so a bare `tsx` resolves against THEIR
@@ -369,19 +376,6 @@ runs:
         else
           echo "Skipping Python-specific tools (no Python files detected)"
         fi
-
-    - name: Install JS/TS Analysis Tools
-      if: inputs.mode != 'audit'
-      shell: bash
-      run: |
-        # Install dependency-cruiser and knip globally for cross-repo analysis
-        # These tools work without config files (depcruise uses --no-config, knip auto-detects)
-        # Pinned: an unpinned install took knip 6.50.0 the day it shipped, and
-        # its native parser needs AVX2, which two runners lack. A bump is a
-        # commit, proved on a runner by .github/workflows/workload-proof.yml.
-        # typescript sits beside dependency-cruiser so it can read .ts/.tsx:
-        # without it the cruiser saw only .js, and no repo's own TypeScript.
-        npm install -g dependency-cruiser@18.9.0 typescript@5.9.3 knip@6.50.0
 
     - name: Configure NPM Authentication
       if: inputs.mode != 'audit' && inputs.vibecheck_github_package_token != ''

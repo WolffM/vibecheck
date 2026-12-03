@@ -17,18 +17,17 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 import type { Finding } from "../../core/types.js";
 import {
   findConfigFile,
   findSourceDirs,
   isToolAvailable,
-  noteToolCrash,
   noteToolUnreadable,
   runTool,
   safeParseJson,
 } from "../tool-utils.js";
+import { bundledTool, runBundledTool, versionOf } from "../bundled-tools.js";
 import {
   parseTscTextOutput,
   parseTscOutput,
@@ -41,10 +40,6 @@ import {
   type EslintOutput,
 } from "../../parsers/index.js";
 
-// ESM equivalent of __dirname
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
 /**
  * Run TypeScript type checking.
  */
@@ -53,11 +48,28 @@ export function runTsc(rootPath: string): Finding[] {
   const allFindings: Finding[] = [];
 
   try {
-    // Check main project
-    const result = spawnSync("npx", ["tsc", "--noEmit", "--pretty", "false"], {
+    // The repo's own compiler when it has one: its type errors are the ones
+    // its developers see. Else vibeCheck's pinned copy, never an npx lookup,
+    // which with no typescript installed fetches the unrelated `tsc` package.
+    const win = process.platform === "win32";
+    const ownTsc = join(rootPath, "node_modules", ".bin", win ? "tsc.cmd" : "tsc");
+    let tsc: string;
+    if (existsSync(ownTsc)) {
+      tsc = ownTsc;
+      const own = spawnSync(ownTsc, ["--version"], {
+        encoding: "utf-8",
+        shell: win,
+      });
+      console.log(
+        `  typescript ${versionOf(own.stdout ?? "") ?? "(no version)"} at ${ownTsc} (the repo's own)`,
+      );
+    } else {
+      tsc = bundledTool("typescript").path;
+    }
+    const result = spawnSync(tsc, ["--noEmit", "--pretty", "false"], {
       cwd: rootPath,
       encoding: "utf-8",
-      shell: true,
+      shell: win,
     });
 
     // tsc exits with error code when there are type errors
@@ -70,23 +82,10 @@ export function runTsc(rootPath: string): Finding[] {
     const testFixturesConfig = join(testFixturesDir, "tsconfig.json");
     if (existsSync(testFixturesConfig)) {
       console.log("  Also checking test-fixtures...");
-      // Run from vibeCheck action's directory (parent of src/tools/runners/) to use its TypeScript
-      const vibeCheckRoot = join(__dirname, "../../..");
-      const fixturesResult = spawnSync(
-        "npx",
-        [
-          "tsc",
-          "--project",
-          testFixturesConfig,
-          "--noEmit",
-          "--pretty",
-          "false",
-        ],
-        {
-          cwd: vibeCheckRoot,
-          encoding: "utf-8",
-          shell: true,
-        },
+      const fixturesResult = runBundledTool(
+        "typescript",
+        ["--project", testFixturesConfig, "--noEmit", "--pretty", "false"],
+        { cwd: rootPath, as: "tsc" },
       );
       const fixturesOutput = fixturesResult.stdout + fixturesResult.stderr;
       const fixturesDiagnostics = parseTscTextOutput(fixturesOutput);
@@ -145,25 +144,20 @@ export function runJscpd(rootPath: string, minTokens: number = 70): Finding[] {
       "**/*.snap",
     ];
 
-    // jscpd writes its report to a file; its result only says whether it crashed.
-    const result = spawnSync(
-      "npx",
+    // jscpd writes its report to a file; its result only says whether it
+    // crashed. No shell, so the patterns reach it unquoted and unexpanded.
+    runBundledTool(
+      "jscpd",
       [
-        "jscpd",
         ".",
         `--min-tokens=${minTokens}`,
         "--min-lines=5",
         "--reporters=json",
         `--output=${outputDir}`,
-        `--ignore="${ignorePatterns.join(",")}"`,
+        `--ignore=${ignorePatterns.join(",")}`,
       ],
-      {
-        cwd: rootPath,
-        encoding: "utf-8",
-        shell: true,
-      },
+      { cwd: rootPath },
     );
-    noteToolCrash("jscpd", result);
 
     if (existsSync(outputPath)) {
       const output = JSON.parse(readFileSync(outputPath, "utf-8"));
@@ -211,12 +205,6 @@ export function runDependencyCruiser(
   console.log("Running dependency-cruiser...");
 
   try {
-    const { available, useNpx } = isToolAvailable("depcruise");
-    if (!available) {
-      console.log("  dependency-cruiser not installed, skipping");
-      return [];
-    }
-
     // Determine source directories to scan
     const srcDirs = findSourceDirs(rootPath, [
       "src",
@@ -258,11 +246,7 @@ export function runDependencyCruiser(
 
     let result;
     try {
-      result = runTool("depcruise", args, {
-        cwd: rootPath,
-        useNpx,
-        tool: "dependency-cruiser",
-      });
+      result = runBundledTool("dependency-cruiser", args, { cwd: rootPath });
     } finally {
       if (generated) rmSync(generated, { recursive: true, force: true });
     }
@@ -298,23 +282,6 @@ export function runKnip(rootPath: string, configPath?: string): Finding[] {
   console.log("Running knip...");
 
   try {
-    // Check if this project has knip installed locally (check package.json)
-    const packageJsonPath = join(rootPath, "package.json");
-    let hasLocalKnip = false;
-
-    if (existsSync(packageJsonPath)) {
-      try {
-        const packageJson = JSON.parse(readFileSync(packageJsonPath, "utf-8"));
-        const allDeps = {
-          ...packageJson.dependencies,
-          ...packageJson.devDependencies,
-        };
-        hasLocalKnip = "knip" in allDeps;
-      } catch {
-        // Ignore parse errors
-      }
-    }
-
     const args = ["--reporter", "json"];
 
     // Check for config file (optional)
@@ -335,32 +302,7 @@ export function runKnip(rootPath: string, configPath?: string): Finding[] {
       console.log("  Running with auto-detection (no config file)");
     }
 
-    // Use pnpm exec if knip is a local dependency (handles pnpm's module resolution)
-    // Otherwise fall back to npx which works for npm/yarn or when knip is not local
-    let result;
-    if (hasLocalKnip) {
-      // Check if pnpm is available (pnpm-lock.yaml exists)
-      const hasPnpm = existsSync(join(rootPath, "pnpm-lock.yaml"));
-      if (hasPnpm) {
-        // Set NODE_PATH to ensure knip can resolve modules from the target repo
-        const nodeModulesPath = join(rootPath, "node_modules");
-        const env = {
-          ...process.env,
-          NODE_PATH: nodeModulesPath,
-        };
-        result = spawnSync("pnpm", ["exec", "knip", ...args], {
-          cwd: rootPath,
-          encoding: "utf-8",
-          shell: true,
-          env,
-        });
-        noteToolCrash("knip", result);
-      } else {
-        result = runTool("knip", args, { cwd: rootPath, useNpx: true });
-      }
-    } else {
-      result = runTool("knip", args, { cwd: rootPath, useNpx: true });
-    }
+    const result = runBundledTool("knip", args, { cwd: rootPath });
 
     // knip outputs JSON to stdout, exits with code 1 if issues found
     const output = result.stdout || "";

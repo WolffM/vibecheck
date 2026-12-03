@@ -6,22 +6,19 @@
  * follow imports into node_modules. Locally that walked 5,540 modules, 4,516
  * of them under packages/x/node_modules, and not ONE of cardtable's own
  * .ts files: the globally installed depcruise could not load typescript, so
- * it read .js only. action.yml now installs typescript beside it, and the
- * runner no longer follows node_modules.
+ * it read .js only. The runner no longer follows node_modules, and the
+ * cruiser that runs is vibeCheck's own pin, with typescript beside it.
  *
- * The cruiser here is this repo's own (a devDependency, with typescript
- * resolvable), run for real on a fixture.
+ * That pinned cruiser runs here for real on a fixture.
  */
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import { runDependencyCruiser } from "../src/tools/runners/typescript.js";
 
 const root = mkdtempSync(join(tmpdir(), "vibecheck-depcruise-"));
-const PATH = process.env.PATH;
 afterAll(() => {
-  process.env.PATH = PATH;
   rmSync(root, { recursive: true, force: true });
 });
 
@@ -54,7 +51,6 @@ file("node_modules/dep/x.js", 'require("./index.js");\n');
 // past vitest's 5 s unit-test default (CI run 47167492247).
 describe("dependency-cruiser with no config of the repo's own", { timeout: 60_000 }, () => {
   it("finds the cycle in the repo's TypeScript and none inside node_modules", () => {
-    process.env.PATH = `${resolve("node_modules/.bin")}:${PATH}`;
     const findings = runDependencyCruiser(root);
     const where = findings.map((f) => `${f.locations[0]?.path} ${f.message}`);
     expect(

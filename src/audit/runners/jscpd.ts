@@ -6,10 +6,10 @@
  * discloses the gap.
  */
 
-import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { runBundledTool } from "../../tools/bundled-tools.js";
 import { describeRunFailure } from "./run-failure.js";
 
 export interface ClonePair {
@@ -52,10 +52,9 @@ function normalize(rootPath: string, name: string): string {
 export function runJscpd(rootPath: string, minLines: number): JscpdResult {
   const outputDir = mkdtempSync(join(tmpdir(), "vibecheck-jscpd-"));
   try {
-    const run = spawnSync(
-      "npx",
+    const run = runBundledTool(
+      "jscpd",
       [
-        "jscpd",
         ".",
         `--min-lines=${minLines}`,
         "--min-tokens=50",
@@ -65,19 +64,13 @@ export function runJscpd(rootPath: string, minLines: number): JscpdResult {
         "--ignore",
         "**/node_modules/**,**/dist/**,**/build/**,**/.git/**,**/vendor/**,**/__snapshots__/**,**/*.min.js,**/*.snap",
       ],
-      {
-        cwd: rootPath,
-        encoding: "utf-8",
-        shell: process.platform === "win32",
-        maxBuffer: 256 * 1024 * 1024,
-        timeout: 10 * 60 * 1000,
-      },
+      { cwd: rootPath, timeout: 10 * 60 * 1000 },
     );
 
     const reportPath = join(outputDir, "jscpd-report.json");
     if (!existsSync(reportPath)) {
       // Unconditional: the `if (run.stderr)` guard swallowed every failure that
-      // spoke on stdout, and every spawn error (npx missing), leaving "no
+      // spoke on stdout, and every spawn error (a missing bin), leaving "no
       // clones found" as the only visible outcome.
       console.warn(`jscpd produced no report: ${describeRunFailure(run)}`);
       return { available: false, clones: [] };

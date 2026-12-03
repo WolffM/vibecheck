@@ -11,8 +11,8 @@
  * Paths in the result are always repo-relative.
  */
 
-import { spawnSync } from "node:child_process";
 import { join } from "node:path";
+import { runBundledTool } from "../../tools/bundled-tools.js";
 import { describeRunFailure } from "./run-failure.js";
 
 export interface DeadExport {
@@ -41,11 +41,8 @@ interface KnipJson {
 }
 
 function runKnipAt(rootPath: string, root: string): KnipJson | null {
-  const run = spawnSync("npx", ["knip", "--reporter", "json", "--no-progress"], {
+  const run = runBundledTool("knip", ["--reporter", "json", "--no-progress"], {
     cwd: root === "." ? rootPath : join(rootPath, root),
-    encoding: "utf-8",
-    shell: process.platform === "win32",
-    maxBuffer: 256 * 1024 * 1024,
     timeout: 10 * 60 * 1000,
   });
   // knip exits non-zero when it finds anything; only a missing/failed
