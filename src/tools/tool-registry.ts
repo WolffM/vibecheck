@@ -16,7 +16,7 @@ import type {
   VibeCopConfig,
 } from "../core/types.js";
 import { shouldRunTool } from "../core/config-loader.js";
-import { shouldExcludePath } from "./tool-utils.js";
+import { shouldExcludePath, toolsWithoutResultsThisRun } from "./tool-utils.js";
 import {
   runTrunk,
   runTsc,
@@ -459,10 +459,43 @@ export function executeTools(
     console.log(`\n  (Filtered ${excludedCount} findings from excluded directories)`);
   }
 
-  console.log(`\nTotal raw findings: ${filteredFindings.length}\n`);
-  
+  const findings = dropTrunkCopies(filteredFindings, tools, toolResults);
+  console.log(`\nTotal raw findings: ${findings.length}\n`);
+
   return {
-    findings: filteredFindings,
+    findings,
     toolResults,
   };
+}
+
+/**
+ * A linter vibeCheck ran itself and read is the one source for its findings:
+ * trunk's copy of them goes. The two copies share a fingerprint but not a
+ * rating. Trunk's JSON drops bandit's own severity and confidence, so trunk's
+ * bandit B608 came out medium/medium where bandit says high/low. And trunk
+ * does not run bandit on every runner. On 2026-12-04 three hadoku-housemodel
+ * scans of one commit filed, closed and refiled 20 issues as trunk's copy came
+ * and went (claw-2, claw-1, hokon). Trunk's copy stays when the direct run
+ * gave no readable report.
+ */
+function dropTrunkCopies(
+  findings: Finding[],
+  tools: ToolDefinition[],
+  toolResults: ToolResult[],
+): Finding[] {
+  const missing = toolsWithoutResultsThisRun();
+  const read = new Set(
+    tools
+      .filter((t) => TOOL_TO_TRUNK_LINTER[t.name])
+      .filter((t) => toolResults.some((r) => r.name === t.displayName && r.status === "success"))
+      .filter((t) => !missing.has(t.name))
+      .map((t) => TOOL_TO_TRUNK_LINTER[t.name]),
+  );
+  const kept = findings.filter((f) => !(f.labels.includes("via:trunk") && read.has(f.tool)));
+  if (kept.length < findings.length) {
+    console.log(
+      `  (Dropped ${findings.length - kept.length} trunk findings from ${[...read].join(", ")}: vibeCheck ran ${read.size === 1 ? "it" : "them"} directly)`,
+    );
+  }
+  return kept;
 }

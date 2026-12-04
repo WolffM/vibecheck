@@ -28,7 +28,12 @@ which enables every linter trunk suggests for the repo. vibeCheck
 never runs grype under trunk, even where the repo's own config enables it.
 Trunk stores grype's 3.5 GB vulnerability database in each checkout's own
 cache, so it filled runner disks. Vulnerable dependencies come from
-osv-scanner, which reads the same lockfiles.
+osv-scanner, which reads the same lockfiles. When Trunk also runs Ruff,
+Bandit or Mypy and vibeCheck ran that tool itself, only vibeCheck's own
+findings are kept. Trunk's output leaves out Bandit's own confidence, and
+Trunk doesn't run Bandit on every runner, so its copy gave the same finding
+a different rating from one scan to the next. Trunk's copy is used only when
+vibeCheck's own run gave no readable report.
 
 Findings are normalized, scored by severity and confidence, and written out
 two ways: a SARIF file for GitHub Code Scanning with every finding, and a

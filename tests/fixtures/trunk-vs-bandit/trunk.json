@@ -1,0 +1,28 @@
+{
+  "issues": [
+    {
+      "file": "server/housemodel/analysis/__init__.py",
+      "line": "411",
+      "message": "Possible SQL injection vector through string-based query construction.",
+      "code": "B608",
+      "level": "LEVEL_MEDIUM",
+      "linter": "bandit",
+      "issueUrl": "https://pypi.org/project/bandit/",
+      "targetType": "python",
+      "isSecurity": true,
+      "targetPath": "server/housemodel/analysis/__init__.py"
+    },
+    {
+      "file": ".github/workflows/ci.yml",
+      "line": "131",
+      "column": "21",
+      "message": "string value is redundantly quoted with any quotes",
+      "code": "quoted-strings",
+      "level": "LEVEL_HIGH",
+      "linter": "yamllint",
+      "issueUrl": "https://yamllint.readthedocs.io/en/stable/rules.html",
+      "targetType": "yaml",
+      "targetPath": ".github/workflows/ci.yml"
+    }
+  ]
+}
