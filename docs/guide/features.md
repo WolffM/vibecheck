@@ -14,19 +14,26 @@ matching tools:
 | Kotlin                | `detekt`                                                                                         |
 | Rust                  | Clippy, `cargo-audit`, `cargo-deny`                                                              |
 
+In a repo without `.trunk/trunk.yaml`, vibeCheck runs `trunk init` first,
+which enables every linter trunk suggests for the repo. vibeCheck
+never runs grype under trunk, even where the repo's own config enables it.
+Trunk stores grype's 3.5 GB vulnerability database in each checkout's own
+cache, so it filled runner disks. Vulnerable dependencies come from
+osv-scanner, which reads the same lockfiles.
+
 Findings are normalized, scored by severity and confidence, and written out
 two ways: a SARIF file for GitHub Code Scanning with every finding, and a
 GitHub issue for each finding in an issue category:
 
-| Category (`kind:` label) | From                                                |
-| ------------------------ | --------------------------------------------------- |
-| `security`               | Opengrep, Bandit                                    |
-| `secrets`                | gitleaks, trufflehog                                |
-| `vulnerable-deps`        | osv-scanner, `cargo-audit`, `cargo-deny` advisories |
-| `dead-code`              | `knip` (unused files, exports, types, deps), vulture |
-| `duplicate-code`         | `jscpd`, in code only (not JSON, markdown, text or generated files) |
+| Category (`kind:` label) | From                                                                                                                                              |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `security`               | Opengrep, Bandit                                                                                                                                  |
+| `secrets`                | gitleaks, trufflehog                                                                                                                              |
+| `vulnerable-deps`        | osv-scanner, `cargo-audit`, `cargo-deny` advisories                                                                                               |
+| `dead-code`              | `knip` (unused files, exports, types, deps), vulture                                                                                              |
+| `duplicate-code`         | `jscpd`, in code only (not JSON, markdown, text or generated files)                                                                               |
 | `circular-imports`       | dependency-cruiser `no-circular`, on the repo's own code (TypeScript included; `node_modules` is not followed) unless the repo has its own config |
-| `workflow-config`        | checkov, actionlint                                 |
+| `workflow-config`        | checkov, actionlint                                                                                                                               |
 
 Style lint, type errors and the rest (ESLint, Ruff, Mypy, markdownlint,
 yamllint, PMD, Clippy, `tsc`) never become issues: in early 2026 they filed

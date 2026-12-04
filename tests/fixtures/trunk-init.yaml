@@ -1,0 +1,47 @@
+# This file controls the behavior of Trunk: https://docs.trunk.io/cli
+# To learn more about the format of this file, see https://docs.trunk.io/reference/trunk-yaml
+version: 0.1
+cli:
+  version: 1.29.0
+# Trunk provides extensibility via plugins. (https://docs.trunk.io/plugins)
+plugins:
+  sources:
+    - id: trunk
+      ref: v1.11.0
+      uri: https://github.com/trunk-io/plugins
+# Many linters and tools depend on runtimes - configure them here. (https://docs.trunk.io/runtimes)
+runtimes:
+  enabled:
+    - node@22.16.0
+    - python@3.14.4
+# This is the section where you manage your linters. (https://docs.trunk.io/check/configuration)
+lint:
+  enabled:
+    - actionlint@1.7.12
+    - bandit@1.9.4
+    - black@26.10.1
+    - checkov@3.4.14
+    - eslint@10.16.0
+    - git-diff-check
+    - grype@0.122.1
+    - isort@9.0.2
+    - markdownlint@0.50.1
+    - osv-scanner@2.7.1
+    - oxipng@10.2.1
+    - pinact@5.0.2
+    - prettier@3.10.2
+    - ruff@0.17.6
+    - shellcheck@0.12.0
+    - shfmt@3.15.0
+    - stylelint@18.2.0
+    - svgo@4.1.0
+    - taplo@0.10.0
+    - trufflehog@3.100.1
+    - yamllint@1.38.0
+actions:
+  disabled:
+    - trunk-announce
+    - trunk-check-pre-push
+    - trunk-fmt-pre-commit
+  enabled:
+    - trunk-upgrade-available
