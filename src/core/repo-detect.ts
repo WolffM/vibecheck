@@ -7,33 +7,50 @@
  * Reference: vibeCheck_spec.md section 5.3
  */
 
+import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { readdir } from "node:fs/promises";
-import { join, resolve } from "node:path";
+import { extname, join, resolve } from "node:path";
+import { COMMON_EXCLUDE_DIRS } from "../tools/tool-utils.js";
 import type { Language, PackageManager, RepoProfile } from "./types.js";
 
 /**
- * Check if any files with a given extension exist in common directories.
+ * The extensions of every file in the repo: what git tracks (so ignored
+ * scratch never counts), or outside git a walk of the tree. Either way, files
+ * under build output or vendored dependencies (COMMON_EXCLUDE_DIRS) are not
+ * the repo's own. The whole tree, because the code is not always near the
+ * root: hadoku-housemodel's Python lives in server/housemodel/ingest/parsers.
  */
-function hasFilesWithExtension(
-  rootPath: string,
-  extension: string,
-  dirs: string[],
-): boolean {
-  for (const dir of dirs) {
-    const dirPath = join(rootPath, dir);
-    if (existsSync(dirPath)) {
-      try {
-        const files = readdirSync(dirPath);
-        if (files.some((f) => f.endsWith(extension))) {
-          return true;
-        }
-      } catch {
-        // ignore
-      }
-    }
-  }
-  return false;
+function repoFileExtensions(rootPath: string): Set<string> {
+  const inGit = spawnSync("git", ["rev-parse", "--is-inside-work-tree"], {
+    cwd: rootPath,
+    encoding: "utf-8",
+  });
+  const files =
+    inGit.status === 0 && inGit.stdout.trim() === "true"
+      ? execFileSync("git", ["ls-files", "-z"], {
+          cwd: rootPath,
+          encoding: "utf-8",
+          maxBuffer: 64 * 1024 * 1024,
+        })
+          .split("\0")
+          .filter((f) => f.length > 0)
+      : walk(rootPath, "");
+  const excluded = new Set(COMMON_EXCLUDE_DIRS);
+  return new Set(
+    files
+      .filter((f) => !f.split("/").some((part) => excluded.has(part)))
+      .map((f) => extname(f)),
+  );
+}
+
+function walk(rootPath: string, dir: string): string[] {
+  const excluded = new Set(COMMON_EXCLUDE_DIRS);
+  return readdirSync(join(rootPath, dir), { withFileTypes: true }).flatMap((entry) => {
+    const path = dir ? `${dir}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) return excluded.has(entry.name) ? [] : walk(rootPath, path);
+    return entry.isFile() ? [path] : [];
+  });
 }
 
 /**
@@ -57,6 +74,7 @@ function detectPackageManager(rootPath: string): PackageManager {
  */
 async function detectLanguages(rootPath: string): Promise<Language[]> {
   const languages: Language[] = [];
+  const extensions = repoFileExtensions(rootPath);
 
   // TypeScript detection
   const hasTsConfig =
@@ -94,15 +112,7 @@ async function detectLanguages(rootPath: string): Promise<Language[]> {
     existsSync(join(rootPath, "requirements.txt")) ||
     existsSync(join(rootPath, "Pipfile"));
 
-  // Also check for .py files in common directories (including test-fixtures for demo)
-  const hasPythonFiles = hasFilesWithExtension(rootPath, ".py", [
-    "src",
-    "lib",
-    "app",
-    "scripts",
-    "test-fixtures",
-    ".",
-  ]);
+  const hasPythonFiles = extensions.has(".py");
 
   if (hasPythonProject || hasPythonFiles) {
     languages.push("python");
@@ -119,15 +129,7 @@ async function detectLanguages(rootPath: string): Promise<Language[]> {
   // Rust detection - check for project files or .rs files in key directories
   const hasRustProject = existsSync(join(rootPath, "Cargo.toml"));
 
-  // Also check for .rs files in common directories (including test-fixtures for demo)
-  const hasRustFiles = hasFilesWithExtension(rootPath, ".rs", [
-    "src",
-    "lib",
-    "bin",
-    "examples",
-    "test-fixtures",
-    ".",
-  ]);
+  const hasRustFiles = extensions.has(".rs");
 
   if (hasRustProject || hasRustFiles) {
     languages.push("rust");
@@ -139,14 +141,7 @@ async function detectLanguages(rootPath: string): Promise<Language[]> {
     existsSync(join(rootPath, "build.gradle")) ||
     existsSync(join(rootPath, "build.gradle.kts"));
 
-  // Also check for .java files in common directories (including test-fixtures for demo)
-  const hasJavaFiles = hasFilesWithExtension(rootPath, ".java", [
-    "src",
-    "lib",
-    "app",
-    "test-fixtures",
-    ".",
-  ]);
+  const hasJavaFiles = extensions.has(".java");
 
   if (hasJavaProject || hasJavaFiles) {
     languages.push("java");
@@ -157,14 +152,7 @@ async function detectLanguages(rootPath: string): Promise<Language[]> {
     existsSync(join(rootPath, "build.gradle.kts")) ||
     existsSync(join(rootPath, "settings.gradle.kts"));
 
-  const hasKotlinFiles = hasFilesWithExtension(rootPath, ".kt", [
-    "src",
-    "app",
-    "composeApp",
-    "shared",
-    "test-fixtures",
-    ".",
-  ]);
+  const hasKotlinFiles = extensions.has(".kt");
 
   if (hasKotlinProject || hasKotlinFiles) {
     languages.push("kotlin");

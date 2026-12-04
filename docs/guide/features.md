@@ -14,6 +14,15 @@ matching tools:
 | Kotlin                | `detekt`                                                                                         |
 | Rust                  | Clippy, `cargo-audit`, `cargo-deny`                                                              |
 
+A language counts when a file of it is anywhere in what git tracks, not only
+near the root. Build output and vendored directories (`node_modules`,
+`dist`, `target`, `.venv` and the like) don't count. TypeScript and
+JavaScript are the exception: they need a `package.json` or `tsconfig.json`
+at the root, which is where knip and dependency-cruiser run. A tool's
+cadence (`enabled: weekly` in the config, and every tool's default) says how
+often it runs, and only where its language is present. `enabled: true` runs
+it regardless.
+
 In a repo without `.trunk/trunk.yaml`, vibeCheck runs `trunk init` first,
 which enables every linter trunk suggests for the repo. vibeCheck
 never runs grype under trunk, even where the repo's own config enables it.

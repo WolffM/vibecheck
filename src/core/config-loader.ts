@@ -135,10 +135,12 @@ export function shouldRunTool(
   if (enabled === false) return false;
   if (enabled === true) return true;
 
-  // Cadence-based enablement
+  // A cadence says when a tool runs; its detector still says whether it
+  // applies. Every tool's default is a cadence, so without this every tool ran
+  // on every repo (knip on Python: "Unable to find package.json").
   if (enabled === "daily" || enabled === "weekly" || enabled === "monthly") {
     const cadenceOrder = { daily: 0, weekly: 1, monthly: 2 };
-    return cadenceOrder[currentCadence] >= cadenceOrder[enabled];
+    return cadenceOrder[currentCadence] >= cadenceOrder[enabled] && toolDetector();
   }
 
   // Auto-detect
