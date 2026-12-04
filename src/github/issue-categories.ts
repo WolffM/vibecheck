@@ -14,6 +14,7 @@ import {
   type IssueCategory,
   type Severity,
 } from "../core/types.js";
+import { isTestFile } from "../audit/git-arrival.js";
 import { meetsThresholds } from "../scoring/index.js";
 
 /** knip issue types that mean unused code or unused dependencies. */
@@ -32,7 +33,6 @@ const KNIP_DEAD_CODE_TYPES = new Set([
 
 const TOOL_CATEGORY: Record<string, IssueCategory> = {
   opengrep: "security",
-  bandit: "security",
   gitleaks: "secrets",
   trufflehog: "secrets",
   "osv-scanner": "vulnerable-deps",
@@ -43,6 +43,23 @@ const TOOL_CATEGORY: Record<string, IssueCategory> = {
   actionlint: "workflow-config",
 };
 
+/**
+ * Bandit's B101 (assert_used) and nothing else, in test files only. An assert
+ * is a security problem where `python -O` strips it from production code;
+ * in a test it is how the test checks. Since vibeCheck reads bandit's own
+ * ratings (B101 is LOW/HIGH, over the issue thresholds), hadoku-housemodel
+ * filed one issue per test file for it. A B101 in production code, or merged
+ * with any other rule, is still an issue. Rule ids of a merged finding are
+ * joined with "+".
+ */
+function assertsInTests(finding: Finding): boolean {
+  return (
+    finding.ruleId.split("+").every((rule) => rule === "B101") &&
+    finding.locations.length > 0 &&
+    finding.locations.every((loc) => isTestFile(loc.path))
+  );
+}
+
 /** The issue category a finding belongs to, or null when it is not issue-worthy. */
 export function issueCategory(finding: Finding): IssueCategory | null {
   const tool = finding.tool.toLowerCase();
@@ -50,6 +67,8 @@ export function issueCategory(finding: Finding): IssueCategory | null {
   if (fixed) return fixed;
 
   switch (tool) {
+    case "bandit":
+      return assertsInTests(finding) ? null : "security";
     case "knip":
       return KNIP_DEAD_CODE_TYPES.has(finding.ruleId) ? "dead-code" : null;
     case "dependency-cruiser":
