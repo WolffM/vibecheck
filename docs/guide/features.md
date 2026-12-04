@@ -78,7 +78,10 @@ read as "no findings": its open issues stay open, and the run fails naming
 the tool and the machine. A crashed command is never retried through
 `npx`. knip that runs but prints no JSON report is treated the same way,
 except that it warns rather than fails: the warning carries its exit status
-and the start of what it printed. A report with text printed ahead of it
+and the start of what it printed. A linter that fails under Trunk (Trunk
+lists it under `taskFailures`, apart from its issues) warns the same way,
+naming the linter, how many runs failed, and Trunk's reason. A report with
+text printed ahead of it
 (the target's own config logging while the tool loads it) is still read.
 
 The JS/TS tools vibeCheck brings with it (dependency-cruiser, jscpd, knip,

@@ -14,7 +14,7 @@ import {
   noteToolUnreadable,
 } from "./tool-utils.js";
 import { trunkExcludeFilter } from "./trunk-config.js";
-import { parseTrunkOutput } from "../parsers/index.js";
+import { parseTrunkOutput, type TrunkOutput } from "../parsers/index.js";
 import { MAX_OUTPUT_BUFFER, TOOL_INIT_TIMEOUT_MS } from "../utils/shared.js";
 
 // Re-export all language-specific runners
@@ -34,6 +34,41 @@ export { runClippy, runCargoAudit, runCargoDeny } from "./runners/rust.js";
 // ============================================================================
 // Trunk Runner (kept here due to complexity and special handling)
 // ============================================================================
+
+/**
+ * Trunk reports a linter run that failed under `taskFailures`, apart from the
+ * issues, and still exits as a normal check, so vibeCheck never saw one. On
+ * 2026-12-04 trunk on hadoku-housemodel listed 27 failed eslint runs and 2
+ * failed stylelint runs; the same day a claw-1 scan there got no bandit or
+ * yamllint findings from trunk, with nothing logged to say why. Each linter
+ * with a failed run is missing findings: it is
+ * recorded like any tool without a readable report (a warning, and its open
+ * issues stay open), with what trunk's detail file says went wrong.
+ */
+export function noteTrunkTaskFailures(output: TrunkOutput, rootPath: string): void {
+  const byLinter = new Map<string, { files: string[]; detailPath?: string }>();
+  for (const failure of output.taskFailures ?? []) {
+    const entry = byLinter.get(failure.name) ?? { files: [], detailPath: failure.detailPath };
+    entry.files.push(failure.message);
+    byLinter.set(failure.name, entry);
+  }
+  for (const [linter, { files, detailPath }] of byLinter) {
+    noteToolUnreadable(
+      linter,
+      undefined,
+      `trunk's ${linter} failed on ${files.length} run(s), first ${files[0]}: ${trunkFailureTitle(rootPath, detailPath)}`,
+    );
+  }
+}
+
+/** The `title:` of a trunk failure detail file, or why there is none. */
+function trunkFailureTitle(rootPath: string, detailPath: string | undefined): string {
+  if (!detailPath) return "trunk gave no detail file";
+  const path = join(rootPath, detailPath);
+  if (!existsSync(path)) return `detail file ${detailPath} is missing`;
+  const title = /^title:\s*(.*)$/m.exec(readFileSync(path, "utf-8"));
+  return title ? title[1].trim() : `no title in ${detailPath}`;
+}
 
 /**
  * Run Trunk check and capture output.
@@ -221,6 +256,7 @@ export function runTrunk(
           );
           return [];
         }
+        noteTrunkTaskFailures(trunkOutput, rootPath);
         // Check if issues field exists
         if (!trunkOutput.issues || trunkOutput.issues.length === 0) {
           const fileCount = trunkOutput.checkStats?.fileCount || "unknown";

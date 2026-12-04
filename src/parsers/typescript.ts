@@ -467,6 +467,8 @@ interface TrunkIssue {
 
 export interface TrunkOutput {
   issues: TrunkIssue[];
+  /** A linter run that failed: `name` is the linter, `message` its file. */
+  taskFailures?: { name: string; message: string; detailPath?: string }[];
 }
 
 /**

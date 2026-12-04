@@ -1,0 +1,175 @@
+{
+  "issues": [
+    {
+      "file": ".github/workflows/ci.yml",
+      "line": "131",
+      "column": "21",
+      "message": "string value is redundantly quoted with any quotes",
+      "code": "quoted-strings",
+      "level": "LEVEL_HIGH",
+      "linter": "yamllint",
+      "issueUrl": "https://yamllint.readthedocs.io/en/stable/rules.html",
+      "targetType": "yaml",
+      "targetPath": ".github/workflows/ci.yml"
+    },
+    {
+      "file": ".github/workflows/publish.yml",
+      "line": "19",
+      "column": "21",
+      "message": "string value is redundantly quoted with any quotes",
+      "code": "quoted-strings",
+      "level": "LEVEL_HIGH",
+      "linter": "yamllint",
+      "issueUrl": "https://yamllint.readthedocs.io/en/stable/rules.html",
+      "targetType": "yaml",
+      "targetPath": ".github/workflows/publish.yml"
+    }
+  ],
+  "taskFailures": [
+    {
+      "name": "eslint",
+      "message": ".stylelintrc.cjs",
+      "detailPath": ".trunk/out/e3m8m.yaml"
+    },
+    {
+      "name": "eslint",
+      "message": "eslint.config.js",
+      "detailPath": ".trunk/out/IUhIg.yaml"
+    },
+    {
+      "name": "eslint",
+      "message": "src/App.tsx",
+      "detailPath": ".trunk/out/WDc8X.yaml"
+    },
+    {
+      "name": "eslint",
+      "message": "src/Ledger.tsx",
+      "detailPath": ".trunk/out/EA48H.yaml"
+    },
+    {
+      "name": "eslint",
+      "message": "src/components/layout.tsx",
+      "detailPath": ".trunk/out/tC9Op.yaml"
+    },
+    {
+      "name": "eslint",
+      "message": "src/entry.tsx",
+      "detailPath": ".trunk/out/AlT8J.yaml"
+    },
+    {
+      "name": "eslint",
+      "message": "src/views/DecisionView.tsx",
+      "detailPath": ".trunk/out/Igu5U.yaml"
+    },
+    {
+      "name": "eslint",
+      "message": "src/views/DocumentsView.tsx",
+      "detailPath": ".trunk/out/UW48S.yaml"
+    },
+    {
+      "name": "eslint",
+      "message": "src/views/ExpendituresView.tsx",
+      "detailPath": ".trunk/out/6U6Dm.yaml"
+    },
+    {
+      "name": "eslint",
+      "message": "src/views/LandlordView.tsx",
+      "detailPath": ".trunk/out/6pUxk.yaml"
+    },
+    {
+      "name": "eslint",
+      "message": "src/views/OverviewView.tsx",
+      "detailPath": ".trunk/out/JD8n3.yaml"
+    },
+    {
+      "name": "eslint",
+      "message": "src/views/RecordsView.tsx",
+      "detailPath": ".trunk/out/GerNC.yaml"
+    },
+    {
+      "name": "eslint",
+      "message": "src/views/TaxFormsView.tsx",
+      "detailPath": ".trunk/out/aoz8R.yaml"
+    },
+    {
+      "name": "eslint",
+      "message": "src/views/UploadCard.tsx",
+      "detailPath": ".trunk/out/d28c4.yaml"
+    },
+    {
+      "name": "eslint",
+      "message": "src/views/decisionCharts.tsx",
+      "detailPath": ".trunk/out/hWr4R.yaml"
+    },
+    {
+      "name": "eslint",
+      "message": "src/views/expenditureCharts.tsx",
+      "detailPath": ".trunk/out/Cd8hC.yaml"
+    },
+    {
+      "name": "eslint",
+      "message": "src/api.test.ts",
+      "detailPath": ".trunk/out/3b6VX.yaml"
+    },
+    {
+      "name": "eslint",
+      "message": "src/api.ts",
+      "detailPath": ".trunk/out/TryCL.yaml"
+    },
+    {
+      "name": "eslint",
+      "message": "src/components/useWidth.ts",
+      "detailPath": ".trunk/out/JCnxK.yaml"
+    },
+    {
+      "name": "eslint",
+      "message": "src/format.test.ts",
+      "detailPath": ".trunk/out/OXYg5.yaml"
+    },
+    {
+      "name": "eslint",
+      "message": "src/format.ts",
+      "detailPath": ".trunk/out/WIOv4.yaml"
+    },
+    {
+      "name": "eslint",
+      "message": "src/globals.d.ts",
+      "detailPath": ".trunk/out/s1CNn.yaml"
+    },
+    {
+      "name": "eslint",
+      "message": "src/views/decisionShared.ts",
+      "detailPath": ".trunk/out/GHDpa.yaml"
+    },
+    {
+      "name": "eslint",
+      "message": "src/views/expenditureShared.test.ts",
+      "detailPath": ".trunk/out/N0hXH.yaml"
+    },
+    {
+      "name": "eslint",
+      "message": "src/views/expenditureShared.ts",
+      "detailPath": ".trunk/out/fJJ8R.yaml"
+    },
+    {
+      "name": "eslint",
+      "message": "src/views/useResearch.ts",
+      "detailPath": ".trunk/out/rNFX7.yaml"
+    },
+    {
+      "name": "eslint",
+      "message": "vite.config.ts",
+      "detailPath": ".trunk/out/xjxpJ.yaml"
+    },
+    {
+      "name": "stylelint",
+      "message": "src/styles/index.css",
+      "detailPath": ".trunk/out/K7iFF.yaml"
+    },
+    {
+      "name": "stylelint",
+      "message": "src/styles/index.css",
+      "detailPath": ".trunk/out/2aO8R.yaml"
+    }
+  ]
+}
