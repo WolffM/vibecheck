@@ -67,6 +67,20 @@ export function trunkTaskFailuresThisRun(): ReadonlyMap<string, string> {
   return trunkFailures;
 }
 
+/**
+ * One line naming every linter trunk ran and every one that failed. It is
+ * the evidence fleet-manager's `trunk-linters` job proof matches: on seven
+ * claws in 2026-12 trunk's bandit, black, isort and yamllint could not
+ * execute ("execve failed: Permission denied") while every scan succeeded.
+ * A linter that failed may be missing from `lintActions`, so it counts as
+ * run either way.
+ */
+export function trunkLinterSummary(output: TrunkOutput): string {
+  const failed = [...new Set((output.taskFailures ?? []).map((f) => f.name))].sort();
+  const ran = [...new Set([...(output.lintActions ?? []).map((a) => a.linter), ...failed])].sort();
+  return `  Trunk linters: ${ran.length} ran (${ran.join(", ")}), ${failed.length} failed${failed.length ? `: ${failed.join(", ")}` : ""}`;
+}
+
 /** The `title:` of a trunk failure detail file, or why there is none. */
 function trunkFailureTitle(rootPath: string, detailPath: string | undefined): string {
   if (!detailPath) return "trunk gave no detail file";
@@ -263,6 +277,7 @@ export function runTrunk(
           return [];
         }
         noteTrunkTaskFailures(trunkOutput, rootPath);
+        console.log(trunkLinterSummary(trunkOutput));
         // Check if issues field exists
         if (!trunkOutput.issues || trunkOutput.issues.length === 0) {
           const fileCount = trunkOutput.checkStats?.fileCount || "unknown";

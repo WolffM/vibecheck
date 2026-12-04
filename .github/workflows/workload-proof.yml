@@ -16,6 +16,15 @@
 # first version of this proof passed on claw-5 by running this repo's own
 # knip, which was then a different version (#592).
 #
+# The same scan is the job proof for `trunk-linters`. Its evidence is
+# vibeCheck's own line "Trunk linters: N ran (..., bandit, ...), 0 failed":
+# on seven claws in 2026-12 trunk's cached Python linters could not execute
+# ("execve failed: Permission denied") while every scan succeeded. This repo's
+# own trunk.yaml goes first, so `trunk init` enables what it does in a fleet
+# repo without one (bandit, black, isort, ruff, yamllint at trunk's current
+# versions), not this repo's pins. A node must also run knip (avx2) for the
+# scan to finish at all.
+#
 # No side effects: skip_issues files nothing, autofix_prs stays off, and the
 # token is read-only. Dispatch only; nothing triggers it on a push.
 name: Workload proof
@@ -40,6 +49,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
+
+      - name: Drop this repo's own trunk config, so trunk init runs as in a fleet repo
+        run: rm -rf .trunk
 
       # The action as every scan uses it, from its own checkout.
       - name: Run vibeCheck

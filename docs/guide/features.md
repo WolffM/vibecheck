@@ -87,7 +87,8 @@ and the start of what it printed. A linter that fails under Trunk (Trunk
 lists it under `taskFailures`, apart from its issues) warns the same way,
 naming the linter, how many runs failed, and Trunk's reason. The exception
 is a linter vibeCheck also runs itself, which only gets a log line when its
-own run reads cleanly. A report with
+own run reads cleanly. Every scan also logs one line naming each linter
+Trunk ran and each that failed. A report with
 text printed ahead of it
 (the target's own config logging while the tool loads it) is still read.
 

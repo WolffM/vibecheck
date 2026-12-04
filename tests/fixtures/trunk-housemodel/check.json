@@ -171,5 +171,205 @@
       "message": "src/styles/index.css",
       "detailPath": ".trunk/out/2aO8R.yaml"
     }
+  ],
+  "lintActions": [
+    {
+      "paths": [
+        ".github/workflows/ci.yml"
+      ],
+      "linter": "actionlint",
+      "fileGroupName": "github-workflow",
+      "command": "lint",
+      "verb": "TRUNK_VERB_CHECK",
+      "actionDurationMs": "52",
+      "cacheHit": "CACHE_HIT_NONE"
+    },
+    {
+      "paths": [
+        "server/housemodel/__init__.py"
+      ],
+      "linter": "bandit",
+      "fileGroupName": "python",
+      "command": "lint",
+      "verb": "TRUNK_VERB_CHECK",
+      "actionDurationMs": "3615",
+      "cacheHit": "CACHE_HIT_NONE"
+    },
+    {
+      "paths": [
+        "server/housemodel/__init__.py"
+      ],
+      "linter": "black",
+      "fileGroupName": "python",
+      "command": "format",
+      "verb": "TRUNK_VERB_FMT",
+      "actionDurationMs": "7662",
+      "cacheHit": "CACHE_HIT_NONE"
+    },
+    {
+      "paths": [
+        ".access-lists.json"
+      ],
+      "linter": "checkov",
+      "fileGroupName": "json",
+      "command": "lint",
+      "verb": "TRUNK_VERB_CHECK",
+      "actionDurationMs": "15303",
+      "cacheHit": "CACHE_HIT_NONE"
+    },
+    {
+      "paths": [
+        ".access-lists.json"
+      ],
+      "linter": "git-diff-check",
+      "fileGroupName": "ALL",
+      "command": "lint",
+      "verb": "TRUNK_VERB_CHECK",
+      "actionDurationMs": "28",
+      "cacheHit": "CACHE_HIT_NONE"
+    },
+    {
+      "paths": [
+        "pnpm-lock.yaml"
+      ],
+      "linter": "grype",
+      "fileGroupName": "lockfile",
+      "command": "fs-vuln",
+      "verb": "TRUNK_VERB_CHECK",
+      "actionDurationMs": "347834",
+      "cacheHit": "CACHE_HIT_NONE"
+    },
+    {
+      "paths": [
+        "server/housemodel/__init__.py"
+      ],
+      "linter": "isort",
+      "fileGroupName": "python",
+      "command": "format",
+      "verb": "TRUNK_VERB_FMT",
+      "actionDurationMs": "580",
+      "cacheHit": "CACHE_HIT_NONE"
+    },
+    {
+      "paths": [
+        "AGENTS.md"
+      ],
+      "linter": "markdownlint",
+      "fileGroupName": "markdown",
+      "command": "lint",
+      "verb": "TRUNK_VERB_CHECK",
+      "actionDurationMs": "3119",
+      "cacheHit": "CACHE_HIT_NONE"
+    },
+    {
+      "paths": [
+        "pnpm-lock.yaml"
+      ],
+      "linter": "osv-scanner",
+      "fileGroupName": "lockfile",
+      "command": "scan",
+      "verb": "TRUNK_VERB_CHECK",
+      "actionDurationMs": "4000",
+      "cacheHit": "CACHE_HIT_NONE"
+    },
+    {
+      "paths": [
+        ".stylelintrc.cjs"
+      ],
+      "linter": "oxlint",
+      "fileGroupName": "javascript",
+      "command": "lint",
+      "verb": "TRUNK_VERB_CHECK",
+      "actionDurationMs": "744",
+      "cacheHit": "CACHE_HIT_NONE"
+    },
+    {
+      "paths": [
+        ".github/workflows/ci.yml"
+      ],
+      "linter": "pinact",
+      "fileGroupName": "github-workflow",
+      "command": "lint",
+      "verb": "TRUNK_VERB_CHECK",
+      "actionDurationMs": "590",
+      "cacheHit": "CACHE_HIT_NONE"
+    },
+    {
+      "paths": [
+        ".access-lists.json"
+      ],
+      "linter": "prettier",
+      "fileGroupName": "json",
+      "command": "format",
+      "verb": "TRUNK_VERB_FMT",
+      "actionDurationMs": "1060",
+      "cacheHit": "CACHE_HIT_NONE"
+    },
+    {
+      "paths": [
+        "server/housemodel/__init__.py"
+      ],
+      "linter": "ruff",
+      "fileGroupName": "python",
+      "command": "lint",
+      "verb": "TRUNK_VERB_CHECK",
+      "actionDurationMs": "388",
+      "cacheHit": "CACHE_HIT_NONE"
+    },
+    {
+      "paths": [
+        ".husky/pre-commit"
+      ],
+      "linter": "shellcheck",
+      "fileGroupName": "shell",
+      "command": "lint",
+      "verb": "TRUNK_VERB_CHECK",
+      "actionDurationMs": "142",
+      "cacheHit": "CACHE_HIT_NONE"
+    },
+    {
+      "paths": [
+        ".husky/pre-commit"
+      ],
+      "linter": "shfmt",
+      "fileGroupName": "shell",
+      "command": "format",
+      "verb": "TRUNK_VERB_FMT",
+      "actionDurationMs": "31",
+      "cacheHit": "CACHE_HIT_NONE"
+    },
+    {
+      "paths": [
+        ".trunk/configs/ruff.toml"
+      ],
+      "linter": "taplo",
+      "fileGroupName": "toml",
+      "command": "format",
+      "verb": "TRUNK_VERB_FMT",
+      "actionDurationMs": "252",
+      "cacheHit": "CACHE_HIT_NONE"
+    },
+    {
+      "paths": [
+        ".access-lists.json"
+      ],
+      "linter": "trufflehog",
+      "fileGroupName": "ALL",
+      "command": "lint",
+      "verb": "TRUNK_VERB_CHECK",
+      "actionDurationMs": "9384",
+      "cacheHit": "CACHE_HIT_NONE"
+    },
+    {
+      "paths": [
+        ".github/workflows/ci.yml"
+      ],
+      "linter": "yamllint",
+      "fileGroupName": "yaml",
+      "command": "lint",
+      "verb": "TRUNK_VERB_CHECK",
+      "actionDurationMs": "1220",
+      "cacheHit": "CACHE_HIT_NONE"
+    }
   ]
 }

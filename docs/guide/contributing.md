@@ -115,6 +115,12 @@ evidence line, `avx2 proof: knip reported N findings` with N
 above zero, prints only after the scan finished (a crashed tool fails it
 first) and knip's report reached the results.
 
+The same scan is the proof for the `trunk-linters` label. The workflow first
+removes this repo's own `.trunk` config, so `trunk init` enables what it
+does in a fleet repo without one, Python linters included. The evidence is
+vibeCheck's own log line, `Trunk linters: N ran (...), 0 failed`, with
+bandit among them.
+
 ## How it deploys
 
 There is no server to deploy: vibeCheck ships as a GitHub Action that a

@@ -469,6 +469,8 @@ export interface TrunkOutput {
   issues: TrunkIssue[];
   /** A linter run that failed: `name` is the linter, `message` its file. */
   taskFailures?: { name: string; message: string; detailPath?: string }[];
+  /** Each linter run trunk carried out; a failed one may be missing here. */
+  lintActions?: { linter: string }[];
 }
 
 /**
