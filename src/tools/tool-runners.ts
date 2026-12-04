@@ -40,10 +40,10 @@ export { runClippy, runCargoAudit, runCargoDeny } from "./runners/rust.js";
  * issues, and still exits as a normal check, so vibeCheck never saw one. On
  * 2026-12-04 trunk on hadoku-housemodel listed 27 failed eslint runs and 2
  * failed stylelint runs; the same day a claw-1 scan there got no bandit or
- * yamllint findings from trunk, with nothing logged to say why. Each linter
- * with a failed run is missing findings: it is
- * recorded like any tool without a readable report (a warning, and its open
- * issues stay open), with what trunk's detail file says went wrong.
+ * yamllint findings from trunk, with nothing logged to say why (trunk's
+ * bandit, black, isort and yamllint all fail there: "Error while executing").
+ * Each failure is kept here, per linter, with what trunk's detail file says
+ * went wrong; once every tool has run, executeTools decides what it costs.
  */
 export function noteTrunkTaskFailures(output: TrunkOutput, rootPath: string): void {
   const byLinter = new Map<string, { files: string[]; detailPath?: string }>();
@@ -53,12 +53,18 @@ export function noteTrunkTaskFailures(output: TrunkOutput, rootPath: string): vo
     byLinter.set(failure.name, entry);
   }
   for (const [linter, { files, detailPath }] of byLinter) {
-    noteToolUnreadable(
+    trunkFailures.set(
       linter,
-      undefined,
       `trunk's ${linter} failed on ${files.length} run(s), first ${files[0]}: ${trunkFailureTitle(rootPath, detailPath)}`,
     );
   }
+}
+
+const trunkFailures = new Map<string, string>();
+
+/** Each trunk linter with a failed run this scan, with why. */
+export function trunkTaskFailuresThisRun(): ReadonlyMap<string, string> {
+  return trunkFailures;
 }
 
 /** The `title:` of a trunk failure detail file, or why there is none. */

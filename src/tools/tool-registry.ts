@@ -16,7 +16,7 @@ import type {
   VibeCopConfig,
 } from "../core/types.js";
 import { shouldRunTool } from "../core/config-loader.js";
-import { shouldExcludePath, toolsWithoutResultsThisRun } from "./tool-utils.js";
+import { noteToolUnreadable, shouldExcludePath, toolsWithoutResultsThisRun } from "./tool-utils.js";
 import {
   runTrunk,
   runTsc,
@@ -35,6 +35,7 @@ import {
   runClippy,
   runCargoAudit,
   runCargoDeny,
+  trunkTaskFailuresThisRun,
 } from "./tool-runners.js";
 
 // ============================================================================
@@ -459,13 +460,47 @@ export function executeTools(
     console.log(`\n  (Filtered ${excludedCount} findings from excluded directories)`);
   }
 
-  const findings = dropTrunkCopies(filteredFindings, tools, toolResults);
+  const direct = lintersReadDirectly(tools, toolResults);
+  settleTrunkFailures(direct);
+  const findings = dropTrunkCopies(filteredFindings, direct);
   console.log(`\nTotal raw findings: ${findings.length}\n`);
 
   return {
     findings,
     toolResults,
   };
+}
+
+/**
+ * The trunk linters (ruff, bandit, mypy) vibeCheck also ran itself this scan
+ * and got a readable report from.
+ */
+function lintersReadDirectly(tools: ToolDefinition[], toolResults: ToolResult[]): Set<string> {
+  const missing = toolsWithoutResultsThisRun();
+  return new Set(
+    tools
+      .filter((t) => TOOL_TO_TRUNK_LINTER[t.name])
+      .filter((t) => toolResults.some((r) => r.name === t.displayName && r.status === "success"))
+      .filter((t) => !missing.has(t.name))
+      .map((t) => TOOL_TO_TRUNK_LINTER[t.name]),
+  );
+}
+
+/**
+ * A linter that failed under trunk is missing findings (a warning, and its
+ * open issues stay open), unless vibeCheck ran it itself and read it: then
+ * its findings are all here, and trunk's failure is only logged. On claw-1
+ * trunk's bandit fails on every scan of hadoku-housemodel while vibeCheck's
+ * own bandit reads 1786 findings.
+ */
+function settleTrunkFailures(direct: Set<string>): void {
+  for (const [linter, why] of trunkTaskFailuresThisRun()) {
+    if (direct.has(linter)) {
+      console.log(`  (${why}; vibeCheck's own ${linter} run stands)`);
+    } else {
+      noteToolUnreadable(linter, undefined, why);
+    }
+  }
 }
 
 /**
@@ -478,23 +513,11 @@ export function executeTools(
  * and went (claw-2, claw-1, hokon). Trunk's copy stays when the direct run
  * gave no readable report.
  */
-function dropTrunkCopies(
-  findings: Finding[],
-  tools: ToolDefinition[],
-  toolResults: ToolResult[],
-): Finding[] {
-  const missing = toolsWithoutResultsThisRun();
-  const read = new Set(
-    tools
-      .filter((t) => TOOL_TO_TRUNK_LINTER[t.name])
-      .filter((t) => toolResults.some((r) => r.name === t.displayName && r.status === "success"))
-      .filter((t) => !missing.has(t.name))
-      .map((t) => TOOL_TO_TRUNK_LINTER[t.name]),
-  );
-  const kept = findings.filter((f) => !(f.labels.includes("via:trunk") && read.has(f.tool)));
+function dropTrunkCopies(findings: Finding[], direct: Set<string>): Finding[] {
+  const kept = findings.filter((f) => !(f.labels.includes("via:trunk") && direct.has(f.tool)));
   if (kept.length < findings.length) {
     console.log(
-      `  (Dropped ${findings.length - kept.length} trunk findings from ${[...read].join(", ")}: vibeCheck ran ${read.size === 1 ? "it" : "them"} directly)`,
+      `  (Dropped ${findings.length - kept.length} trunk findings from ${[...direct].join(", ")}: vibeCheck ran ${direct.size === 1 ? "it" : "them"} directly)`,
     );
   }
   return kept;
