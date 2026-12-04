@@ -11,41 +11,29 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import {
-  trunkEnabledLinters,
-  trunkExcludeFilter,
-} from "../src/tools/tool-runners.js";
+import { trunkExcludeFilter } from "../src/tools/trunk-config.js";
 
 const read = (path: string) =>
   readFileSync(join(import.meta.dirname, "..", path), "utf-8");
-const initConfig = read("tests/fixtures/trunk-init.yaml");
-const ownConfig = read(".trunk/trunk.yaml");
 
 describe("trunk linters vibeCheck excludes", () => {
-  it("reads the linters a trunk init config enables, and nothing else", () => {
-    const enabled = trunkEnabledLinters(initConfig);
-    expect(enabled).toContain("grype");
-    expect(enabled).toContain("osv-scanner");
-    expect(enabled).toContain("git-diff-check");
-    expect(enabled).toHaveLength(21);
-    // runtimes and actions have their own enabled lists
-    expect(enabled).not.toContain("node");
-    expect(enabled).not.toContain("trunk-upgrade-available");
-  });
-
   it("filters grype out where trunk init turned it on", () => {
-    expect(trunkExcludeFilter(initConfig)).toBe("--filter=-grype");
+    expect(trunkExcludeFilter(read("tests/fixtures/trunk-init.yaml"))).toBe(
+      "--filter=-grype",
+    );
   });
 
   it("names no linter the config doesn't enable", () => {
     // Trunk answers --filter=-grype in this repo with "[--filter] 'grype' is
     // not a supported linter" and runs nothing.
-    expect(trunkEnabledLinters(ownConfig)).not.toContain("grype");
-    expect(trunkExcludeFilter(ownConfig)).toBeNull();
+    expect(trunkExcludeFilter(read(".trunk/trunk.yaml"))).toBeNull();
   });
 
   it("does not take grype from lists outside lint.enabled", () => {
     const config = [
+      "runtimes:",
+      "  enabled:",
+      "    - grype@1.0.0",
       "lint:",
       "  disabled:",
       "    - grype",
@@ -54,14 +42,21 @@ describe("trunk linters vibeCheck excludes", () => {
       "  ignore:",
       "    - linters: [grype]",
       "      paths: ['**']",
+      "actions:",
+      "  enabled:",
+      "    - grype",
     ].join("\n");
-    expect(trunkEnabledLinters(config)).toEqual(["eslint"]);
     expect(trunkExcludeFilter(config)).toBeNull();
   });
 
-  it("reads a flow-style enabled list", () => {
-    const config = 'lint:\n  enabled: [osv-scanner@2.7.1, "grype@0.122.1"]\n';
-    expect(trunkEnabledLinters(config)).toEqual(["osv-scanner", "grype"]);
-    expect(trunkExcludeFilter(config)).toBe("--filter=-grype");
+  it("reads a bare name and a flow-style enabled list", () => {
+    expect(trunkExcludeFilter("lint:\n  enabled:\n    - grype\n")).toBe(
+      "--filter=-grype",
+    );
+    expect(
+      trunkExcludeFilter(
+        'lint:\n  enabled: [osv-scanner@2.7.1, "grype@0.122.1"]\n',
+      ),
+    ).toBe("--filter=-grype");
   });
 });
