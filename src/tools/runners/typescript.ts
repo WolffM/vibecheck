@@ -182,7 +182,7 @@ export function runJscpd(rootPath: string, minTokens: number = 70): Finding[] {
  * check exists for, named as issue-categories maps it, and the repo's own
  * code only.
  */
-export const DEFAULT_DEPCRUISE_CONFIG = {
+const DEFAULT_DEPCRUISE_CONFIG = {
   forbidden: [
     {
       name: "no-circular",

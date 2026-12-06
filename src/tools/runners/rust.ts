@@ -18,9 +18,6 @@ import {
 } from "../../parsers/index.js";
 import { MAX_OUTPUT_BUFFER } from "../../utils/shared.js";
 
-/** Directories to exclude for Rust (comma-separated) */
-export const EXCLUDE_DIRS_RUST = "target,.cargo";
-
 /**
  * Adjust finding paths to be relative to rootPath when running in a subdirectory.
  */

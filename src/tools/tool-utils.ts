@@ -314,9 +314,6 @@ export const EXCLUDE_DIRS_PYTHON = [
   ".venv",
 ].join(",");
 
-/** Pre-built exclude string for Rust tools (includes target, .cargo) */
-export const EXCLUDE_DIRS_RUST = ["target", ".cargo"].join(",");
-
 /**
  * Check if a path should be excluded from analysis.
  * Returns true if the path is inside any of the common exclude directories.
@@ -393,7 +390,7 @@ export function findCargoDirectories(rootPath: string): string[] {
 /**
  * Strip ANSI escape codes from output.
  */
-export function stripAnsiCodes(output: string): string {
+function stripAnsiCodes(output: string): string {
   return output.replace(/\x1B\[[0-9;]*[A-Za-z]/g, "");
 }
 

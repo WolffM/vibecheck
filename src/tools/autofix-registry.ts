@@ -34,7 +34,7 @@ export interface AutofixConfig {
  * Built-in autofix commands for common tools.
  * These can be overridden via vibecheck.yml autofix config.
  */
-export const BUILTIN_AUTOFIX: Partial<Record<ToolName | string, AutofixCommand>> = {
+const BUILTIN_AUTOFIX: Partial<Record<ToolName | string, AutofixCommand>> = {
   // JavaScript/TypeScript
   eslint: {
     command: "eslint",
@@ -120,49 +120,4 @@ export function getAutofixCommand(
 
   // Fall back to built-in
   return BUILTIN_AUTOFIX[tool] ?? null;
-}
-
-/**
- * Get all tools that have autofix commands available.
- *
- * @param userConfig - Optional user autofix config
- * @returns Array of tool names with autofix support
- */
-export function getAutofixTools(userConfig?: AutofixConfig): string[] {
-  const tools = new Set<string>();
-
-  // Add built-in tools
-  for (const tool of Object.keys(BUILTIN_AUTOFIX)) {
-    tools.add(tool);
-  }
-
-  // Add user-defined tools
-  if (userConfig) {
-    for (const [tool, config] of Object.entries(userConfig)) {
-      if (config !== false && typeof config === "object" && config.command) {
-        tools.add(tool);
-      }
-    }
-  }
-
-  // Remove disabled tools
-  if (userConfig) {
-    for (const [tool, config] of Object.entries(userConfig)) {
-      if (config === false) {
-        tools.delete(tool);
-      }
-    }
-  }
-
-  return Array.from(tools);
-}
-
-/**
- * Check if a tool has autofix support.
- */
-export function hasAutofixSupport(
-  tool: string,
-  userConfig?: AutofixConfig,
-): boolean {
-  return getAutofixCommand(tool, userConfig) !== null;
 }
