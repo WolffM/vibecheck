@@ -66,9 +66,11 @@ jobs:
   analyze:
     name: 🔍 Static Analysis
     needs: setup
-    # `avx2` is earned (fleet-manager's capability registry): knip's native
-    # parser dies with "Illegal instruction" on a runner without it.
-    runs-on: ${{ fromJSON(format('["{0}","avx2"]', join(fromJSON(vars.CI_RUNNER), '","'))) }}
+    # Both labels are earned (fleet-manager's capability registry). `avx2`:
+    # knip's native parser dies with "Illegal instruction" on a runner without
+    # it. `trunk-linters`: every Python venv in the node's trunk cache executes;
+    # a broken one makes trunk's bandit/black/isort/yamllint fail on every scan.
+    runs-on: ${{ fromJSON(format('["{0}","avx2","trunk-linters"]', join(fromJSON(vars.CI_RUNNER), '","'))) }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
