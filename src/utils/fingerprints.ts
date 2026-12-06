@@ -23,12 +23,6 @@ export type { MergeStrategy } from "../core/types.js";
 export const LINE_BUCKET_SIZE = 20;
 
 /**
- * Number of consecutive runs a finding must be missing
- * before auto-closing its issue (flap protection).
- */
-export const FLAP_PROTECTION_RUNS = 3;
-
-/**
  * Bucket a line number to reduce sensitivity to small changes.
  * Example: lines 1-19 -> 0, lines 20-39 -> 20, etc.
  */
@@ -45,7 +39,7 @@ export function bucketLine(line: number): number {
  * NOTE: This differs from parser-utils.normalizePath which handles CI paths
  * but does NOT lowercase (for display). This version lowercases for comparison.
  */
-export function normalizePathForFingerprint(path: string): string {
+function normalizePathForFingerprint(path: string): string {
   return path.replace(/\\/g, "/").replace(/^\.\//g, "").toLowerCase();
 }
 
