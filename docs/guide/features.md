@@ -24,7 +24,12 @@ often it runs, and only where its language is present. `enabled: true` runs
 it regardless.
 
 In a repo without `.trunk/trunk.yaml`, vibeCheck runs `trunk init` first,
-which enables every linter trunk suggests for the repo. vibeCheck
+which enables every linter trunk suggests for the repo, each at its newest
+release. Where the repo installs ESLint, Prettier or Stylelint itself,
+vibeCheck moves trunk's copy to the repo's installed version, because trunk
+runs it with the repo's own config and plugins. A newer major can crash on
+plugins written for the repo's version, and then that linter reports nothing
+for the whole repo. vibeCheck
 never runs grype under trunk, even where the repo's own config enables it.
 Trunk stores grype's 3.5 GB vulnerability database in each checkout's own
 cache, so it filled runner disks. Vulnerable dependencies come from

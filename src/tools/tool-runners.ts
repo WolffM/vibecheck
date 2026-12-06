@@ -6,14 +6,18 @@
  */
 
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Finding } from "../core/types.js";
 import {
   extractJsonFromMixedOutput,
   noteToolUnreadable,
 } from "./tool-utils.js";
-import { trunkExcludeFilter } from "./trunk-config.js";
+import {
+  alignTrunkToRepo,
+  installedPackageVersion,
+  trunkExcludeFilter,
+} from "./trunk-config.js";
 import { parseTrunkOutput, type TrunkOutput } from "../parsers/index.js";
 import { MAX_OUTPUT_BUFFER, TOOL_INIT_TIMEOUT_MS } from "../utils/shared.js";
 
@@ -220,6 +224,16 @@ export function runTrunk(
         return [];
       }
       console.log("  Trunk initialized successfully");
+      const aligned = alignTrunkToRepo(
+        readFileSync(trunkConfigPath, "utf-8"),
+        (pkg) => installedPackageVersion(rootPath, pkg),
+      );
+      if (aligned.pinned.length) {
+        writeFileSync(trunkConfigPath, aligned.yaml);
+        console.log(
+          `  Trunk linters moved to the repo's own versions: ${aligned.pinned.join(", ")}`,
+        );
+      }
     }
 
     const excludeFilter = trunkExcludeFilter(
