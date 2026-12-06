@@ -25,6 +25,7 @@ import {
 } from "./ledger.js";
 import { AUDIT_DATA_BRANCH } from "./publish/github.js";
 import { LANE_ANCHORS } from "./scoring.js";
+import { runIfMain } from "../utils/shared.js";
 
 /** Absolute invocation for this checkout's CLI — resolved, not typed. */
 function resolveCliInvocation(): string {
@@ -216,7 +217,4 @@ function main(): void {
   console.log(`Skill emitted to ${target}`);
 }
 
-const isDirectRun =
-  process.argv[1] !== undefined &&
-  import.meta.url === `file://${process.argv[1]}`;
-if (isDirectRun) main();
+runIfMain(import.meta.url, main);

@@ -24,6 +24,7 @@ import {
 } from "./git-arrival.js";
 import { runAudit } from "./index.js";
 import { followRenames } from "./ledger.js";
+import { runIfMain } from "../utils/shared.js";
 
 /** Post-epoch touches at/above this count = "heavily patched". */
 export const HEAVY_PATCH_TOUCHES = 5;
@@ -360,12 +361,4 @@ async function main(): Promise<void> {
   console.log(renderBacktestReport(report));
 }
 
-const isDirectRun =
-  process.argv[1] !== undefined &&
-  import.meta.url === `file://${process.argv[1]}`;
-if (isDirectRun) {
-  main().catch((error) => {
-    console.error(error instanceof Error ? error.message : error);
-    process.exit(1);
-  });
-}
+runIfMain(import.meta.url, main);

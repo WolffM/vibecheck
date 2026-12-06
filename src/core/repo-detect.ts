@@ -13,6 +13,7 @@ import { readdir } from "node:fs/promises";
 import { extname, join, resolve } from "node:path";
 import { COMMON_EXCLUDE_DIRS } from "../tools/tool-utils.js";
 import type { Language, PackageManager, RepoProfile } from "./types.js";
+import { runIfMain } from "../utils/shared.js";
 
 /**
  * The extensions of every file in the repo: what git tracks (so ignored
@@ -543,7 +544,4 @@ async function main() {
   console.log(JSON.stringify(profile, null, 2));
 }
 
-// Run if called directly
-if (import.meta.url === `file://${process.argv[1]}`) {
-  main().catch(console.error);
-}
+runIfMain(import.meta.url, main);

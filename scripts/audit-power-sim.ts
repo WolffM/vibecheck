@@ -10,6 +10,8 @@
  * Run: npx tsx scripts/audit-power-sim.ts
  */
 
+import { runIfMain } from "../src/utils/shared.js";
+
 /** Deterministic PRNG (mulberry32). */
 export function makeRng(seed: number): () => number {
   let state = seed >>> 0;
@@ -226,7 +228,4 @@ function main(): void {
   console.log(lines.join("\n"));
 }
 
-const isDirectRun =
-  process.argv[1] !== undefined &&
-  import.meta.url === `file://${process.argv[1]}`;
-if (isDirectRun) main();
+runIfMain(import.meta.url, main);

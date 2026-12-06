@@ -20,6 +20,7 @@ import type {
   Severity,
   ToolResult,
 } from "../core/types.js";
+import { runIfMain } from "../utils/shared.js";
 
 // ============================================================================
 // Summary Generation
@@ -220,7 +221,4 @@ async function main() {
   console.log(`High confidence: ${output.summary.highConfidence}`);
 }
 
-// Run if called directly
-if (import.meta.url === `file://${process.argv[1]}`) {
-  main().catch(console.error);
-}
+runIfMain(import.meta.url, main);

@@ -23,6 +23,25 @@ export const TOOL_INIT_TIMEOUT_MS = 120_000; // 2 minutes
 // ============================================================================
 
 /**
+ * Run `main` when the module at `moduleUrl` (its `import.meta.url`) is the
+ * script node was started with, not when it is imported. A failure prints
+ * its message and exits 1, so a caller's shell or CI step sees it.
+ */
+export function runIfMain(
+  moduleUrl: string,
+  main: () => void | Promise<void>,
+): void {
+  if (process.argv[1] === undefined) return;
+  if (moduleUrl !== `file://${process.argv[1]}`) return;
+  Promise.resolve()
+    .then(main)
+    .catch((error: unknown) => {
+      console.error(error instanceof Error ? error.message : error);
+      process.exit(1);
+    });
+}
+
+/**
  * Run a git command and return the output, or a fallback on failure.
  */
 function gitCommand(args: string, fallback: string): string {

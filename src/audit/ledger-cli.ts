@@ -31,6 +31,7 @@ import {
 } from "./ledger.js";
 import { runFleetReport } from "./fleet-report.js";
 import { runScc } from "./runners/scc.js";
+import { runIfMain } from "../utils/shared.js";
 
 function git(rootPath: string, args: string[]): string {
   return execFileSync("git", args, {
@@ -315,12 +316,4 @@ async function main(): Promise<void> {
   }
 }
 
-const isDirectRun =
-  process.argv[1] !== undefined &&
-  import.meta.url === `file://${process.argv[1]}`;
-if (isDirectRun) {
-  main().catch((error) => {
-    console.error(error instanceof Error ? error.message : error);
-    process.exit(1);
-  });
-}
+runIfMain(import.meta.url, main);

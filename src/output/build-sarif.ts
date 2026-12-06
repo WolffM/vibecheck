@@ -8,7 +8,7 @@
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { loadFindingsAndContext } from "../utils/cli-utils.js";
-import { severityToSarifLevel, groupBy } from "../utils/shared.js";
+import { severityToSarifLevel, groupBy, runIfMain } from "../utils/shared.js";
 import type {
   Finding,
   RunContext,
@@ -220,7 +220,4 @@ async function main() {
   );
 }
 
-// Run if called directly
-if (import.meta.url === `file://${process.argv[1]}`) {
-  main().catch(console.error);
-}
+runIfMain(import.meta.url, main);
