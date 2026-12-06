@@ -343,18 +343,7 @@ export function writeUnionLedger(
   rootPath: string,
   extra: LedgerEvent[],
 ): number {
-  const events = [...readLedger(rootPath), ...extra];
-  const seen = new Set<string>();
-  const ordered = events
-    .sort((a, b) => {
-      if (a.at !== b.at) return a.at < b.at ? -1 : 1;
-      return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
-    })
-    .filter((e) => {
-      if (seen.has(e.id)) return false;
-      seen.add(e.id);
-      return true;
-    });
+  const ordered = orderAndDedupe([...readLedger(rootPath), ...extra]);
   const file = join(rootPath, LEDGER_PATH);
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(
