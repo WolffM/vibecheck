@@ -19,9 +19,6 @@ import {
 import { type Finding, type RunContext } from "../core/types.js";
 import { truncateAtWordBoundary } from "./issue-formatter.js";
 
-// Re-export shared helpers
-export { truncateAtWordBoundary };
-
 // ============================================================================
 // Work Item Title
 // ============================================================================

@@ -20,9 +20,6 @@ import {
 } from "../utils/shared.js";
 import { DEFAULT_CONFIG, type Finding, type RunContext } from "../core/types.js";
 
-// Re-export for backwards compatibility
-export { getSeverityEmoji, getToolLanguage };
-
 // ============================================================================
 // GitHub Link Formatting
 // ============================================================================
@@ -30,7 +27,7 @@ export { getSeverityEmoji, getToolLanguage };
 /**
  * Format a GitHub file link.
  */
-export function formatGitHubLink(
+function formatGitHubLink(
   repo: { owner: string; name: string; commit: string },
   location: { path: string; startLine: number; endLine?: number },
 ): string {
