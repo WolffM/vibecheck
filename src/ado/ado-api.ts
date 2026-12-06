@@ -222,7 +222,7 @@ export async function closeWorkItem(
 /**
  * Add a comment to a work item.
  */
-export async function addWorkItemComment(
+async function addWorkItemComment(
   config: AdoConfig,
   workItemId: number,
   text: string,

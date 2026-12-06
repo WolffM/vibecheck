@@ -191,7 +191,7 @@ export async function updateIssue(
 /**
  * Add a comment to an issue.
  */
-export async function addIssueComment(
+async function addIssueComment(
   owner: string,
   repo: string,
   issueNumber: number,
