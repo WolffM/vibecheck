@@ -20,8 +20,8 @@ import {
   stringReferenceScan,
   type StringReference,
 } from "./evidence.js";
+import { deletionCandidates } from "./deletions.js";
 import type { AuditRunResult } from "./index.js";
-import { deletionCandidates } from "./briefing.js";
 import { laneOf, pathOf, type VerdictEvent } from "./ledger.js";
 import type { FileScore } from "./scoring.js";
 
