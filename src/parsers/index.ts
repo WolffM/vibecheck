@@ -46,7 +46,7 @@ export {
 } from "./kotlin.js";
 
 // Security parsers (cross-language)
-export { parseOpengrepOutput, type OpengrepOutput } from "./security.js";
+export { parseOpengrepOutput } from "./security.js";
 
 // Rust parsers
 export {
