@@ -11,14 +11,16 @@
     "src/tools/run-autofix.ts",
     "scripts/*.ts",
     "src/audit/gate-cli.ts",
-    "src/audit/triage-cli.ts"
+    "src/audit/triage-cli.ts",
+    "tests/**/*.test.ts",
+    "tests/local-preview.ts"
   ],
   "project": [
     "src/**/*.ts",
-    "scripts/**/*.ts"
+    "scripts/**/*.ts",
+    "tests/**/*.ts"
   ],
   "ignore": [
-    "tests/**/*.ts",
     "test-fixtures/**/*.ts"
   ],
   "ignoreDependencies": [
