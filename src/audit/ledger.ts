@@ -394,6 +394,25 @@ export interface LedgerFold {
   resolvePath: (path: string) => string;
 }
 
+/**
+ * Follow a rename chain (old path → new path, possibly several hops) to its
+ * final path. A cycle stops at the last path before it repeats.
+ */
+export function followRenames(
+  renames: Map<string, string>,
+  path: string,
+): string {
+  let current = path;
+  const visited = new Set([current]);
+  while (renames.has(current)) {
+    const next = renames.get(current) as string;
+    if (visited.has(next)) break;
+    visited.add(next);
+    current = next;
+  }
+  return current;
+}
+
 function orderAndDedupe(events: LedgerEvent[]): LedgerEvent[] {
   const seen = new Set<string>();
   return [...events]
@@ -411,24 +430,14 @@ function orderAndDedupe(events: LedgerEvent[]): LedgerEvent[] {
 export function foldLedger(rawEvents: LedgerEvent[]): LedgerFold {
   const events = orderAndDedupe(rawEvents);
 
-  // Rename chains compose across events; cycles guard via visited set.
+  // Rename chains compose across events.
   const renames = new Map<string, string>();
   for (const event of events) {
     if ("kind" in event && event.kind === "rename") {
       renames.set(event.from, event.to);
     }
   }
-  const resolvePath = (path: string): string => {
-    let current = path;
-    const visited = new Set<string>([current]);
-    while (renames.has(current)) {
-      const next = renames.get(current) as string;
-      if (visited.has(next)) break;
-      visited.add(next);
-      current = next;
-    }
-    return current;
-  };
+  const resolvePath = (path: string): string => followRenames(renames, path);
   const migrate = (fingerprint: string): string => {
     const lane = laneOf(fingerprint);
     const path = pathOf(fingerprint);
@@ -606,25 +615,13 @@ export function computeRenameEvents(
   trackedFiles: Set<string>,
   at: string,
 ): RenameEvent[] {
-  const follow = (path: string): string => {
-    let current = path;
-    const visited = new Set([current]);
-    while (renames.has(current)) {
-      const next = renames.get(current) as string;
-      if (visited.has(next)) break;
-      visited.add(next);
-      current = next;
-    }
-    return current;
-  };
-
   const events: RenameEvent[] = [];
   const emitted = new Set<string>();
   const fingerprints = new Set([...fold.verdicts.keys(), ...fold.firing.keys()]);
   for (const fingerprint of fingerprints) {
     const path = pathOf(fingerprint);
     if (!path || trackedFiles.has(path)) continue;
-    const target = follow(path);
+    const target = followRenames(renames, path);
     if (target === path || !trackedFiles.has(target)) continue;
     const key = `${path}|${target}`;
     if (emitted.has(key)) continue;

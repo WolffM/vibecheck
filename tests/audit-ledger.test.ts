@@ -9,6 +9,7 @@ import {
   firingsSinceAcknowledged,
   floorsForScoring,
   foldLedger,
+  followRenames,
   makeFingerprint,
   makeUlid,
   readLedger,
@@ -342,6 +343,20 @@ describe("rename migration", () => {
       "2026-08-05T12:00:00Z",
     );
     expect(events).toEqual([]);
+  });
+
+  it("followRenames walks a multi-hop chain and stops before a cycle repeats", () => {
+    const chain = new Map([
+      ["a.ts", "b.ts"],
+      ["b.ts", "c.ts"],
+    ]);
+    expect(followRenames(chain, "a.ts")).toBe("c.ts");
+    expect(followRenames(chain, "untouched.ts")).toBe("untouched.ts");
+    const cycle = new Map([
+      ["x.ts", "y.ts"],
+      ["y.ts", "x.ts"],
+    ]);
+    expect(followRenames(cycle, "x.ts")).toBe("y.ts");
   });
 });
 

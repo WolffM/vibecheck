@@ -23,6 +23,7 @@ import {
   type CommitRecord,
 } from "./git-arrival.js";
 import { runAudit } from "./index.js";
+import { followRenames } from "./ledger.js";
 
 /** Post-epoch touches at/above this count = "heavily patched". */
 export const HEAVY_PATCH_TOUCHES = 5;
@@ -59,18 +60,6 @@ export function labelOutcomes(
   headTracked: Set<string>,
   renames: Map<string, string>,
 ): Map<string, FileOutcome> {
-  const follow = (path: string): string => {
-    let current = path;
-    const visited = new Set([current]);
-    while (renames.has(current)) {
-      const next = renames.get(current) as string;
-      if (visited.has(next)) break;
-      visited.add(next);
-      current = next;
-    }
-    return current;
-  };
-
   const added = new Map<string, number>();
   const touches = new Map<string, number>();
   for (const commit of postEpochCommits) {
@@ -82,7 +71,7 @@ export function labelOutcomes(
 
   const outcomes = new Map<string, FileOutcome>();
   for (const [path, epochCodeLines] of epochFiles) {
-    const finalPath = headTracked.has(path) ? path : follow(path);
+    const finalPath = headTracked.has(path) ? path : followRenames(renames, path);
     const survived = headTracked.has(finalPath);
     // Window stats accrue to the file under both its old and new names.
     const addedInWindow =
