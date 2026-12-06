@@ -39,9 +39,9 @@ export function publishesLivingIssue(reportChannel: "issue" | "pr"): boolean {
 
 export const AUDIT_ISSUE_MARKER = "<!-- vibecompact-living-issue -->";
 /** Legacy marker — issues created before the vibeCompact rename. */
-export const LEGACY_ISSUE_MARKER = "<!-- vibecheck-audit-living-issue -->";
-export const AUDIT_ISSUE_LABEL = "vibecompact";
-export const LEGACY_ISSUE_LABEL = "vibecheck-audit";
+const LEGACY_ISSUE_MARKER = "<!-- vibecheck-audit-living-issue -->";
+const AUDIT_ISSUE_LABEL = "vibecompact";
+const LEGACY_ISSUE_LABEL = "vibecheck-audit";
 const AUDIT_ISSUE_TITLE = "vibeCompact";
 
 export const AUDIT_DATA_BRANCH = "vibecompact/data";
@@ -292,7 +292,7 @@ export interface BatchInfo {
   sincePr: number | null;
 }
 
-export function batchTitle(batch: BatchInfo): string {
+function batchTitle(batch: BatchInfo): string {
   return (
     `vibeCompact findings — ${batch.date}` +
     (batch.anchor ? ` (anchor ${batch.anchor.slice(0, 12)})` : "")

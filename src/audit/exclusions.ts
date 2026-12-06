@@ -15,7 +15,7 @@ import { closeSync, openSync, readSync } from "node:fs";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 
-export type ExclusionReason =
+type ExclusionReason =
   | "path-convention"
   | "gitattributes"
   | "generated-header"

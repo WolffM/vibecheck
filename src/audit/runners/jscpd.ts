@@ -12,7 +12,7 @@ import { join } from "node:path";
 import { runBundledTool } from "../../tools/bundled-tools.js";
 import { describeRunFailure } from "./run-failure.js";
 
-export interface ClonePair {
+interface ClonePair {
   fileA: string;
   startA: number;
   endA: number;
