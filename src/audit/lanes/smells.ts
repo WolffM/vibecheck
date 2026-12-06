@@ -17,7 +17,7 @@ export const ANY_DENSITY_SCALE = 10;
 
 const TS_EXTENSIONS = /\.(ts|tsx|mts|cts)$/;
 
-export interface SmellsLaneEntry {
+interface SmellsLaneEntry {
   path: string;
   applicable: true;
   anyCount: number;

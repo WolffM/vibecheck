@@ -41,7 +41,7 @@ import type { ResolvedAuditConfig } from "./config.js";
 export const GATE_VOLUME_LINES = 2000;
 export const GATE_STALENESS_DAYS = 90;
 
-export type GateReason =
+type GateReason =
   | "first-audit"
   | "history-unreadable"
   | "fix-confirmation"

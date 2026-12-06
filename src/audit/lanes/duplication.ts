@@ -12,7 +12,7 @@ import { join } from "node:path";
 import type { ResolvedAuditConfig } from "../config.js";
 import { runJscpd, type JscpdResult } from "../runners/jscpd.js";
 
-export interface CloneRef {
+interface CloneRef {
   /** Line range in this file. */
   start: number;
   end: number;
@@ -22,7 +22,7 @@ export interface CloneRef {
   partnerEnd: number;
 }
 
-export interface DuplicationLaneEntry {
+interface DuplicationLaneEntry {
   path: string;
   duplicatedLines: number;
   codeLines: number;

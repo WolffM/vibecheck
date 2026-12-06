@@ -90,7 +90,7 @@ export function arrivalLanguageFamily(path: string): string {
   return ext;
 }
 
-export interface ArrivalLaneEntry {
+interface ArrivalLaneEntry {
   path: string;
   /** Non-merge commits touching the file inside the window. */
   touches: number;

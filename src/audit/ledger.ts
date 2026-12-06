@@ -168,7 +168,7 @@ export interface FixedEvent {
   threshold: number;
 }
 
-export interface FloorResetEvent {
+interface FloorResetEvent {
   id: string;
   at: string;
   kind: "floor-reset";
@@ -190,7 +190,7 @@ export interface RenameEvent {
  * acknowledgment — closure is a signal, not an accident (episodic-PR
  * redesign, hadoku_site handoff 2026-08-17).
  */
-export interface AcknowledgedEvent {
+interface AcknowledgedEvent {
   id: string;
   at: string;
   kind: "acknowledged";
@@ -530,7 +530,7 @@ export function floorsForScoring(fold: LedgerFold): Record<string, number> {
 // Verdict resolution (suppression, aging, growth invalidation)
 // ============================================================================
 
-export type VerdictStatus =
+type VerdictStatus =
   | "none"
   | "justified"
   | "justified-aging"

@@ -55,9 +55,9 @@ export function isDataLanguage(language: string): boolean {
   return DATA_LANGUAGES.has(language);
 }
 
-export type SizeTier = 0 | 1 | 2 | 3;
+type SizeTier = 0 | 1 | 2 | 3;
 
-export interface SizeLaneEntry {
+interface SizeLaneEntry {
   path: string;
   language: string;
   /** Logic lines: scc code lines, minus docstring extents for Python. */

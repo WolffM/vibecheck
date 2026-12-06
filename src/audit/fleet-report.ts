@@ -22,7 +22,7 @@ import {
   type VerdictEvent,
 } from "./ledger.js";
 
-export interface FleetClaim {
+interface FleetClaim {
   repo: string;
   fingerprint: string;
   lane: string;

@@ -10,7 +10,7 @@
 import { execFileSync } from "node:child_process";
 import { classifyRepoAge, type RepoAgeProfile } from "../core/repo-detect.js";
 
-export interface CommitFileChange {
+interface CommitFileChange {
   path: string;
   added: number;
   deleted: number;

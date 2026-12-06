@@ -22,7 +22,7 @@ import { MAX_OUTPUT_BUFFER } from "../utils/shared.js";
 // Types
 // ============================================================================
 
-export interface AutofixResult {
+interface AutofixResult {
   /** Tool name */
   tool: string;
   /** Files that were passed to the fix command */

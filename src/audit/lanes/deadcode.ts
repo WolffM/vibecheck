@@ -28,7 +28,7 @@ export const KNIP_FILES_MUTE_SHARE = 0.3;
  * high dead share can simply be true. */
 export const KNIP_FILES_MUTE_MIN_CANDIDATES = 10;
 
-export interface DeadcodeLaneEntry {
+interface DeadcodeLaneEntry {
   path: string;
   applicable: true;
   /** Whole file flagged unused (knip), unless the mute is active. */

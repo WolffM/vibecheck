@@ -18,7 +18,7 @@ export const TREND_BASELINE_MIN_DAYS = 21;
 /** Ring-buffer cap on stored entries. */
 const MAX_ENTRIES = 500;
 
-export interface LaneAggregate {
+interface LaneAggregate {
   /** Files the lane could judge at all. */
   filesAssessed: number;
   /** Files at or above the lane's firing threshold. */

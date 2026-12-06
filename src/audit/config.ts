@@ -7,11 +7,11 @@
 
 import type { AuditConfig } from "../core/types.js";
 
-export interface ResolvedLaneConfig {
+interface ResolvedLaneConfig {
   enabled: boolean;
 }
 
-export interface ResolvedDuplicationLaneConfig extends ResolvedLaneConfig {
+interface ResolvedDuplicationLaneConfig extends ResolvedLaneConfig {
   minLines: number;
 }
 

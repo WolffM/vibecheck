@@ -158,7 +158,7 @@ function packageOf(path: string, packageDirs: string[]): string {
   return best;
 }
 
-export interface CategoryFinding {
+interface CategoryFinding {
   category: string;
   packageDir: string;
   /** provider → import-site count within the package. */
@@ -166,7 +166,7 @@ export interface CategoryFinding {
   majority: string;
 }
 
-export interface ConsistencyLaneEntry {
+interface ConsistencyLaneEntry {
   path: string;
   applicable: true;
   copyArtifactOf?: string;

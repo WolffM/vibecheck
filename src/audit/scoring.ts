@@ -68,7 +68,7 @@ export interface LaneScore {
   applicable: boolean;
 }
 
-export interface FiringLane {
+interface FiringLane {
   lane: string;
   score: number;
   /** The threshold that was actually applied: max(anchor, floor). */

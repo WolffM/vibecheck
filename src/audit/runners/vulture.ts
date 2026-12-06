@@ -11,7 +11,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describeRunFailure } from "./run-failure.js";
 
-export interface VultureItem {
+interface VultureItem {
   path: string;
   line: number;
   confidence: number;
