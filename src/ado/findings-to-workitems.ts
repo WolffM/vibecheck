@@ -23,7 +23,8 @@ import {
 } from "../output/workitem-formatter.js";
 import { detectLanguagesInFindings } from "../output/issue-formatter.js";
 import { compareFindingsForSort, meetsThresholds } from "../scoring/index.js";
-import { DEFAULT_CONFIG, type Finding, type RunContext } from "../core/types.js";
+import { resolveIssuesConfig } from "../core/config-loader.js";
+import type { Finding, RunContext } from "../core/types.js";
 
 // ============================================================================
 // Work Item Orchestration
@@ -60,16 +61,7 @@ export async function processFindings(
     return stats;
   }
 
-  const defaultIssues = DEFAULT_CONFIG.issues!;
-  const issuesConfig = {
-    enabled: context.config.issues?.enabled ?? defaultIssues.enabled,
-    label: context.config.issues?.label ?? defaultIssues.label,
-    max_new_per_run: context.config.issues?.max_new_per_run ?? defaultIssues.max_new_per_run,
-    severity_threshold: context.config.issues?.severity_threshold ?? defaultIssues.severity_threshold,
-    confidence_threshold: context.config.issues?.confidence_threshold ?? defaultIssues.confidence_threshold,
-    close_resolved: context.config.issues?.close_resolved ?? defaultIssues.close_resolved,
-    assignees: context.config.issues?.assignees ?? defaultIssues.assignees,
-  };
+  const issuesConfig = resolveIssuesConfig(context.config);
 
   console.log(
     `Work item thresholds: severity>=${issuesConfig.severity_threshold}, confidence>=${issuesConfig.confidence_threshold}`,

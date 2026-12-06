@@ -29,7 +29,8 @@ import {
 import { compareFindingsForSort } from "../scoring/index.js";
 import { selectIssueFindings } from "./issue-categories.js";
 import { DECISION_LABELS, DECLINED_LABEL, declinedFingerprints, withDecisionLabels } from "./issue-decisions.js";
-import { DEFAULT_CONFIG, type ExistingIssue, type Finding, type RunContext } from "../core/types.js";
+import { resolveIssuesConfig } from "../core/config-loader.js";
+import type { ExistingIssue, Finding, RunContext } from "../core/types.js";
 import { toolsWithoutResultsThisRun } from "../tools/tool-utils.js";
 
 // ============================================================================
@@ -75,19 +76,7 @@ export async function processFindings(
   }
 
   const { owner, repo } = repoInfo;
-  // Use DEFAULT_CONFIG as the source of truth for issue settings
-  // Assert non-null since DEFAULT_CONFIG.issues is defined in types.ts
-  const defaultIssues = DEFAULT_CONFIG.issues!;
-  const issuesConfig = {
-    enabled: context.config.issues?.enabled ?? defaultIssues.enabled,
-    label: context.config.issues?.label ?? defaultIssues.label,
-    max_new_per_run: context.config.issues?.max_new_per_run ?? defaultIssues.max_new_per_run,
-    severity_threshold: context.config.issues?.severity_threshold ?? defaultIssues.severity_threshold,
-    confidence_threshold: context.config.issues?.confidence_threshold ?? defaultIssues.confidence_threshold,
-    close_resolved: context.config.issues?.close_resolved ?? defaultIssues.close_resolved,
-    categories: context.config.issues?.categories,
-    assignees: context.config.issues?.assignees ?? defaultIssues.assignees,
-  };
+  const issuesConfig = resolveIssuesConfig(context.config);
 
   console.log(
     `Issue thresholds: severity>=${issuesConfig.severity_threshold}, confidence>=${issuesConfig.confidence_threshold}`,

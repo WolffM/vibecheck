@@ -6,12 +6,13 @@
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import type {
-  Cadence,
-  Confidence,
-  RepoProfile,
-  Severity,
-  VibeCopConfig,
+import {
+  DEFAULT_CONFIG,
+  type Cadence,
+  type Confidence,
+  type RepoProfile,
+  type Severity,
+  type VibeCopConfig,
 } from "./types.js";
 
 // ============================================================================
@@ -185,4 +186,30 @@ export function parseConfidenceThreshold(
   }
   console.warn(`Invalid confidence threshold: ${value}, using ${fallback}`);
   return fallback;
+}
+
+// ============================================================================
+// Issue Settings
+// ============================================================================
+
+/**
+ * The issue settings a run uses: the repo's `issues` block laid over
+ * DEFAULT_CONFIG.issues field by field. The GitHub issue sink and the ADO
+ * work-item sink both read this, so a new setting is added once.
+ */
+export function resolveIssuesConfig(config: VibeCopConfig) {
+  // DEFAULT_CONFIG.issues is always defined in types.ts.
+  const defaults = DEFAULT_CONFIG.issues!;
+  const issues = config.issues;
+  return {
+    enabled: issues?.enabled ?? defaults.enabled,
+    label: issues?.label ?? defaults.label,
+    max_new_per_run: issues?.max_new_per_run ?? defaults.max_new_per_run,
+    severity_threshold: issues?.severity_threshold ?? defaults.severity_threshold,
+    confidence_threshold:
+      issues?.confidence_threshold ?? defaults.confidence_threshold,
+    close_resolved: issues?.close_resolved ?? defaults.close_resolved,
+    categories: issues?.categories,
+    assignees: issues?.assignees ?? defaults.assignees,
+  };
 }
