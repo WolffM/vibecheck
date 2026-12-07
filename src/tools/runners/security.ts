@@ -11,7 +11,7 @@ import { join } from "node:path";
 import type { Finding } from "../../core/types.js";
 import { EXCLUDE_DIRS_COMMON, isToolAvailable } from "../tool-utils.js";
 import { parseOpengrepOutput } from "../../parsers/index.js";
-import { MAX_OUTPUT_BUFFER } from "../../utils/shared.js";
+import { MAX_OUTPUT_BUFFER, buildRepoInfo } from "../../utils/shared.js";
 
 const OPENGREP_RULES_REPO = "https://github.com/opengrep/opengrep-rules.git";
 
@@ -119,7 +119,7 @@ export function runOpengrep(rootPath: string, configPath?: string): Finding[] {
     if (jsonMatch) {
       try {
         const opengrepOutput = JSON.parse(jsonMatch[0]);
-        return parseOpengrepOutput(opengrepOutput);
+        return parseOpengrepOutput(opengrepOutput, buildRepoInfo().owner);
       } catch (e) {
         console.warn("Failed to parse opengrep JSON output:", e);
       }

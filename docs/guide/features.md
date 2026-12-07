@@ -46,7 +46,7 @@ GitHub issue for each finding in an issue category:
 
 | Category (`kind:` label) | From                                                                                                                                              |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `security`               | Opengrep, Bandit (except a test file whose only Bandit finding is `assert`, B101)                                                                 |
+| `security`               | Opengrep (except an unpinned action of the repo's own owner), Bandit (except a test file whose only Bandit finding is `assert`, B101)             |
 | `secrets`                | gitleaks, trufflehog                                                                                                                              |
 | `vulnerable-deps`        | osv-scanner, `cargo-audit`, `cargo-deny` advisories                                                                                               |
 | `dead-code`              | `knip` (unused files, exports, types, deps), vulture                                                                                              |

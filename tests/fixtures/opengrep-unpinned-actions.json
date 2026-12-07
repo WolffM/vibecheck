@@ -1,0 +1,184 @@
+{
+  "results": [
+    {
+      "check_id": "tmp.opengrep-rules.yaml.github-actions.security.third-party-action-not-pinned-to-commit-sha",
+      "path": ".github/workflows/ci.yml",
+      "start": {
+        "line": 8,
+        "col": 9,
+        "offset": 113
+      },
+      "end": {
+        "line": 8,
+        "col": 50,
+        "offset": 154
+      },
+      "extra": {
+        "message": "An action sourced from a third-party repository on GitHub is not pinned to a full length commit SHA. Pinning an action to a full length commit SHA is currently the only way to use an action as an immutable release. Pinning to a particular SHA helps mitigate the risk of a bad actor adding a backdoor to the action's repository, as they would need to generate a SHA-1 collision for a valid Git object payload.",
+        "severity": "WARNING",
+        "metadata": {
+          "cwe": [
+            "CWE-1357: Reliance on Insufficiently Trustworthy Component",
+            "CWE-353: Missing Support for Integrity Check"
+          ],
+          "owasp": "A06:2021 - Vulnerable and Outdated Components",
+          "references": [
+            "https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components",
+            "https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions"
+          ],
+          "category": "security",
+          "technology": [
+            "github-actions"
+          ],
+          "subcategory": [
+            "vuln"
+          ],
+          "likelihood": "LOW",
+          "impact": "LOW",
+          "confidence": "HIGH"
+        },
+        "lines": "      - uses: WolffM/hadoku-actions/setup-pnpm@v1",
+        "metavars": {
+          "$USES": {
+            "abstract_content": "WolffM/hadoku-actions/setup-pnpm@v1"
+          }
+        }
+      }
+    },
+    {
+      "check_id": "tmp.opengrep-rules.yaml.github-actions.security.third-party-action-not-pinned-to-commit-sha",
+      "path": ".github/workflows/ci.yml",
+      "start": {
+        "line": 9,
+        "col": 9,
+        "offset": 163
+      },
+      "end": {
+        "line": 9,
+        "col": 36,
+        "offset": 190
+      },
+      "extra": {
+        "message": "An action sourced from a third-party repository on GitHub is not pinned to a full length commit SHA. Pinning an action to a full length commit SHA is currently the only way to use an action as an immutable release. Pinning to a particular SHA helps mitigate the risk of a bad actor adding a backdoor to the action's repository, as they would need to generate a SHA-1 collision for a valid Git object payload.",
+        "severity": "WARNING",
+        "metadata": {
+          "cwe": [
+            "CWE-1357: Reliance on Insufficiently Trustworthy Component",
+            "CWE-353: Missing Support for Integrity Check"
+          ],
+          "owasp": "A06:2021 - Vulnerable and Outdated Components",
+          "references": [
+            "https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components",
+            "https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions"
+          ],
+          "category": "security",
+          "technology": [
+            "github-actions"
+          ],
+          "subcategory": [
+            "vuln"
+          ],
+          "likelihood": "LOW",
+          "impact": "LOW",
+          "confidence": "HIGH"
+        },
+        "lines": "      - uses: wolffm/vibecheck@main",
+        "metavars": {
+          "$USES": {
+            "abstract_content": "wolffm/vibecheck@main"
+          }
+        }
+      }
+    },
+    {
+      "check_id": "tmp.opengrep-rules.yaml.github-actions.security.third-party-action-not-pinned-to-commit-sha",
+      "path": ".github/workflows/ci.yml",
+      "start": {
+        "line": 10,
+        "col": 9,
+        "offset": 199
+      },
+      "end": {
+        "line": 10,
+        "col": 35,
+        "offset": 225
+      },
+      "extra": {
+        "message": "An action sourced from a third-party repository on GitHub is not pinned to a full length commit SHA. Pinning an action to a full length commit SHA is currently the only way to use an action as an immutable release. Pinning to a particular SHA helps mitigate the risk of a bad actor adding a backdoor to the action's repository, as they would need to generate a SHA-1 collision for a valid Git object payload.",
+        "severity": "WARNING",
+        "metadata": {
+          "cwe": [
+            "CWE-1357: Reliance on Insufficiently Trustworthy Component",
+            "CWE-353: Missing Support for Integrity Check"
+          ],
+          "owasp": "A06:2021 - Vulnerable and Outdated Components",
+          "references": [
+            "https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components",
+            "https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions"
+          ],
+          "category": "security",
+          "technology": [
+            "github-actions"
+          ],
+          "subcategory": [
+            "vuln"
+          ],
+          "likelihood": "LOW",
+          "impact": "LOW",
+          "confidence": "HIGH"
+        },
+        "lines": "      - uses: pnpm/action-setup@v4",
+        "metavars": {
+          "$USES": {
+            "abstract_content": "pnpm/action-setup@v4"
+          }
+        }
+      }
+    },
+    {
+      "check_id": "tmp.opengrep-rules.yaml.github-actions.security.third-party-action-not-pinned-to-commit-sha",
+      "path": ".github/workflows/ci.yml",
+      "start": {
+        "line": 11,
+        "col": 9,
+        "offset": 234
+      },
+      "end": {
+        "line": 11,
+        "col": 35,
+        "offset": 260
+      },
+      "extra": {
+        "message": "An action sourced from a third-party repository on GitHub is not pinned to a full length commit SHA. Pinning an action to a full length commit SHA is currently the only way to use an action as an immutable release. Pinning to a particular SHA helps mitigate the risk of a bad actor adding a backdoor to the action's repository, as they would need to generate a SHA-1 collision for a valid Git object payload.",
+        "severity": "WARNING",
+        "metadata": {
+          "cwe": [
+            "CWE-1357: Reliance on Insufficiently Trustworthy Component",
+            "CWE-353: Missing Support for Integrity Check"
+          ],
+          "owasp": "A06:2021 - Vulnerable and Outdated Components",
+          "references": [
+            "https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components",
+            "https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions"
+          ],
+          "category": "security",
+          "technology": [
+            "github-actions"
+          ],
+          "subcategory": [
+            "vuln"
+          ],
+          "likelihood": "LOW",
+          "impact": "LOW",
+          "confidence": "HIGH"
+        },
+        "lines": "      - uses: WolffMirror/tools@v2",
+        "metavars": {
+          "$USES": {
+            "abstract_content": "WolffMirror/tools@v2"
+          }
+        }
+      }
+    }
+  ]
+}
