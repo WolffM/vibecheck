@@ -1,0 +1,31 @@
+{
+  "$generated": "scripts/runner-labels.mjs --write, from src/lib/capability-labels.ts. Edit nothing here.",
+  "labels": [
+    "av1-nvenc",
+    "avx2",
+    "cargo-bevy",
+    "clamav",
+    "data-peer",
+    "docker",
+    "hadoku-builder",
+    "hokon-backstop",
+    "jdk21",
+    "jit-canary",
+    "ml-cpu",
+    "nvenc-h264",
+    "pm2-host",
+    "service-host",
+    "storage",
+    "taskauto",
+    "trunk-linters"
+  ],
+  "implicit": [
+    "self-hosted",
+    "Linux",
+    "X64"
+  ],
+  "patterns": [
+    "lane-*"
+  ],
+  "laneRegex": "^lane-[a-z0-9][a-z0-9-]*$"
+}

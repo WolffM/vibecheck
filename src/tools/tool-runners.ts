@@ -5,10 +5,11 @@
  * Re-exports language-specific runners from ./runners/ modules.
  */
 
-import { spawnSync } from "node:child_process";
+import { spawnSync, type SpawnSyncReturns } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Finding } from "../core/types.js";
+import { writeFleetActionlintConfig } from "./actionlint-config.js";
 import {
   extractJsonFromMixedOutput,
   noteToolUnreadable,
@@ -249,16 +250,22 @@ export function runTrunk(
       `  Running: ${trunkCmd[0]} ${[...trunkCmd.slice(1), ...trunkArgs].join(" ")}`,
     );
 
-    const trunkResult = spawnSync(
-      trunkCmd[0],
-      [...trunkCmd.slice(1), ...trunkArgs],
-      {
-        cwd: rootPath,
-        encoding: "utf-8",
-        shell: true,
-        maxBuffer: MAX_OUTPUT_BUFFER,
-      },
-    );
+    const actionlint = writeFleetActionlintConfig(rootPath);
+    let trunkResult: SpawnSyncReturns<string>;
+    try {
+      trunkResult = spawnSync(
+        trunkCmd[0],
+        [...trunkCmd.slice(1), ...trunkArgs],
+        {
+          cwd: rootPath,
+          encoding: "utf-8",
+          shell: true,
+          maxBuffer: MAX_OUTPUT_BUFFER,
+        },
+      );
+    } finally {
+      actionlint.cleanup();
+    }
 
     // Trunk outputs JSON but may include ANSI codes, extract JSON portion
     const output = trunkResult.stdout || "";
@@ -298,7 +305,14 @@ export function runTrunk(
           console.log(`  Trunk checked ${fileCount} files, no issues found`);
           return [];
         }
-        const findings = parseTrunkOutput(trunkOutput);
+        const findings = parseTrunkOutput(trunkOutput).filter(
+          (f) =>
+            !(
+              actionlint.labelsUnknown &&
+              f.tool === "actionlint" &&
+              f.ruleId === "runner-label"
+            ),
+        );
         console.log(`  Parsed ${findings.length} findings from trunk JSON`);
         return findings;
       } catch (e) {
