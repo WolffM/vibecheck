@@ -558,10 +558,14 @@ runs:
       uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
       with:
         components: clippy
-        # rust-cache's post step deletes every binary that was in
-        # ~/.cargo/bin before the job. On a self-hosted runner that is the
-        # node's own toolchain, not a throwaway image.
-        cache-bin: false
+        # No rust-cache (#622). Its paths are the workspace-root target/ and
+        # the slot's CARGO_HOME registry, but clippy builds in each crate's own
+        # <dir>/target, and with no root lockfile the registry is pruned to
+        # nothing before the save: on 2026-12-07 every entry it held fleet-wide
+        # (vibecheck, bomberman, hopper) was a ~700 B tarball. Its key also
+        # hashes every toolchain on the runner, and its version the absolute
+        # slot paths, so even those empty entries missed across claws.
+        cache: false
 
     - name: Install Rust Analysis Tools
       if: steps.detect-rust.outputs.has_rust == 'true'
