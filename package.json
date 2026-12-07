@@ -43,7 +43,7 @@
     "eslint": "^9.0.0",
     "globals": "^17.0.0",
     "type-coverage": "^2.30.1",
-    "typescript-eslint": "^8.53.0",
+    "typescript-eslint": "^8.74.0",
     "vitest": "^4.0.17"
   },
   "packageManager": "pnpm@11.5.0+sha512.dbfcc4f81cf48597afd4bc391ffdf12c11f1a9fb83a395bfa6b0a2d9cc2fd8ffebafdb1ccbd529632153f793904c2615b7f09fe1a345473fd1c35845172a8eb1",

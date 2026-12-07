@@ -23,3 +23,13 @@ minimumReleaseAgeExclude:
   # version waits the full 7 days.
   - 'knip@6.50.0'
   - 'globster@1.0.0'
+
+# minimatch 7.x–11.0.9 carry GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4 and
+# GHSA-3924-r96c-gp9w (hadoku_site#775). The last copy below 11 comes through
+# type-coverage → type-coverage-core, whose newest release (2.31.2) still
+# declares `minimatch: 6 || 7 || 8 || 9 || 10`; it imports the named
+# `minimatch` export, which 11 keeps. Remove this override once a
+# type-coverage-core release allows minimatch 11 and the lockfile resolves
+# 11.0.10+ without it.
+overrides:
+  'minimatch@>=7 <11.0.10': ^11.0.10
