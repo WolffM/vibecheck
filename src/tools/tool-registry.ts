@@ -15,6 +15,7 @@ import type {
   ToolResult,
   VibeCopConfig,
 } from "../core/types.js";
+import { excludePrefixes } from "../audit/config.js";
 import { shouldRunTool } from "../core/config-loader.js";
 import { noteToolUnreadable, shouldExcludePath, toolsWithoutResultsThisRun } from "./tool-utils.js";
 import {
@@ -430,29 +431,15 @@ export function executeTools(
     console.log(`  ${icon} ${result.name}: ${statusStr}`);
   }
 
-  // Filter out findings from excluded directories (e.g., .trunk, node_modules)
+  // Filter out findings from excluded directories (.trunk, node_modules, ...)
+  // and from the repo's own audit.exclude prefixes (vendored trees, #659).
+  const repoExcludes = excludePrefixes(config.audit);
+  const isExcluded = (path: string) => shouldExcludePath(path, repoExcludes);
   const filteredFindings = allFindings.filter((finding) => {
-    // Check if ANY location is in an excluded path
-    const allLocationsExcluded = finding.locations.every((loc) =>
-      shouldExcludePath(loc.path)
-    );
-    
-    if (allLocationsExcluded && finding.locations.length > 0) {
-      return false; // Exclude this finding
-    }
-    
-    // For findings with mixed locations, filter out excluded locations
-    if (finding.locations.some((loc) => shouldExcludePath(loc.path))) {
-      finding.locations = finding.locations.filter(
-        (loc) => !shouldExcludePath(loc.path)
-      );
-      // If no locations remain, exclude the finding
-      if (finding.locations.length === 0) {
-        return false;
-      }
-    }
-    
-    return true;
+    if (finding.locations.length === 0) return true;
+    // A finding with some excluded locations keeps the others.
+    finding.locations = finding.locations.filter((loc) => !isExcluded(loc.path));
+    return finding.locations.length > 0;
   });
 
   const excludedCount = allFindings.length - filteredFindings.length;

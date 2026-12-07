@@ -315,11 +315,20 @@ export const EXCLUDE_DIRS_PYTHON = [
 ].join(",");
 
 /**
- * Check if a path should be excluded from analysis.
- * Returns true if the path is inside any of the common exclude directories.
+ * Check if a path should be excluded from analysis: it is inside one of the
+ * common exclude directories, or under one of the repo's `audit.exclude`
+ * prefixes (repo-relative, as `excludePrefixes` normalizes them).
  */
-export function shouldExcludePath(filePath: string): boolean {
-  const normalizedPath = filePath.replace(/\\/g, "/");
+export function shouldExcludePath(filePath: string, repoExcludes: string[] = []): boolean {
+  const normalizedPath = filePath.replace(/\\/g, "/").replace(/^\.\//, "");
+
+  if (
+    repoExcludes.some(
+      (prefix) => normalizedPath === prefix || normalizedPath.startsWith(`${prefix}/`),
+    )
+  ) {
+    return true;
+  }
 
   for (const excludeDir of COMMON_EXCLUDE_DIRS) {
     // Match paths that start with the exclude dir or contain it as a segment

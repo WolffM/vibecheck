@@ -79,6 +79,16 @@ function resolveSizeTiers(
   return [tiers[0], tiers[1], tiers[2]];
 }
 
+/**
+ * The repo's `audit.exclude` entries as normalized path prefixes. The audit
+ * lanes and the scanners that file vibeCheck issues both drop paths under them.
+ */
+export function excludePrefixes(raw?: AuditConfig): string[] {
+  return (raw?.exclude ?? []).map((p) =>
+    p.replace(/\\/g, "/").replace(/^\.?\//, "").replace(/\/+$/, ""),
+  );
+}
+
 export function resolveAuditConfig(raw?: AuditConfig): ResolvedAuditConfig {
   const d = DEFAULT_AUDIT_CONFIG;
   return {
@@ -87,9 +97,7 @@ export function resolveAuditConfig(raw?: AuditConfig): ResolvedAuditConfig {
     reportChannel: raw?.report_channel ?? d.reportChannel,
     maxReportItems: raw?.max_report_items ?? d.maxReportItems,
     sizeTiers: resolveSizeTiers(raw?.size_tiers),
-    exclude: (raw?.exclude ?? []).map((p) =>
-      p.replace(/\\/g, "/").replace(/^\.?\//, "").replace(/\/+$/, ""),
-    ),
+    exclude: excludePrefixes(raw),
     jsRoots: (raw?.js_roots ?? []).map((p) =>
       p.replace(/\\/g, "/").replace(/^\.?\//, "").replace(/\/+$/, ""),
     ),

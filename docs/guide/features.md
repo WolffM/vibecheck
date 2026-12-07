@@ -131,7 +131,9 @@ need context) or `low` (suggestions, style preferences). The default is
 **What it does not do.** It does not suppress a finding for you. To stop
 one recurring: fix it; add the tool's own inline suppression comment;
 configure the tool to ignore that rule; or add the path to the tool's own
-ignore list.
+ignore list. A tree the repo does not own (a vendored checkout) goes in
+`audit.exclude` in `vibecheck.json`: those path prefixes drop findings from
+every scanner, as well as from the vibeCompact audit lanes.
 
 ## One-click install
 
