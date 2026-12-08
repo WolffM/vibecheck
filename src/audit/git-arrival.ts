@@ -101,7 +101,7 @@ function parseNumstatLine(line: string): CommitFileChange | null {
   };
 }
 
-export function parseGitLog(raw: string): CommitRecord[] {
+function parseGitLog(raw: string): CommitRecord[] {
   const commits: CommitRecord[] = [];
   for (const chunk of raw.split("\x1e")) {
     if (!chunk.trim()) continue;

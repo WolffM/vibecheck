@@ -14,7 +14,7 @@ import { dirname, join } from "node:path";
 
 export const TRENDS_PATH = ".vibecompact/trends.json";
 /** Minimum baseline age for derivative comparisons (days). */
-export const TREND_BASELINE_MIN_DAYS = 21;
+const TREND_BASELINE_MIN_DAYS = 21;
 /** Ring-buffer cap on stored entries. */
 const MAX_ENTRIES = 500;
 

@@ -58,7 +58,7 @@ export interface AutofixSummary {
  * Group findings by tool for a specific autofix level.
  * Returns a map of tool -> file paths.
  */
-export function groupAutofixFindings(
+function groupAutofixFindings(
   findings: Finding[],
   level: "safe" | "requires_review",
 ): Map<string, Set<string>> {

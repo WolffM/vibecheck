@@ -25,9 +25,9 @@ import {
 } from "../import-graph.js";
 
 /** Files touched fewer times than this leave the lane not-applicable. */
-export const ARRIVAL_MIN_TOUCHES = 3;
+const ARRIVAL_MIN_TOUCHES = 3;
 /** History window before the anchor date; older commits are ignored. */
-export const ARRIVAL_WINDOW_DAYS = 365;
+const ARRIVAL_WINDOW_DAYS = 365;
 /** Bulk arrival mutes when squash-dominant and commit sizes this uniform. */
 const BULK_MUTE_MAX_CV = 0.6;
 /** Hand-set secondary-signal weights folded into the lane density. */
@@ -83,7 +83,7 @@ function isCodeFile(path: string): boolean {
  * language exist at all; a subtree with no test runner is a repo-level
  * fact, not N per-file findings (pygmalion beta finding 5).
  */
-export function arrivalLanguageFamily(path: string): string {
+function arrivalLanguageFamily(path: string): string {
   if (isTsJsFile(path)) return "TS/JS";
   const ext = path.slice(path.lastIndexOf(".") + 1).toLowerCase();
   if (ext === "py") return "Python";
@@ -134,7 +134,7 @@ function coefficientOfVariation(values: number[]): number {
 }
 
 /** Pure core — testable without touching the filesystem for the graph. */
-export function buildArrivalLane(
+function buildArrivalLane(
   history: GitHistory,
   candidateFiles: string[],
   testReach: Map<string, Set<string>>,

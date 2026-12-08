@@ -32,9 +32,9 @@ import { LANE_ANCHORS } from "./scoring.js";
 /** Distinct noise-attested fingerprints per lane before the floor moves. */
 export const RATCHET_QUORUM = 3;
 /** Maximum quantized floor steps per lane. */
-export const RATCHET_CAP = 2;
+const RATCHET_CAP = 2;
 /** One quantized step, as a fraction of the lane anchor. */
-export const FLOOR_STEP_FRACTION = 0.25;
+const FLOOR_STEP_FRACTION = 0.25;
 /** Default justified-verdict age expiry (days) — refresh-and-quote. */
 export const JUSTIFIED_MAX_AGE_DAYS = 180;
 /** Default growth invalidation for justified verdicts (percent). */
@@ -286,7 +286,7 @@ export function fingerprintMatches(
  * patterns the most specific (longest non-wildcard prefix, then a named
  * lane over `*`) wins, and the latest filed breaks a tie.
  */
-export function findGoverningVerdict(
+function findGoverningVerdict(
   fold: LedgerFold,
   fingerprint: string,
 ): VerdictEvent | undefined {

@@ -42,7 +42,7 @@ export const LANE_ANCHORS: Record<string, number> = {
 };
 
 /** Hand-set lane weights applied to anchor-normalized scores. */
-export const LANE_WEIGHTS: Record<string, number> = {
+const LANE_WEIGHTS: Record<string, number> = {
   size: 1.0,
   arrival: 1.0,
   deadcode: 1.0,
@@ -55,7 +55,7 @@ export const LANE_WEIGHTS: Record<string, number> = {
  * Minimum weighted score to enter the report at all (before the item
  * cap). Both lanes exactly at anchor sum to 2.0; entry demands margin.
  */
-export const ENTRY_THRESHOLD = 2.2;
+const ENTRY_THRESHOLD = 2.2;
 
 /** Each importer counts as this many code lines of blast radius. */
 const FAN_IN_LINE_EQUIVALENT = 100;

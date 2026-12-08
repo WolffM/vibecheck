@@ -43,7 +43,7 @@ export interface FleetReport {
 }
 
 /** Checkouts under `dir` that carry a vibeCompact ledger. */
-export function findLedgerRepos(dir: string): string[] {
+function findLedgerRepos(dir: string): string[] {
   let entries: string[];
   try {
     entries = readdirSync(dir);

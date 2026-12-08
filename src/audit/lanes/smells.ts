@@ -13,7 +13,7 @@ import { runTypeCoverage, type TypeCoverageResult } from "../runners/type-covera
  * Density scale (hand-set, §10.1 threshold constant): one `any` per ten
  * code lines scores 1.0.
  */
-export const ANY_DENSITY_SCALE = 10;
+const ANY_DENSITY_SCALE = 10;
 
 const TS_EXTENSIONS = /\.(ts|tsx|mts|cts)$/;
 

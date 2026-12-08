@@ -26,7 +26,7 @@ export const SINGLE_SOURCE_DEMOTION = 0.6;
 export const KNIP_FILES_MUTE_SHARE = 0.3;
 /** The implausibility mute needs a sample; below this many TS/JS files a
  * high dead share can simply be true. */
-export const KNIP_FILES_MUTE_MIN_CANDIDATES = 10;
+const KNIP_FILES_MUTE_MIN_CANDIDATES = 10;
 
 interface DeadcodeLaneEntry {
   path: string;

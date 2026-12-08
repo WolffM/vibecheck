@@ -41,7 +41,7 @@ interface DuplicationLaneEntry {
  * (folder taste stays out of scope; consequences don't). Hand-set
  * behavioral constant (§10.1).
  */
-export const DIR_PAIR_MIN_LINES = 150;
+const DIR_PAIR_MIN_LINES = 150;
 
 export interface DirPairConcentration {
   dirA: string;
@@ -95,7 +95,7 @@ export function countCodeLinesInSpan(
   return count;
 }
 
-export function mergedIntervals(
+function mergedIntervals(
   intervals: [number, number][],
 ): [number, number][] {
   if (intervals.length === 0) return [];

@@ -29,7 +29,7 @@ const CYCLE_SCORE = 0.5;
 const MINORITY_PROVIDER_SCORE = 0.7;
 
 /** Curated category table — capped at 10 by design. */
-export const CONSISTENCY_CATEGORIES: Record<string, string[]> = {
+const CONSISTENCY_CATEGORIES: Record<string, string[]> = {
   "http-client": ["axios", "got", "node-fetch", "superagent", "ky", "undici", "request"],
   dates: ["moment", "dayjs", "date-fns", "luxon"],
   logging: ["winston", "pino", "bunyan", "log4js", "loglevel"],
