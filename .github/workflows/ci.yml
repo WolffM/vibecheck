@@ -11,7 +11,11 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # A pull request's older run answers a question nobody is asking, so the next
+  # push cancels it. A run on main is never cancelled: the one in flight
+  # finishes, and a burst collapses into one pending run whose commit contains
+  # every commit it superseded (hadoku_site docs/operations/CI_STANDARD.md).
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
@@ -41,6 +45,10 @@ jobs:
     # GitHub-hosted (free here) instead of a claw — a persistent machine on a
     # home LAN. author_association is computed by GitHub, not the submitter.
     runs-on: ${{ fromJSON((github.event_name == 'pull_request' && !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association) && '["ubuntu-latest"]') || vars.CI_RUNNER) }}
+    # A hung run would hold its runner for six hours.
+    # 10 minutes is over twice its p95 in the 14 days to 2026-12-08
+    # (123s, slowest 259s, n=40), loaded claws included.
+    timeout-minutes: 10
     steps:
       - name: Mark the start, so the reported duration is real
         run: echo "JOB_STARTED_AT=$(date -u +%s)" >> "$GITHUB_ENV"
@@ -99,3 +107,4 @@ jobs:
           job-name: vibecheck:ci
           service-key: ${{ secrets.KEY_SERVICE_VIBECHECK }}
           started-at: ${{ env.JOB_STARTED_AT }}
+          timeout-minutes: 10

@@ -16,7 +16,14 @@ jobs:
     # lane runs the action's pinned knip, whose native parser dies with
     # "Illegal instruction" on a runner without it.
     runs-on: ${{ fromJSON(format('["{0}","avx2"]', join(fromJSON(vars.CI_RUNNER), '","'))) }}
+    # A hung run would hold its runner for six hours.
+    # 10 minutes is over twice its p95 in the 14 days to 2026-12-08
+    # (203s, slowest 203s, n=4), loaded claws included.
+    timeout-minutes: 10
     steps:
+      - name: Mark the start, so the reported duration is real
+        run: echo "JOB_STARTED_AT=$(date -u +%s)" >> "$GITHUB_ENV"
+
       - name: Checkout (full history — the audit reads git forensics)
         uses: actions/checkout@v6
         with:
@@ -27,3 +34,14 @@ jobs:
         with:
           mode: audit
           github_token: ${{ secrets.GITHUB_TOKEN }}
+
+      # A red run is seen by nobody unless it says so itself: nothing polls
+      # this repo. `always()` so a recovery reports too.
+      - name: Report the outcome so a silent failure can't hide
+        if: always()
+        uses: WolffM/hadoku-actions/report-job@v1
+        with:
+          job-name: vibecheck:vibecompact
+          service-key: ${{ secrets.KEY_SERVICE_VIBECHECK }}
+          started-at: ${{ env.JOB_STARTED_AT }}
+          timeout-minutes: 10

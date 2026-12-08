@@ -16,6 +16,10 @@ jobs:
   setup:
     name: 🔧 Setup
     runs-on: ${{ fromJSON(vars.CI_RUNNER) }}
+    # A hung run would hold its runner for six hours.
+    # 5 minutes is over twice its p95 in the 14 days to 2026-12-08
+    # (27s, slowest 87s, n=43), loaded claws included.
+    timeout-minutes: 5
     outputs:
       has_js: ${{ steps.detect.outputs.has_js }}
       has_python: ${{ steps.detect.outputs.has_python }}
@@ -71,6 +75,10 @@ jobs:
     # it. `trunk-linters`: every Python venv in the node's trunk cache executes;
     # a broken one makes trunk's bandit/black/isort/yamllint fail on every scan.
     runs-on: ${{ fromJSON(format('["{0}","avx2","trunk-linters"]', join(fromJSON(vars.CI_RUNNER), '","'))) }}
+    # A hung run would hold its runner for six hours.
+    # 20 minutes is over twice its p95 in the 14 days to 2026-12-08
+    # (595s, slowest 692s, n=41), loaded claws included.
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -102,6 +110,10 @@ jobs:
     name: 📊 Summary
     needs: analyze
     runs-on: ${{ fromJSON(vars.CI_RUNNER) }}
+    # A hung run would hold its runner for six hours.
+    # 5 minutes is over twice its p95 in the 14 days to 2026-12-08
+    # (13s, slowest 18s, n=43), loaded claws included.
+    timeout-minutes: 5
     if: always()
     steps:
       - name: Download results
