@@ -1,0 +1,5289 @@
+{
+  "anchorSha": "00830c7583d92ea2a062d2754f83108a3cfb173d",
+  "anchorDate": "2026-12-06T13:21:14-08:00",
+  "dirty": false,
+  "config": {
+    "enabled": true,
+    "dynamicTests": false,
+    "reportChannel": "issue",
+    "maxReportItems": 15,
+    "sizeTiers": [
+      500,
+      1000,
+      2000
+    ],
+    "exclude": [],
+    "jsRoots": [],
+    "entryPoints": [],
+    "dataPr": "episodic",
+    "lanes": {
+      "size": {
+        "enabled": true
+      },
+      "arrival": {
+        "enabled": true
+      },
+      "deadcode": {
+        "enabled": true
+      },
+      "duplication": {
+        "enabled": true,
+        "minLines": 30
+      },
+      "smells": {
+        "enabled": true
+      },
+      "consistency": {
+        "enabled": true
+      }
+    }
+  },
+  "candidateFiles": 185,
+  "excluded": [
+    {
+      "path": ".vibecompact/findings/DELETE__src__core__run-analyze.ts.md",
+      "reason": "path-convention"
+    },
+    {
+      "path": ".vibecompact/findings/DELETE__src__github__workflow-generator.ts.md",
+      "reason": "path-convention"
+    },
+    {
+      "path": ".vibecompact/ledger.jsonl",
+      "reason": "path-convention"
+    },
+    {
+      "path": ".vibecompact/trends.json",
+      "reason": "path-convention"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "test-fixtures/Cargo.toml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "test-fixtures/PmdIssues.java",
+      "reason": "path-convention"
+    },
+    {
+      "path": "test-fixtures/README.md",
+      "reason": "path-convention"
+    },
+    {
+      "path": "test-fixtures/SpotBugsIssues.java",
+      "reason": "path-convention"
+    },
+    {
+      "path": "test-fixtures/bandit-issues.py",
+      "reason": "path-convention"
+    },
+    {
+      "path": "test-fixtures/circular-dep-a.ts",
+      "reason": "path-convention"
+    },
+    {
+      "path": "test-fixtures/circular-dep-b.ts",
+      "reason": "path-convention"
+    },
+    {
+      "path": "test-fixtures/deny.toml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "test-fixtures/duplicate-code-a.ts",
+      "reason": "path-convention"
+    },
+    {
+      "path": "test-fixtures/duplicate-code-b.ts",
+      "reason": "path-convention"
+    },
+    {
+      "path": "test-fixtures/eslint-issues.ts",
+      "reason": "path-convention"
+    },
+    {
+      "path": "test-fixtures/markdown-issues.md",
+      "reason": "path-convention"
+    },
+    {
+      "path": "test-fixtures/mypy-issues.py",
+      "reason": "path-convention"
+    },
+    {
+      "path": "test-fixtures/ruff-issues.py",
+      "reason": "path-convention"
+    },
+    {
+      "path": "test-fixtures/rust-issues.rs",
+      "reason": "path-convention"
+    },
+    {
+      "path": "test-fixtures/security-issues.ts",
+      "reason": "path-convention"
+    },
+    {
+      "path": "test-fixtures/target/classes/testfixtures/GodClass.class",
+      "reason": "path-convention"
+    },
+    {
+      "path": "test-fixtures/target/classes/testfixtures/PmdIssues$badInnerClass.class",
+      "reason": "path-convention"
+    },
+    {
+      "path": "test-fixtures/target/classes/testfixtures/PmdIssues.class",
+      "reason": "path-convention"
+    },
+    {
+      "path": "test-fixtures/target/classes/testfixtures/SpotBugsIssues$BadSerializableField.class",
+      "reason": "path-convention"
+    },
+    {
+      "path": "test-fixtures/target/classes/testfixtures/SpotBugsIssues$MissingSerialVersionUID.class",
+      "reason": "path-convention"
+    },
+    {
+      "path": "test-fixtures/target/classes/testfixtures/SpotBugsIssues$NoHashCode.class",
+      "reason": "path-convention"
+    },
+    {
+      "path": "test-fixtures/target/classes/testfixtures/SpotBugsIssues.class",
+      "reason": "path-convention"
+    },
+    {
+      "path": "test-fixtures/tsconfig.json",
+      "reason": "path-convention"
+    },
+    {
+      "path": "test-fixtures/typescript-errors.ts",
+      "reason": "path-convention"
+    },
+    {
+      "path": "test-fixtures/unused-exports.ts",
+      "reason": "path-convention"
+    },
+    {
+      "path": "test-fixtures/yaml-issues.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/bandit-asserts/bandit.json",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/2aO8R.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/3b6VX.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/6U6Dm.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/6pUxk.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/AlT8J.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/Cd8hC.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/EA48H.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/GHDpa.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/GerNC.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/IUhIg.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/Igu5U.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/JCnxK.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/JD8n3.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/K7iFF.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/N0hXH.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/OXYg5.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/TryCL.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/UW48S.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/WDc8X.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/WIOv4.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/aoz8R.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/d28c4.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/e3m8m.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/fJJ8R.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/hWr4R.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/rNFX7.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/s1CNn.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/tC9Op.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/.trunk/out/xjxpJ.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-housemodel/check.json",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-init.yaml",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-vs-bandit/bandit.json",
+      "reason": "path-convention"
+    },
+    {
+      "path": "tests/fixtures/trunk-vs-bandit/trunk.json",
+      "reason": "path-convention"
+    }
+  ],
+  "lanes": {
+    "size": {
+      "available": true,
+      "toolVersion": "3.7.0",
+      "entries": [
+        {
+          "path": ".dependency-cruiser.cjs",
+          "language": "JavaScript",
+          "codeLines": 86,
+          "complexity": 0,
+          "tier": 0,
+          "score": 0.172,
+          "cohesionModifier": 1
+        },
+        {
+          "path": ".githooks/pre-commit",
+          "language": "Shell",
+          "codeLines": 10,
+          "complexity": 2,
+          "tier": 0,
+          "score": 0.02,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "bin/cli.js",
+          "language": "JavaScript",
+          "codeLines": 122,
+          "complexity": 2,
+          "tier": 0,
+          "score": 0.244,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "eslint.config.mjs",
+          "language": "JavaScript",
+          "codeLines": 66,
+          "complexity": 0,
+          "tier": 0,
+          "score": 0.132,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "scripts/audit-calibration.ts",
+          "language": "TypeScript",
+          "codeLines": 133,
+          "complexity": 39,
+          "tier": 0,
+          "score": 0.266,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "scripts/audit-power-sim.ts",
+          "language": "TypeScript",
+          "codeLines": 186,
+          "complexity": 23,
+          "tier": 0,
+          "score": 0.372,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "scripts/vibecheck-analysis.ts",
+          "language": "TypeScript",
+          "codeLines": 905,
+          "complexity": 54,
+          "tier": 1,
+          "score": 1.81,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/ado/ado-api.ts",
+          "language": "TypeScript",
+          "codeLines": 286,
+          "complexity": 44,
+          "tier": 0,
+          "score": 0.572,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/ado/findings-to-workitems.ts",
+          "language": "TypeScript",
+          "codeLines": 181,
+          "complexity": 29,
+          "tier": 0,
+          "score": 0.362,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/backtest.ts",
+          "language": "TypeScript",
+          "codeLines": 304,
+          "complexity": 59,
+          "tier": 0,
+          "score": 0.608,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/briefing.ts",
+          "language": "TypeScript",
+          "codeLines": 245,
+          "complexity": 58,
+          "tier": 0,
+          "score": 0.49,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/cli.ts",
+          "language": "TypeScript",
+          "codeLines": 114,
+          "complexity": 27,
+          "tier": 0,
+          "score": 0.228,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/config.ts",
+          "language": "TypeScript",
+          "codeLines": 103,
+          "complexity": 20,
+          "tier": 0,
+          "score": 0.206,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/data-branch.ts",
+          "language": "TypeScript",
+          "codeLines": 63,
+          "complexity": 8,
+          "tier": 0,
+          "score": 0.126,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/deletions.ts",
+          "language": "TypeScript",
+          "codeLines": 32,
+          "complexity": 6,
+          "tier": 0,
+          "score": 0.064,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/entrypoints.ts",
+          "language": "TypeScript",
+          "codeLines": 325,
+          "complexity": 20,
+          "tier": 0,
+          "score": 0.65,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/evidence.ts",
+          "language": "TypeScript",
+          "codeLines": 236,
+          "complexity": 94,
+          "tier": 0,
+          "score": 0.472,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/exclusions.ts",
+          "language": "TypeScript",
+          "codeLines": 157,
+          "complexity": 24,
+          "tier": 0,
+          "score": 0.314,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/findings.ts",
+          "language": "TypeScript",
+          "codeLines": 417,
+          "complexity": 70,
+          "tier": 0,
+          "score": 0.834,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/fleet-report.ts",
+          "language": "TypeScript",
+          "codeLines": 196,
+          "complexity": 36,
+          "tier": 0,
+          "score": 0.392,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/gate-cli.ts",
+          "language": "TypeScript",
+          "codeLines": 15,
+          "complexity": 4,
+          "tier": 0,
+          "score": 0.03,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/gate.ts",
+          "language": "TypeScript",
+          "codeLines": 143,
+          "complexity": 21,
+          "tier": 0,
+          "score": 0.286,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/git-arrival.ts",
+          "language": "TypeScript",
+          "codeLines": 197,
+          "complexity": 22,
+          "tier": 0,
+          "score": 0.394,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/import-graph.ts",
+          "language": "TypeScript",
+          "codeLines": 128,
+          "complexity": 0,
+          "tier": 0,
+          "score": 0.256,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/index.ts",
+          "language": "TypeScript",
+          "codeLines": 424,
+          "complexity": 69,
+          "tier": 0,
+          "score": 0.848,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/lanes/arrival.ts",
+          "language": "TypeScript",
+          "codeLines": 228,
+          "complexity": 42,
+          "tier": 0,
+          "score": 0.456,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/lanes/consistency.ts",
+          "language": "TypeScript",
+          "codeLines": 272,
+          "complexity": 61,
+          "tier": 0,
+          "score": 0.544,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/lanes/deadcode.ts",
+          "language": "TypeScript",
+          "codeLines": 237,
+          "complexity": 45,
+          "tier": 0,
+          "score": 0.474,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/lanes/duplication.ts",
+          "language": "TypeScript",
+          "codeLines": 232,
+          "complexity": 39,
+          "tier": 0,
+          "score": 0.464,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/lanes/size.ts",
+          "language": "TypeScript",
+          "codeLines": 134,
+          "complexity": 14,
+          "tier": 0,
+          "score": 0.268,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/lanes/smells.ts",
+          "language": "TypeScript",
+          "codeLines": 73,
+          "complexity": 8,
+          "tier": 0,
+          "score": 0.146,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/ledger-cli.ts",
+          "language": "TypeScript",
+          "codeLines": 291,
+          "complexity": 67,
+          "tier": 0,
+          "score": 0.582,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/ledger.ts",
+          "language": "TypeScript",
+          "codeLines": 486,
+          "complexity": 115,
+          "tier": 0,
+          "score": 0.972,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/publish/github-cli.ts",
+          "language": "TypeScript",
+          "codeLines": 259,
+          "complexity": 30,
+          "tier": 0,
+          "score": 0.518,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/publish/github.ts",
+          "language": "TypeScript",
+          "codeLines": 346,
+          "complexity": 15,
+          "tier": 0,
+          "score": 0.692,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/publish/local.ts",
+          "language": "TypeScript",
+          "codeLines": 56,
+          "complexity": 3,
+          "tier": 0,
+          "score": 0.112,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/report.ts",
+          "language": "TypeScript",
+          "codeLines": 478,
+          "complexity": 87,
+          "tier": 0,
+          "score": 0.956,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/roots.ts",
+          "language": "TypeScript",
+          "codeLines": 18,
+          "complexity": 10,
+          "tier": 0,
+          "score": 0.036,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/runners/jscpd.ts",
+          "language": "TypeScript",
+          "codeLines": 79,
+          "complexity": 2,
+          "tier": 0,
+          "score": 0.158,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/runners/knip.ts",
+          "language": "TypeScript",
+          "codeLines": 74,
+          "complexity": 17,
+          "tier": 0,
+          "score": 0.148,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/runners/py-docstrings.ts",
+          "language": "TypeScript",
+          "codeLines": 54,
+          "complexity": 6,
+          "tier": 0,
+          "score": 0.108,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/runners/run-failure.ts",
+          "language": "TypeScript",
+          "codeLines": 14,
+          "complexity": 3,
+          "tier": 0,
+          "score": 0.028,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/runners/scc.ts",
+          "language": "TypeScript",
+          "codeLines": 71,
+          "complexity": 12,
+          "tier": 0,
+          "score": 0.142,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/runners/type-coverage.ts",
+          "language": "TypeScript",
+          "codeLines": 147,
+          "complexity": 35,
+          "tier": 0,
+          "score": 0.294,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/runners/vulture.ts",
+          "language": "TypeScript",
+          "codeLines": 137,
+          "complexity": 17,
+          "tier": 0,
+          "score": 0.274,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/scoring.ts",
+          "language": "TypeScript",
+          "codeLines": 162,
+          "complexity": 31,
+          "tier": 0,
+          "score": 0.324,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/skill-cli.ts",
+          "language": "TypeScript",
+          "codeLines": 200,
+          "complexity": 6,
+          "tier": 0,
+          "score": 0.4,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/trends.ts",
+          "language": "TypeScript",
+          "codeLines": 150,
+          "complexity": 36,
+          "tier": 0,
+          "score": 0.3,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/audit/triage-cli.ts",
+          "language": "TypeScript",
+          "codeLines": 73,
+          "complexity": 16,
+          "tier": 0,
+          "score": 0.146,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/core/analyze.ts",
+          "language": "TypeScript",
+          "codeLines": 304,
+          "complexity": 78,
+          "tier": 0,
+          "score": 0.608,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/core/config-loader.ts",
+          "language": "TypeScript",
+          "codeLines": 128,
+          "complexity": 31,
+          "tier": 0,
+          "score": 0.256,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/core/repo-detect.ts",
+          "language": "TypeScript",
+          "codeLines": 467,
+          "complexity": 28,
+          "tier": 0,
+          "score": 0.934,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/core/run-analyze.ts",
+          "language": "TypeScript",
+          "codeLines": 57,
+          "complexity": 28,
+          "tier": 0,
+          "score": 0.114,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/core/types.ts",
+          "language": "TypeScript",
+          "codeLines": 480,
+          "complexity": 0,
+          "tier": 0,
+          "score": 0.96,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/github/github.ts",
+          "language": "TypeScript",
+          "codeLines": 311,
+          "complexity": 24,
+          "tier": 0,
+          "score": 0.622,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/github/issue-categories.ts",
+          "language": "TypeScript",
+          "codeLines": 114,
+          "complexity": 15,
+          "tier": 0,
+          "score": 0.228,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/github/issue-decisions.ts",
+          "language": "TypeScript",
+          "codeLines": 23,
+          "complexity": 4,
+          "tier": 0,
+          "score": 0.046,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/github/sarif-to-issues.ts",
+          "language": "TypeScript",
+          "codeLines": 394,
+          "complexity": 75,
+          "tier": 0,
+          "score": 0.788,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/github/workflow-generator.ts",
+          "language": "TypeScript",
+          "codeLines": 117,
+          "complexity": 19,
+          "tier": 0,
+          "score": 0.234,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/output/build-llm-json.ts",
+          "language": "TypeScript",
+          "codeLines": 153,
+          "complexity": 18,
+          "tier": 0,
+          "score": 0.306,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/output/build-sarif.ts",
+          "language": "TypeScript",
+          "codeLines": 164,
+          "complexity": 15,
+          "tier": 0,
+          "score": 0.328,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/output/issue-formatter.ts",
+          "language": "TypeScript",
+          "codeLines": 405,
+          "complexity": 68,
+          "tier": 0,
+          "score": 0.81,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/output/workitem-formatter.ts",
+          "language": "TypeScript",
+          "codeLines": 216,
+          "complexity": 28,
+          "tier": 0,
+          "score": 0.432,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/parsers/index.ts",
+          "language": "TypeScript",
+          "codeLines": 38,
+          "complexity": 0,
+          "tier": 0,
+          "score": 0.076,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/parsers/java.ts",
+          "language": "TypeScript",
+          "codeLines": 146,
+          "complexity": 9,
+          "tier": 0,
+          "score": 0.292,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/parsers/kotlin.ts",
+          "language": "TypeScript",
+          "codeLines": 77,
+          "complexity": 13,
+          "tier": 0,
+          "score": 0.154,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/parsers/python.ts",
+          "language": "TypeScript",
+          "codeLines": 187,
+          "complexity": 11,
+          "tier": 0,
+          "score": 0.374,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/parsers/rust.ts",
+          "language": "TypeScript",
+          "codeLines": 306,
+          "complexity": 38,
+          "tier": 0,
+          "score": 0.612,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/parsers/security.ts",
+          "language": "TypeScript",
+          "codeLines": 97,
+          "complexity": 26,
+          "tier": 0,
+          "score": 0.194,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/parsers/typescript.ts",
+          "language": "TypeScript",
+          "codeLines": 405,
+          "complexity": 63,
+          "tier": 0,
+          "score": 0.81,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/scoring/autofix.ts",
+          "language": "TypeScript",
+          "codeLines": 53,
+          "complexity": 13,
+          "tier": 0,
+          "score": 0.106,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/scoring/classification.ts",
+          "language": "TypeScript",
+          "codeLines": 69,
+          "complexity": 27,
+          "tier": 0,
+          "score": 0.138,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/scoring/hierarchy.ts",
+          "language": "TypeScript",
+          "codeLines": 67,
+          "complexity": 10,
+          "tier": 0,
+          "score": 0.134,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/scoring/index.ts",
+          "language": "TypeScript",
+          "codeLines": 44,
+          "complexity": 0,
+          "tier": 0,
+          "score": 0.088,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/scoring/tool-mappers.ts",
+          "language": "TypeScript",
+          "codeLines": 442,
+          "complexity": 197,
+          "tier": 0,
+          "score": 0.884,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/tools/autofix-registry.ts",
+          "language": "TypeScript",
+          "codeLines": 70,
+          "complexity": 11,
+          "tier": 0,
+          "score": 0.14,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/tools/autofix-runner.ts",
+          "language": "TypeScript",
+          "codeLines": 218,
+          "complexity": 33,
+          "tier": 0,
+          "score": 0.436,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/tools/bundled-tools.ts",
+          "language": "TypeScript",
+          "codeLines": 69,
+          "complexity": 10,
+          "tier": 0,
+          "score": 0.138,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/tools/run-autofix.ts",
+          "language": "TypeScript",
+          "codeLines": 135,
+          "complexity": 23,
+          "tier": 0,
+          "score": 0.27,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/tools/runners/java.ts",
+          "language": "TypeScript",
+          "codeLines": 127,
+          "complexity": 29,
+          "tier": 0,
+          "score": 0.254,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/tools/runners/kotlin.ts",
+          "language": "TypeScript",
+          "codeLines": 117,
+          "complexity": 20,
+          "tier": 0,
+          "score": 0.234,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/tools/runners/python.ts",
+          "language": "TypeScript",
+          "codeLines": 189,
+          "complexity": 32,
+          "tier": 0,
+          "score": 0.378,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/tools/runners/rust.ts",
+          "language": "TypeScript",
+          "codeLines": 171,
+          "complexity": 35,
+          "tier": 0,
+          "score": 0.342,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/tools/runners/security.ts",
+          "language": "TypeScript",
+          "codeLines": 95,
+          "complexity": 16,
+          "tier": 0,
+          "score": 0.19,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/tools/runners/typescript.ts",
+          "language": "TypeScript",
+          "codeLines": 367,
+          "complexity": 41,
+          "tier": 0,
+          "score": 0.734,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/tools/tool-registry.ts",
+          "language": "TypeScript",
+          "codeLines": 384,
+          "complexity": 51,
+          "tier": 0,
+          "score": 0.768,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/tools/tool-runners.ts",
+          "language": "TypeScript",
+          "codeLines": 244,
+          "complexity": 47,
+          "tier": 0,
+          "score": 0.488,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/tools/tool-utils.ts",
+          "language": "TypeScript",
+          "codeLines": 271,
+          "complexity": 51,
+          "tier": 0,
+          "score": 0.542,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/tools/trunk-config.ts",
+          "language": "TypeScript",
+          "codeLines": 91,
+          "complexity": 24,
+          "tier": 0,
+          "score": 0.182,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/utils/cli-utils.ts",
+          "language": "TypeScript",
+          "codeLines": 58,
+          "complexity": 2,
+          "tier": 0,
+          "score": 0.116,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/utils/fingerprints.ts",
+          "language": "TypeScript",
+          "codeLines": 408,
+          "complexity": 106,
+          "tier": 0,
+          "score": 0.816,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/utils/fix-templates.ts",
+          "language": "TypeScript",
+          "codeLines": 535,
+          "complexity": 6,
+          "tier": 1,
+          "score": 1.07,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/utils/parser-utils.ts",
+          "language": "TypeScript",
+          "codeLines": 144,
+          "complexity": 18,
+          "tier": 0,
+          "score": 0.288,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/utils/rule-docs.ts",
+          "language": "TypeScript",
+          "codeLines": 94,
+          "complexity": 31,
+          "tier": 0,
+          "score": 0.188,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "src/utils/shared.ts",
+          "language": "TypeScript",
+          "codeLines": 188,
+          "complexity": 44,
+          "tier": 0,
+          "score": 0.376,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/ado-matching.test.ts",
+          "language": "TypeScript",
+          "codeLines": 80,
+          "complexity": 1,
+          "tier": 0,
+          "score": 0.16,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/audit-arrival-lane.test.ts",
+          "language": "TypeScript",
+          "codeLines": 236,
+          "complexity": 9,
+          "tier": 0,
+          "score": 0.472,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/audit-backtest.test.ts",
+          "language": "TypeScript",
+          "codeLines": 117,
+          "complexity": 0,
+          "tier": 0,
+          "score": 0.234,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/audit-config.test.ts",
+          "language": "TypeScript",
+          "codeLines": 42,
+          "complexity": 1,
+          "tier": 0,
+          "score": 0.084,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/audit-consistency-lane.test.ts",
+          "language": "TypeScript",
+          "codeLines": 177,
+          "complexity": 6,
+          "tier": 0,
+          "score": 0.354,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/audit-deadcode-lane.test.ts",
+          "language": "TypeScript",
+          "codeLines": 181,
+          "complexity": 5,
+          "tier": 0,
+          "score": 0.362,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/audit-detector-fixes.test.ts",
+          "language": "TypeScript",
+          "codeLines": 248,
+          "complexity": 4,
+          "tier": 0,
+          "score": 0.496,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/audit-duplication-lane.test.ts",
+          "language": "TypeScript",
+          "codeLines": 184,
+          "complexity": 2,
+          "tier": 0,
+          "score": 0.368,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/audit-evidence.test.ts",
+          "language": "TypeScript",
+          "codeLines": 262,
+          "complexity": 3,
+          "tier": 0,
+          "score": 0.524,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/audit-exclusions.test.ts",
+          "language": "TypeScript",
+          "codeLines": 116,
+          "complexity": 0,
+          "tier": 0,
+          "score": 0.232,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/audit-gate.test.ts",
+          "language": "TypeScript",
+          "codeLines": 180,
+          "complexity": 3,
+          "tier": 0,
+          "score": 0.36,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/audit-git-arrival.test.ts",
+          "language": "TypeScript",
+          "codeLines": 179,
+          "complexity": 6,
+          "tier": 0,
+          "score": 0.358,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/audit-ledger-cli.test.ts",
+          "language": "TypeScript",
+          "codeLines": 156,
+          "complexity": 7,
+          "tier": 0,
+          "score": 0.312,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/audit-ledger.test.ts",
+          "language": "TypeScript",
+          "codeLines": 334,
+          "complexity": 1,
+          "tier": 0,
+          "score": 0.668,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/audit-orchestrator.test.ts",
+          "language": "TypeScript",
+          "codeLines": 35,
+          "complexity": 0,
+          "tier": 0,
+          "score": 0.07,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/audit-power-sim.test.ts",
+          "language": "TypeScript",
+          "codeLines": 40,
+          "complexity": 2,
+          "tier": 0,
+          "score": 0.08,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/audit-publish-github.test.ts",
+          "language": "TypeScript",
+          "codeLines": 264,
+          "complexity": 2,
+          "tier": 0,
+          "score": 0.528,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/audit-r6.test.ts",
+          "language": "TypeScript",
+          "codeLines": 150,
+          "complexity": 2,
+          "tier": 0,
+          "score": 0.3,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/audit-report.test.ts",
+          "language": "TypeScript",
+          "codeLines": 159,
+          "complexity": 1,
+          "tier": 0,
+          "score": 0.318,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/audit-roots.test.ts",
+          "language": "TypeScript",
+          "codeLines": 47,
+          "complexity": 0,
+          "tier": 0,
+          "score": 0.094,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/audit-round2.test.ts",
+          "language": "TypeScript",
+          "codeLines": 419,
+          "complexity": 2,
+          "tier": 0,
+          "score": 0.838,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/audit-run-failure.test.ts",
+          "language": "TypeScript",
+          "codeLines": 32,
+          "complexity": 0,
+          "tier": 0,
+          "score": 0.064,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/audit-scoring.test.ts",
+          "language": "TypeScript",
+          "codeLines": 135,
+          "complexity": 1,
+          "tier": 0,
+          "score": 0.27,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/audit-size-lane.test.ts",
+          "language": "TypeScript",
+          "codeLines": 121,
+          "complexity": 2,
+          "tier": 0,
+          "score": 0.242,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/audit-smells-lane.test.ts",
+          "language": "TypeScript",
+          "codeLines": 54,
+          "complexity": 0,
+          "tier": 0,
+          "score": 0.108,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/audit-trends.test.ts",
+          "language": "TypeScript",
+          "codeLines": 146,
+          "complexity": 2,
+          "tier": 0,
+          "score": 0.292,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/audit-verdict-v2.test.ts",
+          "language": "TypeScript",
+          "codeLines": 184,
+          "complexity": 3,
+          "tier": 0,
+          "score": 0.368,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/bandit-test-asserts.test.ts",
+          "language": "TypeScript",
+          "codeLines": 25,
+          "complexity": 0,
+          "tier": 0,
+          "score": 0.05,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/bundled-tools.test.ts",
+          "language": "TypeScript",
+          "codeLines": 137,
+          "complexity": 4,
+          "tier": 0,
+          "score": 0.274,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/config-loader.test.ts",
+          "language": "TypeScript",
+          "codeLines": 33,
+          "complexity": 0,
+          "tier": 0,
+          "score": 0.066,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/depcruise-scope.test.ts",
+          "language": "TypeScript",
+          "codeLines": 53,
+          "complexity": 1,
+          "tier": 0,
+          "score": 0.106,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/fingerprints.test.ts",
+          "language": "TypeScript",
+          "codeLines": 232,
+          "complexity": 0,
+          "tier": 0,
+          "score": 0.464,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/helpers/audit-fixture.ts",
+          "language": "TypeScript",
+          "codeLines": 185,
+          "complexity": 0,
+          "tier": 0,
+          "score": 0.37,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/helpers/cardtable-cycles.ts",
+          "language": "TypeScript",
+          "codeLines": 23,
+          "complexity": 0,
+          "tier": 0,
+          "score": 0.046,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/issue-body-limit.test.ts",
+          "language": "TypeScript",
+          "codeLines": 88,
+          "complexity": 0,
+          "tier": 0,
+          "score": 0.176,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/issue-categories.test.ts",
+          "language": "TypeScript",
+          "codeLines": 192,
+          "complexity": 0,
+          "tier": 0,
+          "score": 0.384,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/issue-decisions.test.ts",
+          "language": "TypeScript",
+          "codeLines": 60,
+          "complexity": 0,
+          "tier": 0,
+          "score": 0.12,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/issue-matching.test.ts",
+          "language": "TypeScript",
+          "codeLines": 293,
+          "complexity": 4,
+          "tier": 0,
+          "score": 0.586,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/local-preview.ts",
+          "language": "TypeScript",
+          "codeLines": 153,
+          "complexity": 11,
+          "tier": 0,
+          "score": 0.306,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/opengrep-rule-id.test.ts",
+          "language": "TypeScript",
+          "codeLines": 51,
+          "complexity": 0,
+          "tier": 0,
+          "score": 0.102,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/run-if-main.test.ts",
+          "language": "TypeScript",
+          "codeLines": 37,
+          "complexity": 0,
+          "tier": 0,
+          "score": 0.074,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/scoring.test.ts",
+          "language": "TypeScript",
+          "codeLines": 232,
+          "complexity": 0,
+          "tier": 0,
+          "score": 0.464,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/tool-crash.test.ts",
+          "language": "TypeScript",
+          "codeLines": 107,
+          "complexity": 7,
+          "tier": 0,
+          "score": 0.214,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/tool-selection.test.ts",
+          "language": "TypeScript",
+          "codeLines": 94,
+          "complexity": 4,
+          "tier": 0,
+          "score": 0.188,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/tool-unreadable.test.ts",
+          "language": "TypeScript",
+          "codeLines": 145,
+          "complexity": 2,
+          "tier": 0,
+          "score": 0.29,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/trunk-copies.test.ts",
+          "language": "TypeScript",
+          "codeLines": 48,
+          "complexity": 4,
+          "tier": 0,
+          "score": 0.096,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/trunk-exclusions.test.ts",
+          "language": "TypeScript",
+          "codeLines": 45,
+          "complexity": 0,
+          "tier": 0,
+          "score": 0.09,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/trunk-failure-direct.test.ts",
+          "language": "TypeScript",
+          "codeLines": 45,
+          "complexity": 2,
+          "tier": 0,
+          "score": 0.09,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/trunk-repo-versions.test.ts",
+          "language": "TypeScript",
+          "codeLines": 107,
+          "complexity": 2,
+          "tier": 0,
+          "score": 0.214,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/trunk-task-failures.test.ts",
+          "language": "TypeScript",
+          "codeLines": 34,
+          "complexity": 0,
+          "tier": 0,
+          "score": 0.068,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "tests/workflow-generator.test.ts",
+          "language": "TypeScript",
+          "codeLines": 204,
+          "complexity": 0,
+          "tier": 0,
+          "score": 0.408,
+          "cohesionModifier": 1
+        },
+        {
+          "path": "vitest.config.ts",
+          "language": "TypeScript",
+          "codeLines": 16,
+          "complexity": 0,
+          "tier": 0,
+          "score": 0.032,
+          "cohesionModifier": 1
+        }
+      ]
+    },
+    "arrival": {
+      "lane": "arrival",
+      "available": true,
+      "disclosures": [
+        "2 tooling config files exempt — discovered by filename, so no test import path can ever reach them"
+      ],
+      "bulkMuted": false,
+      "entries": [
+        {
+          "path": ".dependency-cruiser.cjs",
+          "touches": 1,
+          "applicable": false,
+          "untestedShare": 1,
+          "coChangeMode": "graph",
+          "bulkScore": 2.175,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "bin/cli.js",
+          "touches": 12,
+          "applicable": true,
+          "untestedShare": 1,
+          "coChangeMode": "graph",
+          "bulkScore": 2.7,
+          "snapshotChurnShare": 0,
+          "score": 1.0405
+        },
+        {
+          "path": "scripts/audit-calibration.ts",
+          "touches": 2,
+          "applicable": false,
+          "untestedShare": 1,
+          "coChangeMode": "graph",
+          "bulkScore": 4.675,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "scripts/audit-power-sim.ts",
+          "touches": 2,
+          "applicable": false,
+          "untestedShare": 0.5,
+          "coChangeMode": "graph",
+          "bulkScore": 5.8,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "scripts/vibecheck-analysis.ts",
+          "touches": 1,
+          "applicable": false,
+          "untestedShare": 1,
+          "coChangeMode": "graph",
+          "bulkScore": 25.275,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "src/ado/ado-api.ts",
+          "touches": 2,
+          "applicable": false,
+          "untestedShare": 1,
+          "coChangeMode": "graph",
+          "bulkScore": 10.05,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "src/ado/findings-to-workitems.ts",
+          "touches": 3,
+          "applicable": true,
+          "untestedShare": 0.6666666666666666,
+          "coChangeMode": "graph",
+          "bulkScore": 6.175,
+          "snapshotChurnShare": 0,
+          "score": 0.7592916666666666
+        },
+        {
+          "path": "src/audit/backtest.ts",
+          "touches": 3,
+          "applicable": true,
+          "untestedShare": 0.6666666666666666,
+          "coChangeMode": "graph",
+          "bulkScore": 9.55,
+          "snapshotChurnShare": 0,
+          "score": 0.8099166666666666
+        },
+        {
+          "path": "src/audit/briefing.ts",
+          "touches": 9,
+          "applicable": true,
+          "untestedShare": 0.1111111111111111,
+          "coChangeMode": "graph",
+          "bulkScore": 4.025,
+          "snapshotChurnShare": 0,
+          "score": 0.17148611111111112
+        },
+        {
+          "path": "src/audit/cli.ts",
+          "touches": 11,
+          "applicable": true,
+          "untestedShare": 1,
+          "coChangeMode": "graph",
+          "bulkScore": 1.7,
+          "snapshotChurnShare": 0,
+          "score": 1.0255
+        },
+        {
+          "path": "src/audit/config.ts",
+          "touches": 7,
+          "applicable": true,
+          "untestedShare": 0.14285714285714285,
+          "coChangeMode": "graph",
+          "bulkScore": 2.225,
+          "snapshotChurnShare": 0,
+          "score": 0.17623214285714284
+        },
+        {
+          "path": "src/audit/data-branch.ts",
+          "touches": 1,
+          "applicable": false,
+          "untestedShare": 0,
+          "coChangeMode": "graph",
+          "bulkScore": 2.2,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "src/audit/deletions.ts",
+          "touches": 1,
+          "applicable": false,
+          "untestedShare": 0,
+          "coChangeMode": "graph",
+          "bulkScore": 1.075,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "src/audit/entrypoints.ts",
+          "touches": 5,
+          "applicable": true,
+          "untestedShare": 0,
+          "coChangeMode": "graph",
+          "bulkScore": 4.6,
+          "snapshotChurnShare": 0,
+          "score": 0.06899999999999999
+        },
+        {
+          "path": "src/audit/evidence.ts",
+          "touches": 4,
+          "applicable": true,
+          "untestedShare": 0,
+          "coChangeMode": "graph",
+          "bulkScore": 3.775,
+          "snapshotChurnShare": 0,
+          "score": 0.056624999999999995
+        },
+        {
+          "path": "src/audit/exclusions.ts",
+          "touches": 5,
+          "applicable": true,
+          "untestedShare": 0.2,
+          "coChangeMode": "graph",
+          "bulkScore": 4.2,
+          "snapshotChurnShare": 0,
+          "score": 0.263
+        },
+        {
+          "path": "src/audit/findings.ts",
+          "touches": 6,
+          "applicable": true,
+          "untestedShare": 0.16666666666666666,
+          "coChangeMode": "graph",
+          "bulkScore": 6.875,
+          "snapshotChurnShare": 0,
+          "score": 0.26979166666666665
+        },
+        {
+          "path": "src/audit/fleet-report.ts",
+          "touches": 2,
+          "applicable": false,
+          "untestedShare": 0.5,
+          "coChangeMode": "graph",
+          "bulkScore": 6.2,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "src/audit/gate-cli.ts",
+          "touches": 1,
+          "applicable": false,
+          "untestedShare": 1,
+          "coChangeMode": "graph",
+          "bulkScore": 0.7,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "src/audit/gate.ts",
+          "touches": 4,
+          "applicable": true,
+          "untestedShare": 0.5,
+          "coChangeMode": "graph",
+          "bulkScore": 4.45,
+          "snapshotChurnShare": 0,
+          "score": 0.56675
+        },
+        {
+          "path": "src/audit/git-arrival.ts",
+          "touches": 3,
+          "applicable": true,
+          "untestedShare": 0.3333333333333333,
+          "coChangeMode": "graph",
+          "bulkScore": 5.575,
+          "snapshotChurnShare": 0,
+          "score": 0.4169583333333333
+        },
+        {
+          "path": "src/audit/import-graph.ts",
+          "touches": 2,
+          "applicable": false,
+          "untestedShare": 0,
+          "coChangeMode": "graph",
+          "bulkScore": 2.9,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "src/audit/index.ts",
+          "touches": 16,
+          "applicable": true,
+          "untestedShare": 0.375,
+          "coChangeMode": "graph",
+          "bulkScore": 2.45,
+          "snapshotChurnShare": 0,
+          "score": 0.41175
+        },
+        {
+          "path": "src/audit/lanes/arrival.ts",
+          "touches": 5,
+          "applicable": true,
+          "untestedShare": 0.2,
+          "coChangeMode": "graph",
+          "bulkScore": 6.075,
+          "snapshotChurnShare": 0,
+          "score": 0.291125
+        },
+        {
+          "path": "src/audit/lanes/consistency.ts",
+          "touches": 4,
+          "applicable": true,
+          "untestedShare": 0.5,
+          "coChangeMode": "graph",
+          "bulkScore": 8.75,
+          "snapshotChurnShare": 0,
+          "score": 0.63125
+        },
+        {
+          "path": "src/audit/lanes/deadcode.ts",
+          "touches": 7,
+          "applicable": true,
+          "untestedShare": 0.14285714285714285,
+          "coChangeMode": "graph",
+          "bulkScore": 5.075,
+          "snapshotChurnShare": 0,
+          "score": 0.21898214285714285
+        },
+        {
+          "path": "src/audit/lanes/duplication.ts",
+          "touches": 6,
+          "applicable": true,
+          "untestedShare": 0.16666666666666666,
+          "coChangeMode": "graph",
+          "bulkScore": 2.75,
+          "snapshotChurnShare": 0,
+          "score": 0.20791666666666667
+        },
+        {
+          "path": "src/audit/lanes/size.ts",
+          "touches": 4,
+          "applicable": true,
+          "untestedShare": 0.25,
+          "coChangeMode": "graph",
+          "bulkScore": 2.9,
+          "snapshotChurnShare": 0,
+          "score": 0.2935
+        },
+        {
+          "path": "src/audit/lanes/smells.ts",
+          "touches": 4,
+          "applicable": true,
+          "untestedShare": 0.25,
+          "coChangeMode": "graph",
+          "bulkScore": 2.2,
+          "snapshotChurnShare": 0,
+          "score": 0.28300000000000003
+        },
+        {
+          "path": "src/audit/ledger-cli.ts",
+          "touches": 4,
+          "applicable": true,
+          "untestedShare": 0.5,
+          "coChangeMode": "graph",
+          "bulkScore": 7.575,
+          "snapshotChurnShare": 0,
+          "score": 0.613625
+        },
+        {
+          "path": "src/audit/ledger.ts",
+          "touches": 10,
+          "applicable": true,
+          "untestedShare": 0.2,
+          "coChangeMode": "graph",
+          "bulkScore": 11.475,
+          "snapshotChurnShare": 0,
+          "score": 0.35
+        },
+        {
+          "path": "src/audit/publish/github-cli.ts",
+          "touches": 7,
+          "applicable": true,
+          "untestedShare": 1,
+          "coChangeMode": "graph",
+          "bulkScore": 3.225,
+          "snapshotChurnShare": 0,
+          "score": 1.048375
+        },
+        {
+          "path": "src/audit/publish/github.ts",
+          "touches": 14,
+          "applicable": true,
+          "untestedShare": 0.35714285714285715,
+          "coChangeMode": "graph",
+          "bulkScore": 4.95,
+          "snapshotChurnShare": 0,
+          "score": 0.43139285714285713
+        },
+        {
+          "path": "src/audit/publish/local.ts",
+          "touches": 8,
+          "applicable": true,
+          "untestedShare": 0.625,
+          "coChangeMode": "graph",
+          "bulkScore": 0.9,
+          "snapshotChurnShare": 0,
+          "score": 0.6385
+        },
+        {
+          "path": "src/audit/report.ts",
+          "touches": 9,
+          "applicable": true,
+          "untestedShare": 0.2222222222222222,
+          "coChangeMode": "graph",
+          "bulkScore": 7.7,
+          "snapshotChurnShare": 0,
+          "score": 0.3377222222222222
+        },
+        {
+          "path": "src/audit/roots.ts",
+          "touches": 1,
+          "applicable": false,
+          "untestedShare": 0,
+          "coChangeMode": "graph",
+          "bulkScore": 0.95,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "src/audit/runners/jscpd.ts",
+          "touches": 4,
+          "applicable": true,
+          "untestedShare": 0.5,
+          "coChangeMode": "graph",
+          "bulkScore": 2.575,
+          "snapshotChurnShare": 0,
+          "score": 0.538625
+        },
+        {
+          "path": "src/audit/runners/knip.ts",
+          "touches": 5,
+          "applicable": true,
+          "untestedShare": 0.2,
+          "coChangeMode": "graph",
+          "bulkScore": 1.725,
+          "snapshotChurnShare": 0,
+          "score": 0.22587500000000002
+        },
+        {
+          "path": "src/audit/runners/py-docstrings.ts",
+          "touches": 2,
+          "applicable": false,
+          "untestedShare": 0.5,
+          "coChangeMode": "graph",
+          "bulkScore": 1.725,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "src/audit/runners/run-failure.ts",
+          "touches": 1,
+          "applicable": false,
+          "untestedShare": 0,
+          "coChangeMode": "graph",
+          "bulkScore": 0.8,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "src/audit/runners/scc.ts",
+          "touches": 3,
+          "applicable": true,
+          "untestedShare": 0.6666666666666666,
+          "coChangeMode": "graph",
+          "bulkScore": 2.225,
+          "snapshotChurnShare": 0,
+          "score": 0.7000416666666667
+        },
+        {
+          "path": "src/audit/runners/type-coverage.ts",
+          "touches": 7,
+          "applicable": true,
+          "untestedShare": 0.5714285714285714,
+          "coChangeMode": "graph",
+          "bulkScore": 2.4,
+          "snapshotChurnShare": 0,
+          "score": 0.6074285714285714
+        },
+        {
+          "path": "src/audit/runners/vulture.ts",
+          "touches": 7,
+          "applicable": true,
+          "untestedShare": 0.5714285714285714,
+          "coChangeMode": "graph",
+          "bulkScore": 2.4,
+          "snapshotChurnShare": 0,
+          "score": 0.6074285714285714
+        },
+        {
+          "path": "src/audit/scoring.ts",
+          "touches": 5,
+          "applicable": true,
+          "untestedShare": 0.2,
+          "coChangeMode": "graph",
+          "bulkScore": 4.65,
+          "snapshotChurnShare": 0,
+          "score": 0.26975000000000005
+        },
+        {
+          "path": "src/audit/skill-cli.ts",
+          "touches": 4,
+          "applicable": true,
+          "untestedShare": 0.5,
+          "coChangeMode": "graph",
+          "bulkScore": 4.725,
+          "snapshotChurnShare": 0,
+          "score": 0.570875
+        },
+        {
+          "path": "src/audit/trends.ts",
+          "touches": 4,
+          "applicable": true,
+          "untestedShare": 0.25,
+          "coChangeMode": "graph",
+          "bulkScore": 4.15,
+          "snapshotChurnShare": 0,
+          "score": 0.31225
+        },
+        {
+          "path": "src/audit/triage-cli.ts",
+          "touches": 2,
+          "applicable": false,
+          "untestedShare": 1,
+          "coChangeMode": "graph",
+          "bulkScore": 2.2,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "src/core/analyze.ts",
+          "touches": 9,
+          "applicable": true,
+          "untestedShare": 0.6666666666666666,
+          "coChangeMode": "graph",
+          "bulkScore": 8.9,
+          "snapshotChurnShare": 0,
+          "score": 0.8001666666666667
+        },
+        {
+          "path": "src/core/config-loader.ts",
+          "touches": 4,
+          "applicable": true,
+          "untestedShare": 0.25,
+          "coChangeMode": "graph",
+          "bulkScore": 4.3,
+          "snapshotChurnShare": 0,
+          "score": 0.3145
+        },
+        {
+          "path": "src/core/repo-detect.ts",
+          "touches": 6,
+          "applicable": true,
+          "untestedShare": 0.5,
+          "coChangeMode": "graph",
+          "bulkScore": 11.475,
+          "snapshotChurnShare": 0,
+          "score": 0.65
+        },
+        {
+          "path": "src/core/run-analyze.ts",
+          "touches": 1,
+          "applicable": false,
+          "untestedShare": 1,
+          "coChangeMode": "graph",
+          "bulkScore": 1.725,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "src/core/types.ts",
+          "touches": 21,
+          "applicable": true,
+          "untestedShare": 0.42857142857142855,
+          "coChangeMode": "graph",
+          "bulkScore": 11.75,
+          "snapshotChurnShare": 0,
+          "score": 0.5785714285714285
+        },
+        {
+          "path": "src/github/github.ts",
+          "touches": 6,
+          "applicable": true,
+          "untestedShare": 0.6666666666666666,
+          "coChangeMode": "graph",
+          "bulkScore": 10.575,
+          "snapshotChurnShare": 0,
+          "score": 0.8166666666666667
+        },
+        {
+          "path": "src/github/issue-categories.ts",
+          "touches": 4,
+          "applicable": true,
+          "untestedShare": 0.25,
+          "coChangeMode": "graph",
+          "bulkScore": 3.075,
+          "snapshotChurnShare": 0,
+          "score": 0.29612499999999997
+        },
+        {
+          "path": "src/github/issue-decisions.ts",
+          "touches": 1,
+          "applicable": false,
+          "untestedShare": 0,
+          "coChangeMode": "graph",
+          "bulkScore": 1.125,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "src/github/sarif-to-issues.ts",
+          "touches": 17,
+          "applicable": true,
+          "untestedShare": 0.5882352941176471,
+          "coChangeMode": "graph",
+          "bulkScore": 15.475,
+          "snapshotChurnShare": 0,
+          "score": 0.7382352941176471
+        },
+        {
+          "path": "src/github/workflow-generator.ts",
+          "touches": 6,
+          "applicable": true,
+          "untestedShare": 0.3333333333333333,
+          "coChangeMode": "graph",
+          "bulkScore": 3.35,
+          "snapshotChurnShare": 0,
+          "score": 0.38358333333333333
+        },
+        {
+          "path": "src/output/build-llm-json.ts",
+          "touches": 6,
+          "applicable": true,
+          "untestedShare": 0.8333333333333334,
+          "coChangeMode": "graph",
+          "bulkScore": 4.6,
+          "snapshotChurnShare": 0,
+          "score": 0.9023333333333333
+        },
+        {
+          "path": "src/output/build-sarif.ts",
+          "touches": 3,
+          "applicable": true,
+          "untestedShare": 0.6666666666666666,
+          "coChangeMode": "graph",
+          "bulkScore": 6.325,
+          "snapshotChurnShare": 0,
+          "score": 0.7615416666666667
+        },
+        {
+          "path": "src/output/issue-formatter.ts",
+          "touches": 11,
+          "applicable": true,
+          "untestedShare": 0.6363636363636364,
+          "coChangeMode": "graph",
+          "bulkScore": 15.725,
+          "snapshotChurnShare": 0,
+          "score": 0.7863636363636364
+        },
+        {
+          "path": "src/output/workitem-formatter.ts",
+          "touches": 2,
+          "applicable": false,
+          "untestedShare": 1,
+          "coChangeMode": "graph",
+          "bulkScore": 6.7,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "src/parsers/index.ts",
+          "touches": 5,
+          "applicable": true,
+          "untestedShare": 1,
+          "coChangeMode": "graph",
+          "bulkScore": 1.275,
+          "snapshotChurnShare": 0,
+          "score": 1.019125
+        },
+        {
+          "path": "src/parsers/java.ts",
+          "touches": 2,
+          "applicable": false,
+          "untestedShare": 0.5,
+          "coChangeMode": "graph",
+          "bulkScore": 4.6,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "src/parsers/kotlin.ts",
+          "touches": 1,
+          "applicable": false,
+          "untestedShare": 1,
+          "coChangeMode": "graph",
+          "bulkScore": 2.625,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "src/parsers/python.ts",
+          "touches": 4,
+          "applicable": true,
+          "untestedShare": 0.75,
+          "coChangeMode": "graph",
+          "bulkScore": 4.4,
+          "snapshotChurnShare": 0,
+          "score": 0.8160000000000001
+        },
+        {
+          "path": "src/parsers/rust.ts",
+          "touches": 2,
+          "applicable": false,
+          "untestedShare": 1,
+          "coChangeMode": "graph",
+          "bulkScore": 9.45,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "src/parsers/security.ts",
+          "touches": 5,
+          "applicable": true,
+          "untestedShare": 0.6,
+          "coChangeMode": "graph",
+          "bulkScore": 2.325,
+          "snapshotChurnShare": 0,
+          "score": 0.634875
+        },
+        {
+          "path": "src/parsers/typescript.ts",
+          "touches": 8,
+          "applicable": true,
+          "untestedShare": 0.625,
+          "coChangeMode": "graph",
+          "bulkScore": 10.4,
+          "snapshotChurnShare": 0,
+          "score": 0.775
+        },
+        {
+          "path": "src/scoring/autofix.ts",
+          "touches": 1,
+          "applicable": false,
+          "untestedShare": 0,
+          "coChangeMode": "graph",
+          "bulkScore": 1.875,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "src/scoring/classification.ts",
+          "touches": 2,
+          "applicable": false,
+          "untestedShare": 0,
+          "coChangeMode": "graph",
+          "bulkScore": 2.5,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "src/scoring/hierarchy.ts",
+          "touches": 1,
+          "applicable": false,
+          "untestedShare": 0,
+          "coChangeMode": "graph",
+          "bulkScore": 3.4,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "src/scoring/index.ts",
+          "touches": 4,
+          "applicable": true,
+          "untestedShare": 0.25,
+          "coChangeMode": "graph",
+          "bulkScore": 1.275,
+          "snapshotChurnShare": 0,
+          "score": 0.269125
+        },
+        {
+          "path": "src/scoring/tool-mappers.ts",
+          "touches": 6,
+          "applicable": true,
+          "untestedShare": 0.3333333333333333,
+          "coChangeMode": "graph",
+          "bulkScore": 12.5,
+          "snapshotChurnShare": 0,
+          "score": 0.4833333333333333
+        },
+        {
+          "path": "src/tools/autofix-registry.ts",
+          "touches": 2,
+          "applicable": false,
+          "untestedShare": 1,
+          "coChangeMode": "graph",
+          "bulkScore": 4.2,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "src/tools/autofix-runner.ts",
+          "touches": 6,
+          "applicable": true,
+          "untestedShare": 1,
+          "coChangeMode": "graph",
+          "bulkScore": 6.55,
+          "snapshotChurnShare": 0,
+          "score": 1.09825
+        },
+        {
+          "path": "src/tools/bundled-tools.ts",
+          "touches": 1,
+          "applicable": false,
+          "untestedShare": 0,
+          "coChangeMode": "graph",
+          "bulkScore": 2.825,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "src/tools/run-autofix.ts",
+          "touches": 1,
+          "applicable": false,
+          "untestedShare": 1,
+          "coChangeMode": "graph",
+          "bulkScore": 5.025,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "src/tools/runners/java.ts",
+          "touches": 4,
+          "applicable": true,
+          "untestedShare": 1,
+          "coChangeMode": "graph",
+          "bulkScore": 3.375,
+          "snapshotChurnShare": 0,
+          "score": 1.050625
+        },
+        {
+          "path": "src/tools/runners/kotlin.ts",
+          "touches": 2,
+          "applicable": false,
+          "untestedShare": 1,
+          "coChangeMode": "graph",
+          "bulkScore": 3.325,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "src/tools/runners/python.ts",
+          "touches": 5,
+          "applicable": true,
+          "untestedShare": 1,
+          "coChangeMode": "graph",
+          "bulkScore": 4.225,
+          "snapshotChurnShare": 0,
+          "score": 1.063375
+        },
+        {
+          "path": "src/tools/runners/rust.ts",
+          "touches": 11,
+          "applicable": true,
+          "untestedShare": 1,
+          "coChangeMode": "graph",
+          "bulkScore": 4.25,
+          "snapshotChurnShare": 0,
+          "score": 1.06375
+        },
+        {
+          "path": "src/tools/runners/security.ts",
+          "touches": 4,
+          "applicable": true,
+          "untestedShare": 1,
+          "coChangeMode": "graph",
+          "bulkScore": 2.1,
+          "snapshotChurnShare": 0,
+          "score": 1.0315
+        },
+        {
+          "path": "src/tools/runners/typescript.ts",
+          "touches": 21,
+          "applicable": true,
+          "untestedShare": 0.8571428571428571,
+          "coChangeMode": "graph",
+          "bulkScore": 7.3,
+          "snapshotChurnShare": 0,
+          "score": 0.9666428571428571
+        },
+        {
+          "path": "src/tools/tool-registry.ts",
+          "touches": 12,
+          "applicable": true,
+          "untestedShare": 0.75,
+          "coChangeMode": "graph",
+          "bulkScore": 6.65,
+          "snapshotChurnShare": 0,
+          "score": 0.84975
+        },
+        {
+          "path": "src/tools/tool-runners.ts",
+          "touches": 17,
+          "applicable": true,
+          "untestedShare": 0.7647058823529411,
+          "coChangeMode": "graph",
+          "bulkScore": 19.25,
+          "snapshotChurnShare": 0,
+          "score": 0.9147058823529411
+        },
+        {
+          "path": "src/tools/tool-utils.ts",
+          "touches": 10,
+          "applicable": true,
+          "untestedShare": 0.3,
+          "coChangeMode": "graph",
+          "bulkScore": 6.675,
+          "snapshotChurnShare": 0,
+          "score": 0.40012499999999995
+        },
+        {
+          "path": "src/tools/trunk-config.ts",
+          "touches": 2,
+          "applicable": false,
+          "untestedShare": 0,
+          "coChangeMode": "graph",
+          "bulkScore": 1.725,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "src/utils/cli-utils.ts",
+          "touches": 4,
+          "applicable": true,
+          "untestedShare": 0.75,
+          "coChangeMode": "graph",
+          "bulkScore": 2.075,
+          "snapshotChurnShare": 0,
+          "score": 0.781125
+        },
+        {
+          "path": "src/utils/fingerprints.ts",
+          "touches": 14,
+          "applicable": true,
+          "untestedShare": 0.7142857142857143,
+          "coChangeMode": "graph",
+          "bulkScore": 15.225,
+          "snapshotChurnShare": 0,
+          "score": 0.8642857142857143
+        },
+        {
+          "path": "src/utils/fix-templates.ts",
+          "touches": 4,
+          "applicable": true,
+          "untestedShare": 0.75,
+          "coChangeMode": "graph",
+          "bulkScore": 15.125,
+          "snapshotChurnShare": 0,
+          "score": 0.9
+        },
+        {
+          "path": "src/utils/parser-utils.ts",
+          "touches": 3,
+          "applicable": true,
+          "untestedShare": 0.6666666666666666,
+          "coChangeMode": "graph",
+          "bulkScore": 5.975,
+          "snapshotChurnShare": 0,
+          "score": 0.7562916666666666
+        },
+        {
+          "path": "src/utils/rule-docs.ts",
+          "touches": 2,
+          "applicable": false,
+          "untestedShare": 0.5,
+          "coChangeMode": "graph",
+          "bulkScore": 3.75,
+          "snapshotChurnShare": 0,
+          "score": 0
+        },
+        {
+          "path": "src/utils/shared.ts",
+          "touches": 6,
+          "applicable": true,
+          "untestedShare": 0.8333333333333334,
+          "coChangeMode": "graph",
+          "bulkScore": 4.3,
+          "snapshotChurnShare": 0,
+          "score": 0.8978333333333334
+        }
+      ]
+    },
+    "deadcode": {
+      "available": true,
+      "disclosures": [
+        "17 declared entry points exempt from dead-surface claims"
+      ],
+      "filesSignalMuted": false,
+      "coverage": [
+        "ts-js"
+      ],
+      "assessedCount": 146,
+      "entries": [
+        {
+          "path": "src/audit/fleet-report.ts",
+          "applicable": true,
+          "unusedFile": false,
+          "deadItems": 1,
+          "definitionCount": 7,
+          "deadDetail": [
+            {
+              "name": "findLedgerRepos",
+              "line": 46,
+              "internalUse": true
+            }
+          ],
+          "score": 0.14285714285714285
+        },
+        {
+          "path": "src/audit/git-arrival.ts",
+          "applicable": true,
+          "unusedFile": false,
+          "deadItems": 1,
+          "definitionCount": 11,
+          "deadDetail": [
+            {
+              "name": "parseGitLog",
+              "line": 104,
+              "internalUse": true
+            }
+          ],
+          "score": 0.09090909090909091
+        },
+        {
+          "path": "src/audit/lanes/arrival.ts",
+          "applicable": true,
+          "unusedFile": false,
+          "deadItems": 4,
+          "definitionCount": 9,
+          "deadDetail": [
+            {
+              "name": "ARRIVAL_MIN_TOUCHES",
+              "line": 28,
+              "internalUse": true
+            },
+            {
+              "name": "ARRIVAL_WINDOW_DAYS",
+              "line": 30,
+              "internalUse": true
+            },
+            {
+              "name": "arrivalLanguageFamily",
+              "line": 86,
+              "internalUse": true
+            },
+            {
+              "name": "buildArrivalLane",
+              "line": 137,
+              "internalUse": true
+            }
+          ],
+          "score": 0.4444444444444444
+        },
+        {
+          "path": "src/audit/lanes/consistency.ts",
+          "applicable": true,
+          "unusedFile": false,
+          "deadItems": 1,
+          "definitionCount": 5,
+          "deadDetail": [
+            {
+              "name": "CONSISTENCY_CATEGORIES",
+              "line": 32,
+              "internalUse": true
+            }
+          ],
+          "score": 0.2
+        },
+        {
+          "path": "src/audit/lanes/deadcode.ts",
+          "applicable": true,
+          "unusedFile": false,
+          "deadItems": 1,
+          "definitionCount": 8,
+          "deadDetail": [
+            {
+              "name": "KNIP_FILES_MUTE_MIN_CANDIDATES",
+              "line": 29,
+              "internalUse": true
+            }
+          ],
+          "score": 0.125
+        },
+        {
+          "path": "src/audit/lanes/duplication.ts",
+          "applicable": true,
+          "unusedFile": false,
+          "deadItems": 2,
+          "definitionCount": 8,
+          "deadDetail": [
+            {
+              "name": "DIR_PAIR_MIN_LINES",
+              "line": 44,
+              "internalUse": true
+            },
+            {
+              "name": "mergedIntervals",
+              "line": 98,
+              "internalUse": true
+            }
+          ],
+          "score": 0.25
+        },
+        {
+          "path": "src/audit/lanes/size.ts",
+          "applicable": true,
+          "unusedFile": false,
+          "deadItems": 2,
+          "definitionCount": 6,
+          "deadDetail": [
+            {
+              "name": "SIZE_LANGUAGE_MULTIPLIERS",
+              "line": 18,
+              "internalUse": true
+            },
+            {
+              "name": "isDataLanguage",
+              "line": 54,
+              "internalUse": true
+            }
+          ],
+          "score": 0.3333333333333333
+        },
+        {
+          "path": "src/audit/lanes/smells.ts",
+          "applicable": true,
+          "unusedFile": false,
+          "deadItems": 1,
+          "definitionCount": 4,
+          "deadDetail": [
+            {
+              "name": "ANY_DENSITY_SCALE",
+              "line": 16,
+              "internalUse": true
+            }
+          ],
+          "score": 0.25
+        },
+        {
+          "path": "src/audit/ledger.ts",
+          "applicable": true,
+          "unusedFile": false,
+          "deadItems": 3,
+          "definitionCount": 36,
+          "deadDetail": [
+            {
+              "name": "RATCHET_CAP",
+              "line": 35,
+              "internalUse": true
+            },
+            {
+              "name": "FLOOR_STEP_FRACTION",
+              "line": 37,
+              "internalUse": true
+            },
+            {
+              "name": "findGoverningVerdict",
+              "line": 289,
+              "internalUse": true
+            }
+          ],
+          "score": 0.08333333333333333
+        },
+        {
+          "path": "src/audit/runners/scc.ts",
+          "applicable": true,
+          "unusedFile": false,
+          "deadItems": 1,
+          "definitionCount": 3,
+          "deadDetail": [
+            {
+              "name": "SCC_PINNED_VERSION",
+              "line": 13,
+              "internalUse": false
+            }
+          ],
+          "score": 0.3333333333333333
+        },
+        {
+          "path": "src/audit/scoring.ts",
+          "applicable": true,
+          "unusedFile": false,
+          "deadItems": 2,
+          "definitionCount": 13,
+          "deadDetail": [
+            {
+              "name": "LANE_WEIGHTS",
+              "line": 45,
+              "internalUse": true
+            },
+            {
+              "name": "ENTRY_THRESHOLD",
+              "line": 58,
+              "internalUse": true
+            }
+          ],
+          "score": 0.15384615384615385
+        },
+        {
+          "path": "src/audit/trends.ts",
+          "applicable": true,
+          "unusedFile": false,
+          "deadItems": 1,
+          "definitionCount": 8,
+          "deadDetail": [
+            {
+              "name": "TREND_BASELINE_MIN_DAYS",
+              "line": 17,
+              "internalUse": true
+            }
+          ],
+          "score": 0.125
+        },
+        {
+          "path": "src/tools/autofix-runner.ts",
+          "applicable": true,
+          "unusedFile": false,
+          "deadItems": 1,
+          "definitionCount": 3,
+          "deadDetail": [
+            {
+              "name": "groupAutofixFindings",
+              "line": 61,
+              "internalUse": true
+            }
+          ],
+          "score": 0.3333333333333333
+        }
+      ]
+    },
+    "duplication": {
+      "available": true,
+      "dirPairs": [],
+      "entries": [
+        {
+          "path": "tests/tool-crash.test.ts",
+          "duplicatedLines": 27,
+          "codeLines": 107,
+          "clusterFanOut": 1,
+          "clones": [
+            {
+              "start": 26,
+              "end": 56,
+              "partner": "tests/tool-unreadable.test.ts",
+              "partnerStart": 27,
+              "partnerEnd": 57
+            }
+          ],
+          "score": 0.2523364485981308
+        },
+        {
+          "path": "tests/tool-unreadable.test.ts",
+          "duplicatedLines": 27,
+          "codeLines": 145,
+          "clusterFanOut": 1,
+          "clones": [
+            {
+              "start": 27,
+              "end": 57,
+              "partner": "tests/tool-crash.test.ts",
+              "partnerStart": 26,
+              "partnerEnd": 56
+            }
+          ],
+          "score": 0.18620689655172415
+        }
+      ]
+    },
+    "smells": {
+      "available": true,
+      "disclosures": [
+        "smells lane currently carries type-coverage only; the ast-grep rulepack is M2 backlog"
+      ],
+      "typedPercent": 99.72,
+      "assessedCount": 143,
+      "entries": [
+        {
+          "path": "src/audit/backtest.ts",
+          "applicable": true,
+          "anyCount": 2,
+          "codeLines": 304,
+          "score": 0.06578947368421052
+        },
+        {
+          "path": "src/audit/cli.ts",
+          "applicable": true,
+          "anyCount": 3,
+          "codeLines": 114,
+          "score": 0.2631578947368421
+        },
+        {
+          "path": "src/audit/entrypoints.ts",
+          "applicable": true,
+          "anyCount": 2,
+          "codeLines": 325,
+          "score": 0.06153846153846154
+        },
+        {
+          "path": "src/audit/lanes/consistency.ts",
+          "applicable": true,
+          "anyCount": 7,
+          "codeLines": 272,
+          "score": 0.25735294117647056
+        },
+        {
+          "path": "src/audit/publish/github-cli.ts",
+          "applicable": true,
+          "anyCount": 3,
+          "codeLines": 259,
+          "score": 0.11583011583011582
+        },
+        {
+          "path": "src/audit/triage-cli.ts",
+          "applicable": true,
+          "anyCount": 3,
+          "codeLines": 73,
+          "score": 0.410958904109589
+        },
+        {
+          "path": "src/core/analyze.ts",
+          "applicable": true,
+          "anyCount": 11,
+          "codeLines": 304,
+          "score": 0.3618421052631579
+        },
+        {
+          "path": "src/core/repo-detect.ts",
+          "applicable": true,
+          "anyCount": 26,
+          "codeLines": 467,
+          "score": 0.556745182012848
+        },
+        {
+          "path": "src/core/run-analyze.ts",
+          "applicable": true,
+          "anyCount": 2,
+          "codeLines": 57,
+          "score": 0.3508771929824561
+        },
+        {
+          "path": "src/github/sarif-to-issues.ts",
+          "applicable": true,
+          "anyCount": 2,
+          "codeLines": 394,
+          "score": 0.050761421319796954
+        },
+        {
+          "path": "src/parsers/security.ts",
+          "applicable": true,
+          "anyCount": 3,
+          "codeLines": 97,
+          "score": 0.30927835051546393
+        },
+        {
+          "path": "src/tools/run-autofix.ts",
+          "applicable": true,
+          "anyCount": 2,
+          "codeLines": 135,
+          "score": 0.14814814814814814
+        },
+        {
+          "path": "src/tools/runners/python.ts",
+          "applicable": true,
+          "anyCount": 1,
+          "codeLines": 189,
+          "score": 0.05291005291005291
+        },
+        {
+          "path": "src/tools/runners/rust.ts",
+          "applicable": true,
+          "anyCount": 7,
+          "codeLines": 171,
+          "score": 0.4093567251461988
+        },
+        {
+          "path": "src/tools/runners/security.ts",
+          "applicable": true,
+          "anyCount": 3,
+          "codeLines": 95,
+          "score": 0.3157894736842105
+        },
+        {
+          "path": "src/tools/runners/typescript.ts",
+          "applicable": true,
+          "anyCount": 14,
+          "codeLines": 367,
+          "score": 0.3814713896457766
+        },
+        {
+          "path": "src/tools/tool-runners.ts",
+          "applicable": true,
+          "anyCount": 15,
+          "codeLines": 244,
+          "score": 0.6147540983606558
+        },
+        {
+          "path": "tests/audit-report.test.ts",
+          "applicable": true,
+          "anyCount": 5,
+          "codeLines": 159,
+          "score": 0.31446540880503143
+        },
+        {
+          "path": "tests/bandit-test-asserts.test.ts",
+          "applicable": true,
+          "anyCount": 1,
+          "codeLines": 25,
+          "score": 0.4
+        }
+      ]
+    },
+    "consistency": {
+      "available": true,
+      "disclosures": [
+        "orphan + cycle + category signals are TS/JS-only (import-graph jurisdiction); copy artifacts are language-agnostic"
+      ],
+      "categoryFindings": [],
+      "assessedCount": 95,
+      "entries": [
+        {
+          "path": "src/core/run-analyze.ts",
+          "applicable": true,
+          "orphan": true,
+          "score": 0.8
+        }
+      ]
+    }
+  },
+  "fileScores": [
+    {
+      "path": ".dependency-cruiser.cjs",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": ".githooks/pre-commit",
+      "applicableLanes": [
+        "duplication",
+        "size"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "bin/cli.js",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size"
+      ],
+      "firingLanes": [
+        {
+          "lane": "arrival",
+          "score": 1.0405,
+          "threshold": 1
+        }
+      ],
+      "suppressedByFloor": [],
+      "weightedScore": 1.0405,
+      "gatePassed": false
+    },
+    {
+      "path": "eslint.config.mjs",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "scripts/audit-calibration.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "scripts/audit-power-sim.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "scripts/vibecheck-analysis.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [
+        {
+          "lane": "size",
+          "score": 1.81,
+          "threshold": 1
+        }
+      ],
+      "suppressedByFloor": [],
+      "weightedScore": 1.81,
+      "gatePassed": false
+    },
+    {
+      "path": "src/ado/ado-api.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/ado/findings-to-workitems.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/backtest.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/briefing.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/cli.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [
+        {
+          "lane": "arrival",
+          "score": 1.0255,
+          "threshold": 1
+        }
+      ],
+      "suppressedByFloor": [],
+      "weightedScore": 1.0255,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/config.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/data-branch.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/deletions.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/entrypoints.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/evidence.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/exclusions.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/findings.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/fleet-report.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/gate-cli.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/gate.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/git-arrival.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/import-graph.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/index.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/lanes/arrival.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/lanes/consistency.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/lanes/deadcode.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/lanes/duplication.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/lanes/size.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/lanes/smells.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/ledger-cli.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/ledger.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/publish/github-cli.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [
+        {
+          "lane": "arrival",
+          "score": 1.048375,
+          "threshold": 1
+        }
+      ],
+      "suppressedByFloor": [],
+      "weightedScore": 1.048375,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/publish/github.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/publish/local.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/report.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/roots.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/runners/jscpd.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/runners/knip.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/runners/py-docstrings.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/runners/run-failure.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/runners/scc.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/runners/type-coverage.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/runners/vulture.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/scoring.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/skill-cli.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/trends.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/audit/triage-cli.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/core/analyze.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/core/config-loader.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/core/repo-detect.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [
+        {
+          "lane": "smells",
+          "score": 0.556745182012848,
+          "threshold": 0.5
+        }
+      ],
+      "suppressedByFloor": [],
+      "weightedScore": 0.556745182012848,
+      "gatePassed": false
+    },
+    {
+      "path": "src/core/run-analyze.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [
+        {
+          "lane": "consistency",
+          "score": 0.8,
+          "threshold": 0.7
+        }
+      ],
+      "suppressedByFloor": [],
+      "weightedScore": 1.142857142857143,
+      "gatePassed": false
+    },
+    {
+      "path": "src/core/types.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/github/github.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/github/issue-categories.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/github/issue-decisions.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/github/sarif-to-issues.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/github/workflow-generator.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/output/build-llm-json.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/output/build-sarif.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/output/issue-formatter.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/output/workitem-formatter.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/parsers/index.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [
+        {
+          "lane": "arrival",
+          "score": 1.019125,
+          "threshold": 1
+        }
+      ],
+      "suppressedByFloor": [],
+      "weightedScore": 1.019125,
+      "gatePassed": false
+    },
+    {
+      "path": "src/parsers/java.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/parsers/kotlin.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/parsers/python.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/parsers/rust.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/parsers/security.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/parsers/typescript.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/scoring/autofix.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/scoring/classification.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/scoring/hierarchy.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/scoring/index.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/scoring/tool-mappers.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/tools/autofix-registry.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/tools/autofix-runner.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [
+        {
+          "lane": "arrival",
+          "score": 1.09825,
+          "threshold": 1
+        }
+      ],
+      "suppressedByFloor": [],
+      "weightedScore": 1.09825,
+      "gatePassed": false
+    },
+    {
+      "path": "src/tools/bundled-tools.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/tools/run-autofix.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/tools/runners/java.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [
+        {
+          "lane": "arrival",
+          "score": 1.050625,
+          "threshold": 1
+        }
+      ],
+      "suppressedByFloor": [],
+      "weightedScore": 1.050625,
+      "gatePassed": false
+    },
+    {
+      "path": "src/tools/runners/kotlin.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/tools/runners/python.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [
+        {
+          "lane": "arrival",
+          "score": 1.063375,
+          "threshold": 1
+        }
+      ],
+      "suppressedByFloor": [],
+      "weightedScore": 1.063375,
+      "gatePassed": false
+    },
+    {
+      "path": "src/tools/runners/rust.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [
+        {
+          "lane": "arrival",
+          "score": 1.06375,
+          "threshold": 1
+        }
+      ],
+      "suppressedByFloor": [],
+      "weightedScore": 1.06375,
+      "gatePassed": false
+    },
+    {
+      "path": "src/tools/runners/security.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [
+        {
+          "lane": "arrival",
+          "score": 1.0315,
+          "threshold": 1
+        }
+      ],
+      "suppressedByFloor": [],
+      "weightedScore": 1.0315,
+      "gatePassed": false
+    },
+    {
+      "path": "src/tools/runners/typescript.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/tools/tool-registry.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/tools/tool-runners.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [
+        {
+          "lane": "smells",
+          "score": 0.6147540983606558,
+          "threshold": 0.5
+        }
+      ],
+      "suppressedByFloor": [],
+      "weightedScore": 0.6147540983606558,
+      "gatePassed": false
+    },
+    {
+      "path": "src/tools/tool-utils.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/tools/trunk-config.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/utils/cli-utils.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/utils/fingerprints.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/utils/fix-templates.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [
+        {
+          "lane": "size",
+          "score": 1.07,
+          "threshold": 1
+        }
+      ],
+      "suppressedByFloor": [],
+      "weightedScore": 1.07,
+      "gatePassed": false
+    },
+    {
+      "path": "src/utils/parser-utils.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/utils/rule-docs.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "src/utils/shared.ts",
+      "applicableLanes": [
+        "arrival",
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/ado-matching.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/audit-arrival-lane.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/audit-backtest.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/audit-config.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/audit-consistency-lane.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/audit-deadcode-lane.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/audit-detector-fixes.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/audit-duplication-lane.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/audit-evidence.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/audit-exclusions.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/audit-gate.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/audit-git-arrival.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/audit-ledger-cli.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/audit-ledger.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/audit-orchestrator.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/audit-power-sim.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/audit-publish-github.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/audit-r6.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/audit-report.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/audit-roots.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/audit-round2.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/audit-run-failure.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/audit-scoring.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/audit-size-lane.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/audit-smells-lane.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/audit-trends.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/audit-verdict-v2.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/bandit-test-asserts.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/bundled-tools.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/config-loader.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/depcruise-scope.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/fingerprints.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/helpers/audit-fixture.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/helpers/cardtable-cycles.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/issue-body-limit.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/issue-categories.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/issue-decisions.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/issue-matching.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/local-preview.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/opengrep-rule-id.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/run-if-main.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/scoring.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/tool-crash.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/tool-selection.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/tool-unreadable.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/trunk-copies.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/trunk-exclusions.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/trunk-failure-direct.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/trunk-repo-versions.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/trunk-task-failures.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "tests/workflow-generator.test.ts",
+      "applicableLanes": [
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    },
+    {
+      "path": "vitest.config.ts",
+      "applicableLanes": [
+        "consistency",
+        "deadcode",
+        "duplication",
+        "size",
+        "smells"
+      ],
+      "firingLanes": [],
+      "suppressedByFloor": [],
+      "weightedScore": 0,
+      "gatePassed": false
+    }
+  ],
+  "worstOffenders": [],
+  "bestFirstTargets": [],
+  "ledger": {
+    "floors": {},
+    "suppressed": [],
+    "agingJustifications": [],
+    "verdicts": [],
+    "reopened": [],
+    "stampedEvents": 18,
+    "improving": {
+      "smells:src/tools/tool-runners.ts": 11
+    },
+    "newSinceAcknowledged": [
+      "arrival:bin/cli.js",
+      "arrival:src/audit/cli.ts",
+      "arrival:src/audit/publish/github-cli.ts",
+      "arrival:src/github/sarif-to-issues.ts",
+      "arrival:src/parsers/index.ts",
+      "arrival:src/tools/autofix-runner.ts",
+      "arrival:src/tools/runners/java.ts",
+      "arrival:src/tools/runners/python.ts",
+      "arrival:src/tools/runners/rust.ts",
+      "arrival:src/tools/runners/security.ts",
+      "arrival:src/tools/runners/typescript.ts",
+      "arrival:src/tools/tool-registry.ts",
+      "arrival:src/tools/tool-runners.ts",
+      "arrival:src/utils/shared.ts",
+      "consistency:src/core/run-analyze.ts",
+      "deadcode:src/audit/config.ts",
+      "deadcode:src/audit/fleet-report.ts",
+      "deadcode:src/audit/gate.ts",
+      "deadcode:src/audit/lanes/arrival.ts",
+      "deadcode:src/audit/lanes/consistency.ts",
+      "deadcode:src/audit/lanes/deadcode.ts",
+      "deadcode:src/audit/lanes/duplication.ts",
+      "deadcode:src/audit/lanes/size.ts",
+      "deadcode:src/audit/lanes/smells.ts",
+      "deadcode:src/audit/runners/scc.ts",
+      "deadcode:src/audit/runners/type-coverage.ts",
+      "deadcode:src/audit/runners/vulture.ts",
+      "deadcode:src/scoring/autofix.ts",
+      "deadcode:src/scoring/hierarchy.ts",
+      "deadcode:src/scoring/index.ts",
+      "deadcode:src/tools/autofix-registry.ts",
+      "deadcode:src/tools/autofix-runner.ts",
+      "deadcode:src/utils/fingerprints.ts",
+      "size:scripts/vibecheck-analysis.ts",
+      "size:src/audit/ledger.ts",
+      "size:src/utils/fix-templates.ts",
+      "smells:src/core/repo-detect.ts",
+      "smells:src/tools/runners/typescript.ts",
+      "smells:src/tools/tool-runners.ts"
+    ]
+  },
+  "trends": {
+    "entry": {
+      "at": "2026-12-06T13:21:14-08:00",
+      "sha": "00830c7583d92ea2a062d2754f83108a3cfb173d",
+      "dirty": false,
+      "toolVersions": {
+        "scc": "3.7.0"
+      },
+      "floors": {},
+      "saturated": [],
+      "aggregates": {
+        "candidateFiles": 185,
+        "perLane": {
+          "size": {
+            "filesAssessed": 147,
+            "filesFlagged": 2
+          },
+          "arrival": {
+            "filesAssessed": 64,
+            "filesFlagged": 9
+          },
+          "deadcode": {
+            "filesAssessed": 146,
+            "filesFlagged": 0
+          },
+          "duplication": {
+            "filesAssessed": 147,
+            "filesFlagged": 0
+          },
+          "smells": {
+            "filesAssessed": 143,
+            "filesFlagged": 2
+          },
+          "consistency": {
+            "filesAssessed": 95,
+            "filesFlagged": 1
+          }
+        },
+        "gatePassing": 0,
+        "offenders": 0,
+        "suppressedByFloor": 0
+      }
+    },
+    "derivative": {
+      "baselineAt": "2026-08-07T11:53:38-07:00",
+      "baselineSha": "e9a6d3d66351b3efe5cf74f6e0bd883fbd091538",
+      "spanDays": 121,
+      "offendersDelta": 0,
+      "firingDelta": {
+        "size": 0,
+        "arrival": -4,
+        "deadcode": -10,
+        "duplication": 0,
+        "smells": -2,
+        "consistency": 0
+      },
+      "trendBreaks": [],
+      "suppressedByFloorExcluded": 0
+    }
+  }
+}
