@@ -44,17 +44,20 @@ const TOOL_CATEGORY: Record<string, IssueCategory> = {
 };
 
 /**
- * Bandit's B101 (assert_used) and nothing else, in test files only. An assert
- * is a security problem where `python -O` strips it from production code;
- * in a test it is how the test checks. Since vibeCheck reads bandit's own
- * ratings (B101 is LOW/HIGH, over the issue thresholds), hadoku-housemodel
- * filed one issue per test file for it. A B101 in production code, or merged
- * with any other rule, is still an issue. Rule ids of a merged finding are
- * joined with "+".
+ * Bandit's B101 (assert_used) in a test file. An assert is a security problem
+ * where `python -O` strips it from production code; in a test it is how the
+ * test checks. Since vibeCheck reads bandit's own ratings (B101 is LOW/HIGH,
+ * over the issue thresholds), hadoku-housemodel filed one issue per test file
+ * for it. The merge keeps these apart from the file's other bandit findings
+ * (see buildMergeKey), so they are dropped here while a B108 or B608 beside
+ * them is still judged on its own. Before 2026-12-14 a test file with any
+ * other bandit rule was filed with its asserts folded in. A B101 in
+ * production code is still an issue.
  */
-function assertsInTests(finding: Finding): boolean {
+export function isTestAssert(finding: Finding): boolean {
   return (
-    finding.ruleId.split("+").every((rule) => rule === "B101") &&
+    finding.tool.toLowerCase() === "bandit" &&
+    finding.ruleId === "B101" &&
     finding.locations.length > 0 &&
     finding.locations.every((loc) => isTestFile(loc.path))
   );
@@ -68,7 +71,7 @@ export function issueCategory(finding: Finding): IssueCategory | null {
 
   switch (tool) {
     case "bandit":
-      return assertsInTests(finding) ? null : "security";
+      return isTestAssert(finding) ? null : "security";
     case "knip":
       return KNIP_DEAD_CODE_TYPES.has(finding.ruleId) ? "dead-code" : null;
     case "dependency-cruiser":

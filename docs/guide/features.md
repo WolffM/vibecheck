@@ -46,7 +46,7 @@ GitHub issue for each finding in an issue category:
 
 | Category (`kind:` label) | From                                                                                                                                              |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `security`               | Opengrep (except an unpinned action of the repo's own owner), Bandit (except a test file whose only Bandit finding is `assert`, B101)             |
+| `security`               | Opengrep (except an unpinned action of the repo's own owner), Bandit (except `assert`, B101, in a test file)                                      |
 | `secrets`                | gitleaks, trufflehog                                                                                                                              |
 | `vulnerable-deps`        | osv-scanner, `cargo-audit`, `cargo-deny` advisories                                                                                               |
 | `dead-code`              | `knip` (unused files, exports, types, deps), vulture                                                                                              |
@@ -71,7 +71,10 @@ Each finding is its own issue. Issues are deduplicated by a fingerprint of
 the tool, rule, file, a line bucketed to ±20 lines, and the normalized
 message, so a finding survives minor code movement without being re-filed.
 One tool's findings in one file are then filed as one issue, which carries
-the fingerprint of that tool and file.
+the fingerprint of that tool and file, and is rated and named by its worst
+finding. Bandit's asserts in a test file are kept apart from that file's
+other Bandit findings, so a hard-coded `/tmp` path beside them is filed on
+its own and the asserts are not filed at all.
 An issue matches only the finding its fingerprint names; looser matching by
 tool, rule or title only adopts issues filed before fingerprints existed.
 Two open issues are duplicates only when they carry the same fingerprint:

@@ -10,6 +10,8 @@
 import { createHash } from "node:crypto";
 import type { Finding, MergeStrategy } from "../core/types.js";
 import { DEFAULT_MERGE_STRATEGY } from "../core/types.js";
+import { isTestAssert } from "../github/issue-categories.js";
+import { compareFindingsForSort } from "../scoring/hierarchy.js";
 import { groupBy } from "./shared.js";
 
 // Re-export for backwards compatibility
@@ -314,8 +316,10 @@ function buildMergeKey(finding: Finding, strategy: MergeStrategy): string {
     }
     case "same-file-tool":
       // Group by file + tool (all findings from same tool in same file)
-      // This creates one issue per file per tool for better parallelism
-      return `${tool}|${file}`;
+      // This creates one issue per file per tool for better parallelism.
+      // A test file's asserts are a group of their own, so the issue filter
+      // drops them without taking the file's other bandit findings along.
+      return isTestAssert(finding) ? `${tool}|${file}|test-asserts` : `${tool}|${file}`;
     default:
       return finding.fingerprint;
   }
@@ -410,12 +414,14 @@ function mergeFindings(
     throw new Error("Cannot merge empty findings array");
   }
 
-
   if (findings.length === 1) {
     return findings[0];
   }
 
-  const base = findings[0];
+  // The worst member rates the merged finding and names it. The first one
+  // did until 2026-12-14, so a test file's B105 (medium/medium) on line 12
+  // rated the bundle that held its B310 (high/high).
+  const base = [...findings].sort(compareFindingsForSort)[0];
 
   // Collect all unique locations
   const allLocations: Finding["locations"] = [];
