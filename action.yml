@@ -573,6 +573,19 @@ runs:
       run: |
         echo "Installing Rust analysis tools (cargo-audit, cargo-deny)..."
         cargo install cargo-audit cargo-deny --locked
+        # cargo install writes to $CARGO_HOME/bin, which nothing put on PATH:
+        # setup-rust-toolchain finds cargo elsewhere on the claws, so both
+        # runners saw "not installed, skipping" and reported 0 findings. Every
+        # Rust repo's dependency audit was silently off until 2026-12-14
+        # (brave-quartet, bomberman; hadoku_site#804). GITHUB_PATH only reaches
+        # later steps, so the check below looks in the directory itself.
+        CARGO_BIN="${CARGO_HOME:-$HOME/.cargo}/bin"
+        echo "$CARGO_BIN" >> "$GITHUB_PATH"
+        for tool in cargo-audit cargo-deny; do
+          { command -v "$tool" >/dev/null 2>&1 || [ -x "$CARGO_BIN/$tool" ]; } \
+            && echo "$tool OK" \
+            || echo "::warning::$tool still unavailable after install; its findings will be skipped with disclosure"
+        done
 
     - name: Generate Cargo.lock files (for cargo-audit/deny)
       if: steps.detect-rust.outputs.has_rust == 'true'
