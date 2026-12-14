@@ -573,13 +573,16 @@ runs:
       run: |
         echo "Installing Rust analysis tools (cargo-audit, cargo-deny)..."
         cargo install cargo-audit cargo-deny --locked
-        # cargo install writes to $CARGO_HOME/bin, which nothing put on PATH:
-        # setup-rust-toolchain finds cargo elsewhere on the claws, so both
-        # runners saw "not installed, skipping" and reported 0 findings. Every
-        # Rust repo's dependency audit was silently off until 2026-12-14
-        # (brave-quartet, bomberman; hadoku_site#804). GITHUB_PATH only reaches
-        # later steps, so the check below looks in the directory itself.
-        CARGO_BIN="${CARGO_HOME:-$HOME/.cargo}/bin"
+        # cargo install writes to the install root's bin, which nothing put on
+        # PATH. The claws' JIT slots set a per-slot CARGO_HOME and a shared
+        # CARGO_INSTALL_ROOT=~/.cargo, and setup-rust-toolchain adds a bin dir
+        # only when it installs rustup itself, which it does not there. So
+        # both runners saw "not installed, skipping" and reported 0 findings,
+        # and every Rust repo's dependency audit was silently off until
+        # 2026-12-14 (brave-quartet, bomberman; hadoku_site#804). Cargo's own
+        # precedence decides the root. GITHUB_PATH only reaches later steps,
+        # so the check below looks in the directory itself.
+        CARGO_BIN="${CARGO_INSTALL_ROOT:-${CARGO_HOME:-$HOME/.cargo}}/bin"
         echo "$CARGO_BIN" >> "$GITHUB_PATH"
         for tool in cargo-audit cargo-deny; do
           { command -v "$tool" >/dev/null 2>&1 || [ -x "$CARGO_BIN/$tool" ]; } \
