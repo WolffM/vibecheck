@@ -78,8 +78,8 @@ export function parseClippyOutput(messages: unknown[]): Finding[] {
     }
 
     const lintCode = message.code?.code || "unknown";
-    const hasSuggestion = message.children?.some(
-      (c) => c.spans?.some((s) => s.suggested_replacement !== undefined),
+    const hasSuggestion = message.children?.some((c) =>
+      c.spans?.some((s) => s.suggested_replacement !== undefined),
     );
 
     return createFinding({
@@ -98,9 +98,7 @@ export function parseClippyOutput(messages: unknown[]): Finding[] {
         primarySpan.column_end,
       ),
       hasAutofix: hasSuggestion,
-      evidence: message.rendered
-        ? { snippet: message.rendered }
-        : undefined,
+      evidence: message.rendered ? { snippet: message.rendered } : undefined,
     });
   });
 }
@@ -171,6 +169,58 @@ export interface CargoAuditOutput {
 }
 
 /**
+ * A RustSec advisory's `cvss` as a base score, or undefined when there is none
+ * to compute. RustSec ships the VECTOR (`CVSS:3.1/AV:N/AC:L/...`), never a
+ * number. parseFloat on it was NaN, every threshold comparison failed, and
+ * the advisory mapped to "low", below the issue threshold: brave-quartet's
+ * ruzstd DoS (RUSTSEC-2026-0344, A:H, 7.5) was found by cargo-audit and filed
+ * nowhere (hadoku_site#804). A bare number still parses. A v4 vector, or
+ * anything else, is undefined, and the advisory's severity string decides.
+ */
+export function cvssBaseScore(
+  cvss: string | null | undefined,
+): number | undefined {
+  if (!cvss) return undefined;
+  const trimmed = cvss.trim();
+  if (/^\d+(\.\d+)?$/.test(trimmed)) return parseFloat(trimmed);
+  const m = /^CVSS:3\.[01]\/(.+)$/.exec(trimmed);
+  if (!m) return undefined;
+  const v: Record<string, string> = {};
+  for (const part of m[1].split("/")) {
+    const [k, val] = part.split(":");
+    if (k && val) v[k] = val;
+  }
+  const changed = v.S === "C";
+  const AV = { N: 0.85, A: 0.62, L: 0.55, P: 0.2 }[v.AV ?? ""];
+  const AC = { L: 0.77, H: 0.44 }[v.AC ?? ""];
+  const PR = (
+    changed ? { N: 0.85, L: 0.68, H: 0.5 } : { N: 0.85, L: 0.62, H: 0.27 }
+  )[v.PR ?? ""];
+  const UI = { N: 0.85, R: 0.62 }[v.UI ?? ""];
+  const cia = (x: string | undefined) => ({ H: 0.56, L: 0.22, N: 0 })[x ?? ""];
+  const C = cia(v.C);
+  const I = cia(v.I);
+  const A = cia(v.A);
+  if (
+    [AV, AC, PR, UI, C, I, A].some((x) => x === undefined) ||
+    (v.S !== "U" && !changed)
+  )
+    return undefined;
+  const iss = 1 - (1 - C!) * (1 - I!) * (1 - A!);
+  const impact = changed
+    ? 7.52 * (iss - 0.029) - 3.25 * Math.pow(iss - 0.02, 15)
+    : 6.42 * iss;
+  if (impact <= 0) return 0;
+  const exploitability = 8.22 * AV! * AC! * PR! * UI!;
+  const raw = changed
+    ? Math.min(1.08 * (impact + exploitability), 10)
+    : Math.min(impact + exploitability, 10);
+  // CVSS 3.1 Roundup: the smallest one-decimal number >= raw, without float drift.
+  const int = Math.round(raw * 100000);
+  return int % 10000 === 0 ? int / 100000 : (Math.floor(int / 10000) + 1) / 10;
+}
+
+/**
  * Parse cargo-audit JSON output into Findings.
  */
 export function parseCargoAuditOutput(output: CargoAuditOutput): Finding[] {
@@ -179,9 +229,7 @@ export function parseCargoAuditOutput(output: CargoAuditOutput): Finding[] {
   // Process vulnerabilities
   if (output.vulnerabilities?.list) {
     for (const vuln of output.vulnerabilities.list) {
-      const cvssScore = vuln.advisory.cvss
-        ? parseFloat(vuln.advisory.cvss)
-        : undefined;
+      const cvssScore = cvssBaseScore(vuln.advisory.cvss);
 
       findings.push(
         createFinding({
