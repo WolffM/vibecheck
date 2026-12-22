@@ -44,34 +44,60 @@ const TOOL_CATEGORY: Record<string, IssueCategory> = {
 };
 
 /**
- * Bandit's B101 (assert_used) in a test file. An assert is a security problem
- * where `python -O` strips it from production code; in a test it is how the
- * test checks. Since vibeCheck reads bandit's own ratings (B101 is LOW/HIGH,
- * over the issue thresholds), hadoku-housemodel filed one issue per test file
- * for it. The merge keeps these apart from the file's other bandit findings
- * (see buildMergeKey), so they are dropped here while a B108 or B608 beside
- * them is still judged on its own. Before 2026-12-14 a test file with any
- * other bandit rule was filed with its asserts folded in. A B101 in
- * production code is still an issue.
+ * A check whose findings are never filed, though SARIF and the LLM JSON keep
+ * them. The merge gives a file's unfiled checks a group of their own (see
+ * mergeIssues), so they neither rate nor carry the file's other findings,
+ * and the filter drops that group.
+ *
+ * - Bandit's B101 (assert_used). An assert is a security problem where
+ *   `python -O` strips it; in 81 approved and 166 declined Python findings
+ *   across the fleet (#685) no assert was ever the real one: they check tests,
+ *   build scripts and type narrowing.
+ * - Opengrep's registry rules under an `audit` segment
+ *   (`python.lang.security.audit.dangerous-subprocess-use-audit`). They match
+ *   a call shape, not a flow, and are meant for a manual review. No opengrep
+ *   finding has ever been approved on a WolffM repo.
  */
-export function isTestAssert(finding: Finding): boolean {
-  return (
-    finding.tool.toLowerCase() === "bandit" &&
-    finding.ruleId === "B101" &&
-    finding.locations.length > 0 &&
-    finding.locations.every((loc) => isTestFile(loc.path))
-  );
+export function isUnfiledCheck(tool: string, ruleId: string): boolean {
+  switch (tool.toLowerCase()) {
+    case "bandit":
+      return ruleId === "B101";
+    case "opengrep":
+      return ruleId.split(".").includes("audit");
+    default:
+      return false;
+  }
 }
+
+/** A finding, merged or not, made of unfiled checks only. */
+const isUnfiledFinding = (finding: Finding) =>
+  finding.ruleId.split("+").every((rule) => isUnfiledCheck(finding.tool, rule));
+
+/** Paths whose code does not ship: tests (as the audit reads them) and docs. */
+const isOffProductPath = (path: string) => isTestFile(path) || /(^|\/)docs\//.test(path);
+
+/**
+ * Bandit in a test or under `docs/`. A test builds fixtures, writes to temp
+ * paths and runs subprocesses on purpose, and `docs/` holds notes and one-off
+ * scripts nothing runs. Of 166 Python security issues declined on 2026-12-17
+ * (#685), 88 were in such files; of 81 approved across the fleet, the three
+ * there (two `docs/planning/` B608s, a `tests/` B310) were false positives.
+ */
+const isOffProductBandit = (finding: Finding) =>
+  finding.tool.toLowerCase() === "bandit" &&
+  finding.locations.length > 0 &&
+  finding.locations.every((loc) => isOffProductPath(loc.path));
 
 /** The issue category a finding belongs to, or null when it is not issue-worthy. */
 export function issueCategory(finding: Finding): IssueCategory | null {
   const tool = finding.tool.toLowerCase();
+  if (isUnfiledFinding(finding)) return null;
   const fixed = TOOL_CATEGORY[tool];
   if (fixed) return fixed;
 
   switch (tool) {
     case "bandit":
-      return isTestAssert(finding) ? null : "security";
+      return isOffProductBandit(finding) ? null : "security";
     case "knip":
       return KNIP_DEAD_CODE_TYPES.has(finding.ruleId) ? "dead-code" : null;
     case "dependency-cruiser":

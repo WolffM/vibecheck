@@ -1,0 +1,338 @@
+{
+ "version": "1.26.0",
+ "results": [
+  {
+   "check_id": "home.hadoku..cache.vibecheck.opengrep-rules.python.lang.security.insecure-hash-algorithm-md5",
+   "path": "app/digest.py",
+   "start": {
+    "line": 5,
+    "col": 12,
+    "offset": 46
+   },
+   "end": {
+    "line": 5,
+    "col": 29,
+    "offset": 63
+   },
+   "extra": {
+    "metavars": {},
+    "message": "Detected MD5 hash algorithm which is considered insecure. MD5 is not collision resistant and is therefore not suitable as a cryptographic signature. Use SHA256 or SHA3 instead.",
+    "metadata": {
+     "source-rule-url": "https://github.com/PyCQA/bandit/blob/d5f8fa0d89d7b11442fc6ec80ca42953974354c8/bandit/blacklists/calls.py#L59",
+     "cwe": [
+      "CWE-327: Use of a Broken or Risky Cryptographic Algorithm"
+     ],
+     "owasp": [
+      "A03:2017 - Sensitive Data Exposure",
+      "A02:2021 - Cryptographic Failures"
+     ],
+     "bandit-code": "B303",
+     "asvs": {
+      "control_id": "6.2.2 Insecure Custom Algorithm",
+      "control_url": "https://github.com/OWASP/ASVS/blob/master/4.0/en/0x14-V6-Cryptography.md#v62-algorithms",
+      "section": "V6 Stored Cryptography Verification Requirements",
+      "version": "4"
+     },
+     "references": [
+      "https://www.schneier.com/blog/archives/2012/10/when_will_we_se.html",
+      "https://www.trendmicro.com/vinfo/us/security/news/vulnerabilities-and-exploits/sha-1-collision-signals-the-end-of-the-algorithm-s-viability",
+      "http://2012.sharcs.org/slides/stevens.pdf",
+      "https://pycryptodome.readthedocs.io/en/latest/src/hash/sha3_256.html"
+     ],
+     "category": "security",
+     "technology": [
+      "python"
+     ],
+     "subcategory": [
+      "vuln"
+     ],
+     "likelihood": "LOW",
+     "impact": "MEDIUM",
+     "confidence": "MEDIUM"
+    },
+    "severity": "WARNING",
+    "fingerprint": "91831798d1a9fa4ba5900d398419aa2754ce1c729cd8dcd5021ed2e25ed629bfe9564c6f64f4c22d81eaf9608998dad6dcc84843586879b57c3b25a8f0b9f78f_0",
+    "lines": "    return hashlib.md5(data).hexdigest()",
+    "is_ignored": false,
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  },
+  {
+   "check_id": "home.hadoku..cache.vibecheck.opengrep-rules.python.lang.security.audit.dynamic-urllib-use-detected",
+   "path": "app/fetch.py",
+   "start": {
+    "line": 9,
+    "col": 12,
+    "offset": 168
+   },
+   "end": {
+    "line": 9,
+    "col": 32,
+    "offset": 188
+   },
+   "extra": {
+    "metavars": {},
+    "message": "Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read arbitrary files. Audit uses of urllib calls to ensure user data cannot control the URLs, or consider using the 'requests' library instead.",
+    "metadata": {
+     "cwe": [
+      "CWE-939: Improper Authorization in Handler for Custom URL Scheme"
+     ],
+     "owasp": "A01:2017 - Injection",
+     "source-rule-url": "https://github.com/PyCQA/bandit/blob/b1411bfb43795d3ffd268bef17a839dee954c2b1/bandit/blacklists/calls.py#L163",
+     "bandit-code": "B310",
+     "asvs": {
+      "control_id": "5.2.4 Dynamic Code Execution Features",
+      "control_url": "https://github.com/OWASP/ASVS/blob/master/4.0/en/0x13-V5-Validation-Sanitization-Encoding.md#v52-sanitization-and-sandboxing-requirements",
+      "section": "V5: Validation, Sanitization and Encoding Verification Requirements",
+      "version": "4"
+     },
+     "category": "security",
+     "technology": [
+      "python"
+     ],
+     "references": [
+      "https://cwe.mitre.org/data/definitions/939.html"
+     ],
+     "subcategory": [
+      "audit"
+     ],
+     "likelihood": "LOW",
+     "impact": "LOW",
+     "confidence": "LOW"
+    },
+    "severity": "WARNING",
+    "fingerprint": "963ea7d44d324194ad9fe880f6cda5b7c22403c989d5ef880db683a1243e36750ad605ed0ca64b53b01662276f251311fe243db55fd87a56204c92a345992158_0",
+    "lines": "    return urlopen(base + path).read()",
+    "is_ignored": false,
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  },
+  {
+   "check_id": "home.hadoku..cache.vibecheck.opengrep-rules.python.lang.security.audit.dangerous-subprocess-use-audit",
+   "path": "app/shell.py",
+   "start": {
+    "line": 5,
+    "col": 12,
+    "offset": 45
+   },
+   "end": {
+    "line": 5,
+    "col": 55,
+    "offset": 88
+   },
+   "extra": {
+    "metavars": {
+     "$FUNC": {
+      "start": {
+       "line": 5,
+       "col": 23,
+       "offset": 56
+      },
+      "end": {
+       "line": 5,
+       "col": 26,
+       "offset": 59
+      },
+      "abstract_content": "run"
+     }
+    },
+    "message": "Detected subprocess function 'run' without a static string. If this data can be controlled by a malicious actor, it may be an instance of command injection. Audit the use of this call to ensure it is not controllable by an external resource. You may consider using 'shlex.escape()'.",
+    "metadata": {
+     "owasp": [
+      "A01:2017 - Injection",
+      "A03:2021 - Injection"
+     ],
+     "cwe": [
+      "CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"
+     ],
+     "asvs": {
+      "control_id": "5.3.8 OS Command Injection",
+      "control_url": "https://github.com/OWASP/ASVS/blob/master/4.0/en/0x13-V5-Validation-Sanitization-Encoding.md#v53-output-encoding-and-injection-prevention-requirements",
+      "section": "V5: Validation, Sanitization and Encoding Verification Requirements",
+      "version": "4"
+     },
+     "references": [
+      "https://stackoverflow.com/questions/3172470/actual-meaning-of-shell-true-in-subprocess",
+      "https://docs.python.org/3/library/subprocess.html",
+      "https://docs.python.org/3/library/shlex.html",
+      "https://semgrep.dev/docs/cheat-sheets/python-command-injection/"
+     ],
+     "category": "security",
+     "technology": [
+      "python"
+     ],
+     "confidence": "LOW",
+     "cwe2022-top25": true,
+     "cwe2021-top25": true,
+     "subcategory": [
+      "audit"
+     ],
+     "likelihood": "LOW",
+     "impact": "HIGH"
+    },
+    "severity": "ERROR",
+    "fingerprint": "dd372b69638ca05adb7f87fc65f6ae5db425bc0b0f7d0a719cb13aaa021d5568736ededd5a280b4273f921989f44025cd6c5800548d542fe2a5df137d3b4fd54_0",
+    "lines": "    return subprocess.run(cmd, shell=True, check=True)",
+    "is_ignored": false,
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  },
+  {
+   "check_id": "home.hadoku..cache.vibecheck.opengrep-rules.python.lang.security.audit.subprocess-shell-true",
+   "path": "app/shell.py",
+   "start": {
+    "line": 5,
+    "col": 38,
+    "offset": 71
+   },
+   "end": {
+    "line": 5,
+    "col": 42,
+    "offset": 75
+   },
+   "extra": {
+    "metavars": {
+     "$FUNC": {
+      "start": {
+       "line": 5,
+       "col": 23,
+       "offset": 56
+      },
+      "end": {
+       "line": 5,
+       "col": 26,
+       "offset": 59
+      },
+      "abstract_content": "run"
+     },
+     "$TRUE": {
+      "start": {
+       "line": 5,
+       "col": 38,
+       "offset": 71
+      },
+      "end": {
+       "line": 5,
+       "col": 42,
+       "offset": 75
+      },
+      "abstract_content": "True"
+     }
+    },
+    "message": "Found 'subprocess' function 'run' with 'shell=True'. This is dangerous because this call will spawn the command using a shell process. Doing so propagates current shell settings and variables, which makes it much easier for a malicious actor to execute commands. Use 'shell=False' instead.",
+    "fix": "False",
+    "metadata": {
+     "source-rule-url": "https://bandit.readthedocs.io/en/latest/plugins/b602_subprocess_popen_with_shell_equals_true.html",
+     "owasp": [
+      "A01:2017 - Injection",
+      "A03:2021 - Injection"
+     ],
+     "cwe": [
+      "CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"
+     ],
+     "references": [
+      "https://stackoverflow.com/questions/3172470/actual-meaning-of-shell-true-in-subprocess",
+      "https://docs.python.org/3/library/subprocess.html"
+     ],
+     "category": "security",
+     "technology": [
+      "python"
+     ],
+     "cwe2022-top25": true,
+     "cwe2021-top25": true,
+     "subcategory": [
+      "secure default"
+     ],
+     "likelihood": "HIGH",
+     "impact": "LOW",
+     "confidence": "MEDIUM"
+    },
+    "severity": "ERROR",
+    "fingerprint": "8210a5c05a86bc7ef24b3bb56a173bc5e7194e99ee0505098a75115a4af0da98fba87745f9f7697d26499a3cdec8d3d8b66e9e5a0adac0b9c70f6ed8566af086_0",
+    "lines": "    return subprocess.run(cmd, shell=True, check=True)",
+    "is_ignored": false,
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  },
+  {
+   "check_id": "home.hadoku..cache.vibecheck.opengrep-rules.python.lang.security.audit.formatted-sql-query",
+   "path": "docs/planning/sweep.py",
+   "start": {
+    "line": 6,
+    "col": 12,
+    "offset": 85
+   },
+   "end": {
+    "line": 6,
+    "col": 74,
+    "offset": 147
+   },
+   "extra": {
+    "metavars": {
+     "$DB": {
+      "start": {
+       "line": 6,
+       "col": 12,
+       "offset": 85
+      },
+      "end": {
+       "line": 6,
+       "col": 14,
+       "offset": 87
+      },
+      "abstract_content": "db",
+      "propagated_value": {
+       "svalue_start": {
+        "line": 5,
+        "col": 10,
+        "offset": 44
+       },
+       "svalue_end": {
+        "line": 5,
+        "col": 39,
+        "offset": 73
+       },
+       "svalue_abstract_content": "sqlite3.connect(\"catalog.db\")"
+      }
+     }
+    },
+    "message": "Detected possible formatted SQL query. Use parameterized queries instead.",
+    "metadata": {
+     "owasp": [
+      "A01:2017 - Injection",
+      "A03:2021 - Injection"
+     ],
+     "cwe": [
+      "CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"
+     ],
+     "references": [
+      "https://stackoverflow.com/questions/775296/mysql-parameterized-queries"
+     ],
+     "category": "security",
+     "technology": [
+      "python"
+     ],
+     "cwe2022-top25": true,
+     "cwe2021-top25": true,
+     "subcategory": [
+      "audit"
+     ],
+     "likelihood": "LOW",
+     "impact": "HIGH",
+     "confidence": "LOW"
+    },
+    "severity": "WARNING",
+    "fingerprint": "8d6ec1c09b4618138bc1efb0351ebbff1fd64f14c6e9117da086d9b3cd6b60c10f8b8988a8b561c5529601df1c8bbe51f8e2ad8e84c155fff1c35f7a67db42ac_0",
+    "lines": "    return db.execute(\"SELECT count(*) FROM %s WHERE kind = 'x'\" % table).fetchone()",
+    "is_ignored": false,
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  }
+ ],
+ "errors": []
+}

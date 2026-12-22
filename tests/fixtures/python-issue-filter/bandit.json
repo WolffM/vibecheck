@@ -1,0 +1,359 @@
+{
+ "errors": [],
+ "generated_at": "2026-12-22T00:00:00Z",
+ "metrics": {
+  "./app/digest.py": {
+   "CONFIDENCE.HIGH": 1,
+   "CONFIDENCE.LOW": 0,
+   "CONFIDENCE.MEDIUM": 0,
+   "CONFIDENCE.UNDEFINED": 0,
+   "SEVERITY.HIGH": 1,
+   "SEVERITY.LOW": 0,
+   "SEVERITY.MEDIUM": 0,
+   "SEVERITY.UNDEFINED": 0,
+   "loc": 3,
+   "nosec": 0,
+   "skipped_tests": 0
+  },
+  "./app/fetch.py": {
+   "CONFIDENCE.HIGH": 5,
+   "CONFIDENCE.LOW": 0,
+   "CONFIDENCE.MEDIUM": 0,
+   "CONFIDENCE.UNDEFINED": 0,
+   "SEVERITY.HIGH": 0,
+   "SEVERITY.LOW": 4,
+   "SEVERITY.MEDIUM": 1,
+   "SEVERITY.UNDEFINED": 0,
+   "loc": 9,
+   "nosec": 0,
+   "skipped_tests": 0
+  },
+  "./app/narrow.py": {
+   "CONFIDENCE.HIGH": 1,
+   "CONFIDENCE.LOW": 0,
+   "CONFIDENCE.MEDIUM": 0,
+   "CONFIDENCE.UNDEFINED": 0,
+   "SEVERITY.HIGH": 0,
+   "SEVERITY.LOW": 1,
+   "SEVERITY.MEDIUM": 0,
+   "SEVERITY.UNDEFINED": 0,
+   "loc": 3,
+   "nosec": 0,
+   "skipped_tests": 0
+  },
+  "./app/shell.py": {
+   "CONFIDENCE.HIGH": 2,
+   "CONFIDENCE.LOW": 0,
+   "CONFIDENCE.MEDIUM": 0,
+   "CONFIDENCE.UNDEFINED": 0,
+   "SEVERITY.HIGH": 1,
+   "SEVERITY.LOW": 1,
+   "SEVERITY.MEDIUM": 0,
+   "SEVERITY.UNDEFINED": 0,
+   "loc": 3,
+   "nosec": 0,
+   "skipped_tests": 0
+  },
+  "./docs/planning/sweep.py": {
+   "CONFIDENCE.HIGH": 0,
+   "CONFIDENCE.LOW": 0,
+   "CONFIDENCE.MEDIUM": 1,
+   "CONFIDENCE.UNDEFINED": 0,
+   "SEVERITY.HIGH": 0,
+   "SEVERITY.LOW": 0,
+   "SEVERITY.MEDIUM": 1,
+   "SEVERITY.UNDEFINED": 0,
+   "loc": 4,
+   "nosec": 0,
+   "skipped_tests": 0
+  },
+  "./tests/test_fetch.py": {
+   "CONFIDENCE.HIGH": 1,
+   "CONFIDENCE.LOW": 0,
+   "CONFIDENCE.MEDIUM": 2,
+   "CONFIDENCE.UNDEFINED": 0,
+   "SEVERITY.HIGH": 0,
+   "SEVERITY.LOW": 1,
+   "SEVERITY.MEDIUM": 2,
+   "SEVERITY.UNDEFINED": 0,
+   "loc": 3,
+   "nosec": 0,
+   "skipped_tests": 0
+  },
+  "_totals": {
+   "CONFIDENCE.HIGH": 10,
+   "CONFIDENCE.LOW": 0,
+   "CONFIDENCE.MEDIUM": 3,
+   "CONFIDENCE.UNDEFINED": 0,
+   "SEVERITY.HIGH": 2,
+   "SEVERITY.LOW": 7,
+   "SEVERITY.MEDIUM": 4,
+   "SEVERITY.UNDEFINED": 0,
+   "loc": 25,
+   "nosec": 0,
+   "skipped_tests": 0
+  }
+ },
+ "results": [
+  {
+   "code": "4 def digest(data):\n5     return hashlib.md5(data).hexdigest()\n",
+   "col_offset": 11,
+   "end_col_offset": 28,
+   "filename": "./app/digest.py",
+   "issue_confidence": "HIGH",
+   "issue_cwe": {
+    "id": 327,
+    "link": "https://cwe.mitre.org/data/definitions/327.html"
+   },
+   "issue_severity": "HIGH",
+   "issue_text": "Use of weak MD5 hash for security. Consider usedforsecurity=False",
+   "line_number": 5,
+   "line_range": [
+    5
+   ],
+   "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b324_hashlib.html",
+   "test_id": "B324",
+   "test_name": "hashlib"
+  },
+  {
+   "code": "1 import os\n2 import subprocess\n3 from urllib.request import urlopen\n",
+   "col_offset": 0,
+   "end_col_offset": 17,
+   "filename": "./app/fetch.py",
+   "issue_confidence": "HIGH",
+   "issue_cwe": {
+    "id": 78,
+    "link": "https://cwe.mitre.org/data/definitions/78.html"
+   },
+   "issue_severity": "LOW",
+   "issue_text": "Consider possible security implications associated with the subprocess module.",
+   "line_number": 2,
+   "line_range": [
+    2
+   ],
+   "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+   "test_id": "B404",
+   "test_name": "blacklist"
+  },
+  {
+   "code": "7     base = os.environ[\"SERVICE_URL\"]\n8     assert base, \"SERVICE_URL is set\"\n9     return urlopen(base + path).read()\n",
+   "col_offset": 4,
+   "end_col_offset": 37,
+   "filename": "./app/fetch.py",
+   "issue_confidence": "HIGH",
+   "issue_cwe": {
+    "id": 703,
+    "link": "https://cwe.mitre.org/data/definitions/703.html"
+   },
+   "issue_severity": "LOW",
+   "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+   "line_number": 8,
+   "line_range": [
+    8
+   ],
+   "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+   "test_id": "B101",
+   "test_name": "assert_used"
+  },
+  {
+   "code": "8     assert base, \"SERVICE_URL is set\"\n9     return urlopen(base + path).read()\n10 \n",
+   "col_offset": 11,
+   "end_col_offset": 31,
+   "filename": "./app/fetch.py",
+   "issue_confidence": "HIGH",
+   "issue_cwe": {
+    "id": 22,
+    "link": "https://cwe.mitre.org/data/definitions/22.html"
+   },
+   "issue_severity": "MEDIUM",
+   "issue_text": "Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.",
+   "line_number": 9,
+   "line_range": [
+    9
+   ],
+   "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b310-urllib-urlopen",
+   "test_id": "B310",
+   "test_name": "blacklist"
+  },
+  {
+   "code": "12 def run(name):\n13     return subprocess.run([\"convert\", name, \"out.png\"], check=True)\n",
+   "col_offset": 11,
+   "end_col_offset": 67,
+   "filename": "./app/fetch.py",
+   "issue_confidence": "HIGH",
+   "issue_cwe": {
+    "id": 78,
+    "link": "https://cwe.mitre.org/data/definitions/78.html"
+   },
+   "issue_severity": "LOW",
+   "issue_text": "Starting a process with a partial executable path",
+   "line_number": 13,
+   "line_range": [
+    13
+   ],
+   "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+   "test_id": "B607",
+   "test_name": "start_process_with_partial_path"
+  },
+  {
+   "code": "12 def run(name):\n13     return subprocess.run([\"convert\", name, \"out.png\"], check=True)\n",
+   "col_offset": 11,
+   "end_col_offset": 67,
+   "filename": "./app/fetch.py",
+   "issue_confidence": "HIGH",
+   "issue_cwe": {
+    "id": 78,
+    "link": "https://cwe.mitre.org/data/definitions/78.html"
+   },
+   "issue_severity": "LOW",
+   "issue_text": "subprocess call - check for execution of untrusted input.",
+   "line_number": 13,
+   "line_range": [
+    13
+   ],
+   "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
+   "test_id": "B603",
+   "test_name": "subprocess_without_shell_equals_true"
+  },
+  {
+   "code": "1 def first(items):\n2     assert items\n3     return items[0]\n",
+   "col_offset": 4,
+   "end_col_offset": 16,
+   "filename": "./app/narrow.py",
+   "issue_confidence": "HIGH",
+   "issue_cwe": {
+    "id": 703,
+    "link": "https://cwe.mitre.org/data/definitions/703.html"
+   },
+   "issue_severity": "LOW",
+   "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+   "line_number": 2,
+   "line_range": [
+    2
+   ],
+   "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+   "test_id": "B101",
+   "test_name": "assert_used"
+  },
+  {
+   "code": "1 import subprocess\n2 \n3 \n",
+   "col_offset": 0,
+   "end_col_offset": 17,
+   "filename": "./app/shell.py",
+   "issue_confidence": "HIGH",
+   "issue_cwe": {
+    "id": 78,
+    "link": "https://cwe.mitre.org/data/definitions/78.html"
+   },
+   "issue_severity": "LOW",
+   "issue_text": "Consider possible security implications associated with the subprocess module.",
+   "line_number": 1,
+   "line_range": [
+    1
+   ],
+   "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+   "test_id": "B404",
+   "test_name": "blacklist"
+  },
+  {
+   "code": "4 def run(cmd):\n5     return subprocess.run(cmd, shell=True, check=True)\n",
+   "col_offset": 11,
+   "end_col_offset": 54,
+   "filename": "./app/shell.py",
+   "issue_confidence": "HIGH",
+   "issue_cwe": {
+    "id": 78,
+    "link": "https://cwe.mitre.org/data/definitions/78.html"
+   },
+   "issue_severity": "HIGH",
+   "issue_text": "subprocess call with shell=True identified, security issue.",
+   "line_number": 5,
+   "line_range": [
+    5
+   ],
+   "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b602_subprocess_popen_with_shell_equals_true.html",
+   "test_id": "B602",
+   "test_name": "subprocess_popen_with_shell_equals_true"
+  },
+  {
+   "code": "5     db = sqlite3.connect(\"catalog.db\")\n6     return db.execute(\"SELECT count(*) FROM %s WHERE kind = 'x'\" % table).fetchone()\n",
+   "col_offset": 22,
+   "end_col_offset": 64,
+   "filename": "./docs/planning/sweep.py",
+   "issue_confidence": "MEDIUM",
+   "issue_cwe": {
+    "id": 89,
+    "link": "https://cwe.mitre.org/data/definitions/89.html"
+   },
+   "issue_severity": "MEDIUM",
+   "issue_text": "Possible SQL injection vector through string-based query construction.",
+   "line_number": 6,
+   "line_range": [
+    6
+   ],
+   "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html",
+   "test_id": "B608",
+   "test_name": "hardcoded_sql_expressions"
+  },
+  {
+   "code": "1 SCRATCH = \"/tmp/fetch-test\"\n2 \n3 \n",
+   "col_offset": 10,
+   "end_col_offset": 27,
+   "filename": "./tests/test_fetch.py",
+   "issue_confidence": "MEDIUM",
+   "issue_cwe": {
+    "id": 377,
+    "link": "https://cwe.mitre.org/data/definitions/377.html"
+   },
+   "issue_severity": "MEDIUM",
+   "issue_text": "Probable insecure usage of temp file/directory.",
+   "line_number": 1,
+   "line_range": [
+    1
+   ],
+   "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+   "test_id": "B108",
+   "test_name": "hardcoded_tmp_directory"
+  },
+  {
+   "code": "4 def test_scratch():\n5     assert SCRATCH.startswith(\"/tmp\")\n",
+   "col_offset": 4,
+   "end_col_offset": 37,
+   "filename": "./tests/test_fetch.py",
+   "issue_confidence": "HIGH",
+   "issue_cwe": {
+    "id": 703,
+    "link": "https://cwe.mitre.org/data/definitions/703.html"
+   },
+   "issue_severity": "LOW",
+   "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+   "line_number": 5,
+   "line_range": [
+    5
+   ],
+   "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+   "test_id": "B101",
+   "test_name": "assert_used"
+  },
+  {
+   "code": "4 def test_scratch():\n5     assert SCRATCH.startswith(\"/tmp\")\n",
+   "col_offset": 30,
+   "end_col_offset": 36,
+   "filename": "./tests/test_fetch.py",
+   "issue_confidence": "MEDIUM",
+   "issue_cwe": {
+    "id": 377,
+    "link": "https://cwe.mitre.org/data/definitions/377.html"
+   },
+   "issue_severity": "MEDIUM",
+   "issue_text": "Probable insecure usage of temp file/directory.",
+   "line_number": 5,
+   "line_range": [
+    5
+   ],
+   "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+   "test_id": "B108",
+   "test_name": "hardcoded_tmp_directory"
+  }
+ ]
+}

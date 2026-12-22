@@ -407,8 +407,11 @@ export function mapMypyConfidence(errorCode: string): Confidence {
  */
 export function mapBanditSeverity(banditSeverity: string): Severity {
   const normalized = banditSeverity.toUpperCase();
+  // Not critical: a rating is bandit's guess about a call shape, not a
+  // checked flaw. Six of the Python issues declined on 2026-12-17 (#685) were
+  // filed critical on HIGH alone (an md5 used as a cache key), none real.
   if (normalized === "HIGH") {
-    return "critical"; // Security high = critical
+    return "high";
   }
   if (normalized === "MEDIUM") {
     return "high";

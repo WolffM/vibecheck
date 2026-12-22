@@ -44,15 +44,15 @@ Findings are normalized, scored by severity and confidence, and written out
 two ways: a SARIF file for GitHub Code Scanning with every finding, and a
 GitHub issue for each finding in an issue category:
 
-| Category (`kind:` label) | From                                                                                                                                              |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `security`               | Opengrep (except an unpinned action of the repo's own owner), Bandit (except `assert`, B101, in a test file)                                      |
-| `secrets`                | gitleaks, trufflehog                                                                                                                              |
-| `vulnerable-deps`        | osv-scanner, `cargo-audit`, `cargo-deny` advisories                                                                                               |
-| `dead-code`              | `knip` (unused files, exports, types, deps), vulture                                                                                              |
-| `duplicate-code`         | `jscpd`, in code only (not JSON, markdown, text or generated files)                                                                               |
-| `circular-imports`       | dependency-cruiser `no-circular`, on the repo's own code (TypeScript included; `node_modules` is not followed) unless the repo has its own config |
-| `workflow-config`        | checkov, actionlint                                                                                                                               |
+| Category (`kind:` label) | From                                                                                                                                                                |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `security`               | Opengrep (except an unpinned action of the repo's own owner, and the registry's `audit` rules), Bandit (except in a test file or under `docs/`, and `assert`, B101) |
+| `secrets`                | gitleaks, trufflehog                                                                                                                                                |
+| `vulnerable-deps`        | osv-scanner, `cargo-audit`, `cargo-deny` advisories                                                                                                                 |
+| `dead-code`              | `knip` (unused files, exports, types, deps), vulture                                                                                                                |
+| `duplicate-code`         | `jscpd`, in code only (not JSON, markdown, text or generated files)                                                                                                 |
+| `circular-imports`       | dependency-cruiser `no-circular`, on the repo's own code (TypeScript included; `node_modules` is not followed) unless the repo has its own config                   |
+| `workflow-config`        | checkov, actionlint                                                                                                                                                 |
 
 Style lint, type errors and the rest (ESLint, Ruff, Mypy, markdownlint,
 yamllint, PMD, Clippy, `tsc`) never become issues: in early 2026 they filed
@@ -72,9 +72,15 @@ the tool, rule, file, a line bucketed to ±20 lines, and the normalized
 message, so a finding survives minor code movement without being re-filed.
 One tool's findings in one file are then filed as one issue, which carries
 the fingerprint of that tool and file, and is rated and named by its worst
-finding. Bandit's asserts in a test file are kept apart from that file's
-other Bandit findings, so a hard-coded `/tmp` path beside them is filed on
-its own and the asserts are not filed at all.
+finding. A check that is never filed (Bandit's asserts, Opengrep's audit
+rules) is kept apart from the file's other findings, so it neither rides
+along on their issue nor rates it. In the 81 Bandit issues the operator
+approved across the fleet by 2026-12-22, the real finding was never an
+assert or in a test or `docs/`, and no Opengrep finding was ever approved.
+Of 166 declined on 2026-12-17, 96 were only those; the other 70 hold rules
+that also found the real ones (a `urlopen` of an env-chosen URL, a caller's
+URL in a subprocess argv, a swallowed exception).
+A Bandit rating is never `critical`: its HIGH is filed as `high`.
 An issue matches only the finding its fingerprint names; looser matching by
 tool, rule or title only adopts issues filed before fingerprints existed.
 Two open issues are duplicates only when they carry the same fingerprint:

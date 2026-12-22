@@ -10,7 +10,7 @@
 import { createHash } from "node:crypto";
 import type { Finding, MergeStrategy } from "../core/types.js";
 import { DEFAULT_MERGE_STRATEGY } from "../core/types.js";
-import { isTestAssert } from "../github/issue-categories.js";
+import { isUnfiledCheck } from "../github/issue-categories.js";
 import { compareFindingsForSort } from "../scoring/hierarchy.js";
 import { groupBy } from "./shared.js";
 
@@ -317,9 +317,8 @@ function buildMergeKey(finding: Finding, strategy: MergeStrategy): string {
     case "same-file-tool":
       // Group by file + tool (all findings from same tool in same file)
       // This creates one issue per file per tool for better parallelism.
-      // A test file's asserts are a group of their own, so the issue filter
-      // drops them without taking the file's other bandit findings along.
-      return isTestAssert(finding) ? `${tool}|${file}|test-asserts` : `${tool}|${file}`;
+      // (mergeIssues splits a file's unfiled checks off; see there.)
+      return `${tool}|${file}`;
     default:
       return finding.fingerprint;
   }
@@ -646,6 +645,20 @@ export function mergeIssues(
       existing.push(finding);
     } else {
       groups.set(key, [finding]);
+    }
+  }
+
+  // A file's checks that are never filed (isUnfiledCheck) become a group of
+  // their own beside its other findings, so they neither rate nor ride along
+  // on that issue, and the file's fingerprint stays with the findings that
+  // are filed. A file with unfiled checks only keeps the file's fingerprint,
+  // so an open issue for them is closed as out of scope, not as resolved.
+  if (strategy === "same-file-tool") {
+    for (const [mergeKey, group] of [...groups.entries()]) {
+      const unfiled = group.filter((f) => isUnfiledCheck(f.tool, f.ruleId));
+      if (unfiled.length === 0 || unfiled.length === group.length) continue;
+      groups.set(mergeKey, group.filter((f) => !unfiled.includes(f)));
+      groups.set(`${mergeKey}|unfiled`, unfiled);
     }
   }
 
